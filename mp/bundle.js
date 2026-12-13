@@ -7236,6 +7236,19 @@ function huSummary(a, b) {
   return { tag: '自力推进', text: '中途主要靠自己撑，累但走得动' }
 }
 
+// 体克用“成而迟”（神秘学 2026-12-13 定措辞，Xik 同意，试行：以后真实案例也可能推翻成“快”）。
+// 只看本卦体克用（互卦不触发）；变卦也体克用时把“成”说得更肯定，但“慢”照样保留。
+// 月令旺衰管成得费不费劲：囚、死时换一句和正文同向的话，不删（删了等于说体一弱就成不了，原文没有这层意思）
+const SLOW_HINT = {
+  only: { strong: '能成，只是要慢一些', weak: '要成也得慢慢来，急不得' },
+  withBian: { strong: '能成，慢一些，但最后落得住', weak: '慢慢来，最后能成' },
+}
+function slowHint(benRel, bianRel, monthState) {
+  if (benRel !== '体克') return ''
+  const set = bianRel === '体克' ? SLOW_HINT.withBian : SLOW_HINT.only
+  return monthState === '囚' || monthState === '死' ? set.weak : set.strong
+}
+
 // 某五行对体卦五行的关系
 function relation(el, tiEl) {
   if (el === tiEl) return '比和'
@@ -7312,7 +7325,8 @@ function scoreMeihua(input) {
   const tags = [hu.tag]
   if (states.月 === '死' && Object.keys(layers).some((k) => layers[k].rel === '克体')) tags.push('自身偏弱又受制')
 
-  return { score, grade: grade.name, text: `${SUMMARY[layers.ben.rel][states.月]}。`, T, raw, capped, layers, states, stages, trend, tags, tiElement: tiEl }
+  const slow = slowHint(layers.ben.rel, layers.bian.rel, states.月)
+  return { score, grade: grade.name, text: `${SUMMARY[layers.ben.rel][states.月]}。${slow ? `${slow}。` : ''}`, slowHint: slow, T, raw, capped, layers, states, stages, trend, tags, tiElement: tiEl }
 }
 
 // 走势曲线：现状、过程、结果三点（横向 1/6、1/2、5/6，纵向 分数/5，向上为正），单调三次插值连成平滑曲线，
@@ -7336,7 +7350,7 @@ function trendCurve(scores, n = 96) {
   return { points: TREND_X.map((x, i) => ({ x, y: ys[i] })), samples }
 }
 
-module.exports = { trendCurve, SUMMARY, scoreMeihua, huSummary, relation, stateOf, TRIGRAM_ELEMENT }
+module.exports = { trendCurve, SUMMARY, SLOW_HINT, slowHint, scoreMeihua, huSummary, relation, stateOf, TRIGRAM_ELEMENT }
 
 }
 defs["utils/meihua-yingqi.js"] = function (module, exports, require) {
