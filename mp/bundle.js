@@ -1527,7 +1527,8 @@ Page({
   },
 
   openResultMenu() {
-    // PBC（PBCode，卦码，规范见 pbcode 仓库）：只给一种，就是完整的——卦本身连同问事、标签、应验（Xik 2026-12-10：两种容易混）
+    // PBC（PBCode，卦码，规范见 pbcode 仓库）：菜单里只给一种，就是完整的——卦本身连同问事、标签、反馈（Xik 2026-12-10：两种容易混）；
+    // 分享链接、导出图二维码另按用途只带卦本身，见 getShareLinkParams
     const record = this.getCurrentCastRecord()
     const cast = record ? (() => { try { return castCode.fromRecord(record) } catch (err) { return null } })() : null
     // 「复制给 AI」不再放菜单里：结果页右上角的 Ask AI 按钮做的是同一件事（Xik 2026-12-12）
@@ -1548,7 +1549,9 @@ Page({
     if (this.data.resultMode && this.data.activeTab !== 'calendar') {
       try {
         const rec = this.getCurrentCastRecord()
-        if (rec) return { pbc: castCode.encode(castCode.fromRecord(rec)) }
+        // 发给别人的链接、导出图二维码只带卦本身（身份码），不带问事、标签、反馈（Xik 2026-12-13：私人细节不宜传播）；
+        // 「复制 PBC」仍是完整的，给自己备份用。对方导入时空着的附注不会覆盖已有的（prependHistoryItem）
+        if (rec) return { pbc: castCode.encode(castCode.fromRecord(rec), { identity: true }) }
       } catch (err) { /* 生不成卦码（如备注超长的旧记录）就退回原来的分享参数 */ }
     }
     return this.getShareParams()
@@ -5217,7 +5220,8 @@ const FAQ_DATA = [
       "· 记什么：占法、起卦时间、所报的数，以及你记下的问事、标签和反馈。盘面不存在码里，导入时按这些重新排出，所以同一个码在哪里打开都是同一卦。",
       "· 怎么拿到：结果页右上角「⋯」里的「复制 PBC」；往昔「⋯」里的「复制全部 PBC」，或「导出全部记录」存成一个 txt，每行一条。",
       "· 怎么导回：复制 PBC 后，在往昔「⋯」里选「从剪贴板导入」，一次可以导入多条；往昔里已有的同一卦不会重复。",
-      "· 用来做什么：发给别人，对方导入后看到的是同一卦；也可以当备份，清缓存或换设备前先导出。"
+      "· 用来做什么：发给别人，对方导入后看到的是同一卦；也可以当备份，清缓存或换设备前先导出。",
+      "· 隐私：分享链接和导出图上的二维码只带卦本身，不带你的问事、标签和反馈；「复制 PBC」带全部内容，想连问事一起给别人时再用它。"
     ]
   },
   {
