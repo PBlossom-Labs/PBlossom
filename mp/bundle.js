@@ -830,7 +830,7 @@ Page({
       calendarMonth: today.getMonth() + 1,
       calendarPickerValue: `${today.getFullYear()}-${pad(today.getMonth() + 1)}`,
     })
-    // 扫这一卦的小程序码进来：scene 是 PBC 的紧凑写法（docs/pbc-spec.md §7.3）；链接里也可以直接带 pbc
+    // 扫这一卦的小程序码进来：scene 是 PBC 的紧凑写法（pbcode 仓库 SPEC.zh.md §7.3）；链接里也可以直接带 pbc
     const scene = options && options.scene ? decodeURIComponent(options.scene) : ''
     if (scene || (options && options.pbc)) {
       wx.nextTick(() => {
@@ -1527,7 +1527,7 @@ Page({
   },
 
   openResultMenu() {
-    // PBC（PBCode，卦码，docs/pbc-spec.md）：只给一种，就是完整的——卦本身连同问事、标签、应验（Xik 2026-12-10：两种容易混）
+    // PBC（PBCode，卦码，规范见 pbcode 仓库）：只给一种，就是完整的——卦本身连同问事、标签、应验（Xik 2026-12-10：两种容易混）
     const record = this.getCurrentCastRecord()
     const cast = record ? (() => { try { return castCode.fromRecord(record) } catch (err) { return null } })() : null
     // 「复制给 AI」不再放菜单里：结果页右上角的 Ask AI 按钮做的是同一件事（Xik 2026-12-12）
@@ -4529,7 +4529,7 @@ module.exports = { BUILTIN_TAGS, RENAMED_TAGS, CUSTOM_TAGS_KEY, MAX_TAG_LENGTH, 
 
 }
 defs["utils/cast-code.js"] = function (module, exports, require) {
-// PBC（PBCode，卦码）：一卦的永久、唯一标识。规范见公开仓库 WJSGZZ/PBlossom 的 docs/pbc-spec.md。
+// PBC（PBCode，卦码）：一卦的永久、唯一标识。规范与样例见 https://github.com/WJSGZZ/pbcode（SPEC.zh.md）。
 // 只记“这一卦是什么”（起卦参数），不记“怎么解”；问事、标签、反馈（原名应验）是可选附注。
 // 本文件里的字段号、方法号、标签位一经发布永不改含义，只能往后加。
 
@@ -4783,7 +4783,7 @@ function fieldsToCast(fields) {
   const one = (f) => { const v = readUvarints(f.bytes); if (v.length !== 1) fail('noncanonical', '字段长度不对'); return v[0] }
   const methodId = one(fields[0])
   const spec = METHODS[methodId]
-  if (!spec) fail('unsupported', '这个 PBC 来自更新的版本，请更新小程序', { field: 0 })
+  if (!spec) fail('unsupported', '这个 PBC 来自更新的版本，请更新到最新版本', { field: 0 })
   const cast = { method: spec.name }
   const seen = new Set()
   let lossy = false // 含有不认识的附注信息：重新编码时会丢掉
@@ -4792,7 +4792,7 @@ function fieldsToCast(fields) {
   fields.slice(1).forEach((f) => {
     const num = f.num
     if (num < 64 || num >= 128) {
-      if (KNOWN_IDENTITY.indexOf(num) < 0) fail('unsupported', '这个 PBC 来自更新的版本，请更新小程序', { field: num })
+      if (KNOWN_IDENTITY.indexOf(num) < 0) fail('unsupported', '这个 PBC 来自更新的版本，请更新到最新版本', { field: num })
       if (spec.allowed.indexOf(num) < 0) fail('field', '这种方法不该有这个字段', { field: num })
     }
     seen.add(num)
@@ -4956,7 +4956,7 @@ function textToBytes(text) {
     const at = locateTypo(symbols.slice())
     fail('checksum', at >= 0 ? `PBC 校验不通过，可能是第 ${PREFIX.length + at + 1} 个字符（不算连字符）抄错了` : 'PBC 校验不通过，可能抄错了', { position: at >= 0 ? PREFIX.length + at : -1 })
   }
-  if (symbols[0] !== VERSION) fail('version', '这个 PBC 来自更新的版本，请更新小程序')
+  if (symbols[0] !== VERSION) fail('version', '这个 PBC 来自更新的版本，请更新到最新版本')
   return fiveToBytes(symbols.slice(1, symbols.length - CHECK_LEN))
 }
 
