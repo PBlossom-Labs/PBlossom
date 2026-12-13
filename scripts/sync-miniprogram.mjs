@@ -63,6 +63,9 @@ const fontB64 = fontJs.match(/'([A-Za-z0-9+/=]+)'/)[1]
 fs.writeFileSync(path.join(WEB, 'assets/fonts/PBlossomSerif.woff'), Buffer.from(fontB64, 'base64'))
 fs.copyFileSync(path.join(MP, 'logo.svg'), path.join(WEB, 'assets/logo.svg'))
 fs.copyFileSync(path.join(MP, 'assets/miniprogram-code.jpg'), path.join(WEB, 'assets/miniprogram-code.jpg'))
+// PBC 卦码的参考实现单独公开一份（规范见 docs/pbc-spec.md），别的程序可以直接拿去用；它不依赖其他文件
+fs.mkdirSync(path.join(WEB, 'docs', 'pbc'), { recursive: true })
+fs.copyFileSync(path.join(MP, 'utils/cast-code.js'), path.join(WEB, 'docs/pbc/cast-code.js'))
 
 // ── WXSS → CSS ──────────────────────────────────────────────────────────────
 

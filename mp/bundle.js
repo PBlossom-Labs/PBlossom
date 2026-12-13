@@ -830,7 +830,7 @@ Page({
       calendarMonth: today.getMonth() + 1,
       calendarPickerValue: `${today.getFullYear()}-${pad(today.getMonth() + 1)}`,
     })
-    // 扫这一卦的小程序码进来：scene 是 PBC 的紧凑写法（docs/cast-code-spec.md §5.2）；链接里也可以直接带 pbc
+    // 扫这一卦的小程序码进来：scene 是 PBC 的紧凑写法（docs/pbc-spec.md §7.3）；链接里也可以直接带 pbc
     const scene = options && options.scene ? decodeURIComponent(options.scene) : ''
     if (scene || (options && options.pbc)) {
       wx.nextTick(() => {
@@ -1527,7 +1527,7 @@ Page({
   },
 
   openResultMenu() {
-    // PBC（PBCode，卦码，docs/cast-code-spec.md）：只给一种，就是完整的——卦本身连同问事、标签、应验（Xik 2026-12-10：两种容易混）
+    // PBC（PBCode，卦码，docs/pbc-spec.md）：只给一种，就是完整的——卦本身连同问事、标签、应验（Xik 2026-12-10：两种容易混）
     const record = this.getCurrentCastRecord()
     const cast = record ? (() => { try { return castCode.fromRecord(record) } catch (err) { return null } })() : null
     // 「复制给 AI」不再放菜单里：结果页右上角的 Ask AI 按钮做的是同一件事（Xik 2026-12-12）
@@ -4529,7 +4529,7 @@ module.exports = { BUILTIN_TAGS, RENAMED_TAGS, CUSTOM_TAGS_KEY, MAX_TAG_LENGTH, 
 
 }
 defs["utils/cast-code.js"] = function (module, exports, require) {
-// PBC（PBCode，卦码）：一卦的永久、唯一标识。规范见仓库 docs/cast-code-spec.md。
+// PBC（PBCode，卦码）：一卦的永久、唯一标识。规范见公开仓库 WJSGZZ/PBlossom 的 docs/pbc-spec.md。
 // 只记“这一卦是什么”（起卦参数），不记“怎么解”；问事、标签、反馈（原名应验）是可选附注。
 // 本文件里的字段号、方法号、标签位一经发布永不改含义，只能往后加。
 
