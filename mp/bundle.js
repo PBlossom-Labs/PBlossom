@@ -2915,7 +2915,8 @@ Page({
       success(res) {
         const text = res.data || ''
         // PBC 优先：剪贴板里有 PB 开头的串，就按 PBC 导入；每行一条，可一次导入多条（全角、小写、混着空格都认）
-        const flat = typeof text.normalize === 'function' ? text.normalize('NFKC') : text
+        // 卦例集里 # 开头的说明行先去掉（PBC 规范 §13），免得说明里的字母被当成卦码的一部分
+        const flat = (typeof text.normalize === 'function' ? text.normalize('NFKC') : text).split(/\r\n|\r|\n/).filter(l => l.trim().charAt(0) !== '#').join('\n')
         const castMatches = flat.match(/PB[0-9A-Za-z \t\-\u2010-\u2015]{10,}/gi)
         if (castMatches) { self.importCastCodes(castMatches.map(m => m.trim())); return }
         const liurenMarker = /^\s*大六壬\s*$/m.test(text) || text.indexOf('【六壬排盘】') >= 0
@@ -4982,6 +4983,21 @@ function decode(text) {
 // 只取身份码：判断是不是同一卦用它
 function identityOf(text) { return decode(text).identity }
 
+// 卦例集（规范 §13）：每行一条卦码；空行、第一个非空白字符是 # 的说明行跳过；行内不能带说明。
+// 返回每条卦码一项：{ line（从 1 起的行号）, text（原文）, cast, code, identity }，解不开的是 { line, text, error }。
+// 解不开的行不影响其他行；怎么处理（跳过、报错）由调用方决定。
+function readCollection(text) {
+  const out = []
+  String(text == null ? '' : text).replace(/^﻿/, '').split(/\r\n|\r|\n/).forEach((raw, i) => {
+    const s = raw.trim()
+    if (!s || s.charAt(0) === '#' || s.charAt(0) === '＃') return
+    try { out.push(Object.assign({ line: i + 1, text: s }, decode(s))) } catch (err) {
+      out.push({ line: i + 1, text: s, error: err })
+    }
+  })
+  return out
+}
+
 // 显示用：每 5 个字符一个连字符
 function format(code, group) {
   const n = group || 5
@@ -5084,6 +5100,7 @@ module.exports = {
   encode,
   decode,
   identityOf,
+  readCollection,
   format,
   normalizeInput,
   toScene,
@@ -5950,6 +5967,8 @@ function makeLiurenConclusion(data) {
         unit: yq.unit,
         centerText: yq.text,
         nowRel: (gz) => relative(r.plate.dayGan, gz.charAt(1)),
+        // 从哪天看（钟面毫秒）；页面不传，按今天。批量研究传起课时刻，结果才不随运行日期变
+        viewedAt: r.viewedAt,
       })
     }
   }

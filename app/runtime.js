@@ -711,7 +711,7 @@
     // ── 从文件导入卦例（网页专有）：文件内容与“复制文字”导出的文本相同（旧网页版导出的 .txt 也是这种格式），
     //    解析直接复用小程序的“从剪贴板导入”。可以在往昔的“⋯”菜单里选文件，也可以把文件拖进网页 ──
     async function importFiles(files) {
-      const list = [...files].filter((f) => /\.(txt|text|md)$/i.test(f.name) || f.type.startsWith('text/'))
+      const list = [...files].filter((f) => /\.(txt|text|md|pbc)$/i.test(f.name) || f.type.startsWith('text/'))
       if (!list.length) { toast('请选 .txt 文件'); return }
       // 几个文件合成一次计数：只数新增、更新的，往昔里已有的不算（与小程序同一套计数，Xik 2026-12-12）
       const realBegin = page._importBegin, realToast = page._importToast, realShow = page.showCustomToast
@@ -739,7 +739,7 @@
     function pickFiles() {
       const input = document.createElement('input')
       input.type = 'file'
-      input.accept = '.txt,.text,.md,text/plain'
+      input.accept = '.txt,.text,.md,.pbc,text/plain'
       input.multiple = true
       input.onchange = () => importFiles(input.files)
       input.click()
