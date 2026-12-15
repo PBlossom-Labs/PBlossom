@@ -6514,6 +6514,7 @@ function makeYingqi(result, base) {
 
 // 应期的展示数据（时间条、前三段、今日一行）：梅花、六壬共用（六壬见 utils/liuren-verdict.js）。
 // yq 是 computeYingqi 同一形状的结果；opts.nowRel(干支) 给“今日”一行的生克，opts.centerText 可替换标题句
+const YQ_EMPTY = { 吉: '期限内无生体、比和之日', 凶: '期限内无克体之日', 平: '期限内无生体、比和、克体之日' }
 function shapeYingqi(yq, opts) {
   const unit = opts.unit
   const iso = (yy, mm, dd) => `${yy}-${pad(mm)}-${pad(dd)}`
@@ -6642,8 +6643,9 @@ function shapeYingqi(yq, opts) {
     strip,
     centerText,
     nowKey: YQ_NOW[unit],
-    // 梅花按日按层排只收合卦气的日子，整个期限都没有时 0 段（神秘学 2026-12-15 定 A）；页面和导出图写这一句
-    emptyText: yq.picks.length ? '' : '期限内无合卦气之日',
+    // 梅花按日按层排只收合卦气的日子，整个期限都没有时 0 段（神秘学 2026-12-15 定 A）；页面和导出图写这一句。
+    // 按走向写明缺的是哪类日子，与 meihua-yingqi.js 的 want 同一口径：吉看生体、比和，凶看克体，平三类都看
+    emptyText: yq.picks.length ? '' : YQ_EMPTY[yq.lane] || YQ_EMPTY['平'],
     today: `${nowGz}${YQ_GZ_SUFFIX[unit]}，${nowRel}`,
     picks: yq.picks.map((p, i) => {
       const seg = [p].concat(p.merged).sort((a, b) => (a.date < b.date ? -1 : 1))
