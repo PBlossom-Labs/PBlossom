@@ -1329,6 +1329,14 @@
   border-top: calc(1 * var(--rpx)) solid var(--hairline);
 }
 
+.yqb-empty {
+  margin-top: calc(32 * var(--rpx));
+  padding-top: calc(32 * var(--rpx));
+  border-top: calc(1 * var(--rpx)) solid var(--hairline);
+  font-size: calc(28 * var(--rpx));
+  color: var(--subtle);
+}
+
 .yqb-col {
   flex: 1;
   min-width: 0;
