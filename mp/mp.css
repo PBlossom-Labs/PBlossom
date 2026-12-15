@@ -519,6 +519,7 @@
 .seg-thumb-of3 { width: calc((100% - calc(12 * var(--rpx))) / 3); }
 .seg-thumb-2 { transform: translateX(100%); }
 .seg-thumb-3 { transform: translateX(200%); }
+.seg-thumb-4 { transform: translateX(300%); }
 
 .seg-item {
   position: relative;
@@ -1213,11 +1214,15 @@
   padding: calc(4 * var(--rpx));
 }
 
+.yq-unit-4 { width: calc(288 * var(--rpx)); }
+
 .yq-unit .seg-item { font-size: calc(24 * var(--rpx)); }
 
 .yq-unit .seg-thumb { top: calc(4 * var(--rpx)); bottom: calc(4 * var(--rpx)); left: calc(4 * var(--rpx)); }
 
 .yq-unit .seg-thumb-of3 { width: calc((100% - calc(8 * var(--rpx))) / 3); }
+
+.yq-unit .seg-thumb-of4 { width: calc((100% - calc(8 * var(--rpx))) / 4); }
 
 /* 时间条 */
 .yq-strip { margin-top: calc(32 * var(--rpx)); }
