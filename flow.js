@@ -1,4 +1,4 @@
-const en=document.documentElement.lang==='en'
+let en=document.documentElement.lang==='en'
 const $=s=>document.querySelector(s),code='PB1000G2085WTTY9C8D0C1GC083S1H6GV'
 const {sin,cos,PI}=Math,red='#bb4a2a'
 
@@ -83,7 +83,7 @@ function sync(){
  if(reduce.matches)chapter=n
  if(n!==prev){
  prev=n;$('.language').hash=n>0?parts[n].id:'';$("#swap").hidden=n!==0;canvas.style.cursor=n===0?"pointer":"default";$('#legend').hidden=n===0;$('#legend').textContent=labels[n]
- document.querySelectorAll('header nav a').forEach((e,i)=>{if(i+1===n)e.setAttribute('aria-current','location');else e.removeAttribute('aria-current')})
+ document.querySelectorAll('header nav a').forEach((e,i)=>{if(e.hash===parts[n].id)e.setAttribute('aria-current','location');else e.removeAttribute('aria-current')})
 
  }
  wake()
@@ -751,3 +751,55 @@ module.exports = {
   // 测试用：直接拼字节、拼文字，造不规范的样例
   _internal: { polymod, hrpExpand, BECH32M_CONST, fieldsToBytes, bytesToFields, bytesToText, textToBytes, castToFields, utf8Encode, utf8Decode, wallSeconds, wallParts },
 }
+
+// Keep the canvas, scroll position and controls alive when changing languages.
+addEventListener('pageshow',()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')))
+const languageLink=$('.language')
+let changing=false
+languageLink.addEventListener('click',async event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return
+  event.preventDefault()
+  if(changing)return
+  changing=true
+  try{
+    const response=await fetch(languageLink.href)
+    if(!response.ok)throw Error('Missing translation')
+    const doc=new DOMParser().parseFromString(await response.text(),'text/html')
+    const next=doc.documentElement.lang
+    if(!doc.querySelector('.tools')||next===document.documentElement.lang)throw Error('Invalid language')
+    const anchor=parts[prev],offset=anchor.getBoundingClientRect().top
+    const url=languageLink.href
+    document.documentElement.classList.remove('ready')
+    en=next==='en'
+    document.documentElement.lang=next
+    document.title=doc.title
+    $('meta[name=description]').content=doc.querySelector('meta[name=description]').content
+    for(const selector of ['header','footer','.hero>a','.part h2','.part p','.part a','#swap','#decode','#copy','#run']){
+      const translated=doc.querySelectorAll(selector)
+      document.querySelectorAll(selector).forEach((el,i)=>{
+        const src=translated[i]
+        if(selector==='header'){
+          el.querySelector('nav').innerHTML=src.querySelector('nav').innerHTML
+          el.querySelector('.logo').ariaLabel=src.querySelector('.logo').ariaLabel
+          el.querySelector('.tools>a:last-child').innerHTML=src.querySelector('.tools>a:last-child').innerHTML
+          const link=src.querySelector('.language')
+          for(const attr of link.attributes)languageLink.setAttribute(attr.name,attr.value)
+          languageLink.textContent=link.textContent
+        }else{
+          el.innerHTML=src.innerHTML
+          if(el.matches('h2'))el.className=src.className
+        }
+      })
+    }
+    const motion=$('#motion')
+    motion.title=paused?(en?'Play motion':'播放动效'):doc.querySelector('#motion').title
+    motion.setAttribute('aria-label',motion.title)
+    if($('#decoded').childElementCount){$('#decoded').replaceChildren();decoded(module.exports)}
+    history.replaceState(null,'',url)
+    window.scrollBy({top:anchor.getBoundingClientRect().top-offset,behavior:'instant'})
+    prev=-1
+    fit()
+    requestAnimationFrame(()=>document.documentElement.classList.add('ready'))
+  }catch{location.assign(languageLink.href)}
+  finally{changing=false}
+})
