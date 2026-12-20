@@ -269,3 +269,11 @@ html[lang=en] #decoded small{letter-spacing:.02em}
  #core pre{font-size:10px}
  .actions{font-size:12px;column-gap:8px}
 }
+
+@media (prefers-color-scheme: dark) {
+  :root { --paper:#191a18; color-scheme:dark }
+  body { --ink:#f1eee6; --rb:#ef8969; --rule:#484944 }
+  .part p, .title em, pre { color:#d2cfc6 }
+  figcaption, #legend, #decoded small, #pbb caption, #pbb th small { color:#b7b5ab }
+  .actions button, .actions a, #run { border-color:#706e66 }
+}

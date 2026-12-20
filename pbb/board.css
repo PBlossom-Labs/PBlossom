@@ -79,3 +79,8 @@ footer{border-top:1px solid var(--rule);color:var(--muted)}
  .ribbon{width:29%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none}}
+@media (prefers-color-scheme:dark){
+ :root{color-scheme:dark;--ink:#f1eee6;--red:#ef8969;--muted:#bdbbb3;--rule:#62645d;background:#191a18}
+ .ribbon path[stroke]{stroke:var(--red)}
+ input::placeholder{color:var(--muted);opacity:1}
+}

@@ -1,6 +1,8 @@
 let en=document.documentElement.lang==='en'
 const $=s=>document.querySelector(s),code='PB1000G2085WTTY9C8D0C1GC083S1H6GV'
-const {sin,cos,PI}=Math,red='#bb4a2a'
+const {sin,cos,PI}=Math
+const dark=matchMedia('(prefers-color-scheme: dark)')
+dark.addEventListener('change',wake)
 
 $('.code').textContent=code
 const canvas=$('canvas'),g=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
@@ -63,7 +65,9 @@ for(const {i,j,q,f,bit,band,strand} of rows){
  g.lineWidth=mix(width(a),width(b),t)*(thin?1.7:1.23)
  function tint(n){return n===6?+(j===1):n===5?+(i===82):n===0?+(band===3):n===1?+(i<3||i>161):n===2?+(i<15||i>=135):n===3?+(Math.abs(i-82)<6):+ink}
  const c=mix(tint(a),tint(b),t)
- g.strokeStyle=c===1?red:c===0?'#24251f':'rgb('+Math.round(36+c*151)+','+Math.round(37+c*37)+','+Math.round(31+c*11)+')'
+ g.strokeStyle=dark.matches
+   ? c===1?'#ef8969':c===0?'#f1eee6':`rgb(${241-2*c},${238-101*c},${230-125*c})`
+   : c===1?'#bb4a2a':c===0?'#24251f':`rgb(${36+151*c},${37+37*c},${31+11*c})`
  g.beginPath()
  const count=a===5||b===5&&t>0?144:a===1&&t===0?2:a===2&&t===0?16:72
  for(let k=0;k<=count;k++){
