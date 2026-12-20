@@ -88,7 +88,7 @@ function sync(){
  if(reduce.matches)chapter=n
  if(n!==prev){
  prev=n;$('.language').hash=n>0?parts[n].id:'';$("#swap").hidden=n!==0;canvas.style.cursor=n===0?"pointer":"default";$('#legend').hidden=n===0;$('#legend').textContent=labels[n]
- document.querySelectorAll('header nav a').forEach((e,i)=>{if(e.hash===parts[n].id)e.setAttribute('aria-current','location');else e.removeAttribute('aria-current')})
+ document.querySelectorAll('header nav a').forEach((e,i)=>{if(e.hash==='#'+parts[n].id)e.setAttribute('aria-current','location');else e.removeAttribute('aria-current')})
 
  }
  wake()
@@ -777,6 +777,7 @@ languageLink.addEventListener('click',async event=>{
     document.documentElement.classList.remove('ready')
     en=next==='en'
     document.documentElement.lang=next
+    labelContents()
     document.title=doc.title
     $('meta[name=description]').content=doc.querySelector('meta[name=description]').content
     for(const selector of ['header','footer','.hero>a','.part h2','.part p','#pbb caption','.part a','#swap','#decode','#copy','#run']){
@@ -809,3 +810,40 @@ languageLink.addEventListener('click',async event=>{
   }catch{location.assign(languageLink.href)}
   finally{changing=false}
 })
+
+// Keep the same navigation links in both layouts, including after a language change.
+const bar = $('header')
+const menu = document.createElement('button')
+menu.className = 'contents'
+menu.type = 'button'
+menu.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9H22"/><path d="M2 15H22"/></svg>'
+const links = bar.querySelector('nav')
+links.id = 'chapters'
+menu.setAttribute('aria-controls',links.id)
+function toggleContents(open){
+  menu.setAttribute('aria-expanded',String(open))
+  bar.classList.toggle('expanded',open)
+}
+function labelContents(){
+  menu.setAttribute('aria-label',en?'Sections':'章节目录')
+}
+bar.insertBefore(menu,links)
+bar.classList.add('has-menu')
+labelContents()
+toggleContents(false)
+menu.onclick=()=>toggleContents(!bar.classList.contains('expanded'))
+document.addEventListener('click',e=>{
+  if(!menu.contains(e.target))toggleContents(false)
+})
+document.addEventListener('focusin',e=>{
+  if(!bar.contains(e.target))toggleContents(false)
+})
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&bar.classList.contains('expanded')){
+    toggleContents(false)
+    menu.focus()
+  }
+})
+window.addEventListener('scroll',()=>{
+  if(bar.classList.contains('expanded'))toggleContents(false)
+},{passive:true})

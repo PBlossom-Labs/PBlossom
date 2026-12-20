@@ -106,7 +106,7 @@ html[lang=en] #copy{width:5em}
 html[lang=en] #run{min-width:5.5em}
 html[lang=en] #swap{letter-spacing:.015em}
 html[lang=en] #decoded small{letter-spacing:.02em}
-@media(max-width:660px){
+@media(max-width:660px),(max-width:940px) and (max-height:540px){
  header{display:flex;gap:6px;padding:0 3.5%;font-size:12px}
  header nav{font-size:12px;gap:2vw}
  header .logo{width:30px}
@@ -160,3 +160,87 @@ html[lang=en] #decoded small{letter-spacing:.02em}
 }
 #pbb th span{color:var(--rb);font-size:12px;margin-right:1.2em}
 #pbb th small{margin-left:1em;color:#65635d}
+
+.contents{display:none}
+@media(max-width:660px),(max-width:940px) and (max-height:540px){
+ header{flex-wrap:nowrap;padding:0 5%;font-size:14px;gap:12px}
+ header .logo{width:36px}
+ header .brand{margin-right:auto}
+ header .tools{gap:18px}
+ header .tools a{min-height:44px}
+ header .language{font-size:13px}
+ header .contents{display:grid;place-items:center;width:44px;height:44px;order:4;margin-right:-10px}
+ .contents svg{width:24px;stroke-width:1.5}
+ .contents path{transform-origin:12px 12px}
+ .expanded .contents path:first-child{transform:rotate(45deg) translateY(3px)}
+ .expanded .contents path:last-child{transform:rotate(-45deg) translateY(-3px)}
+ header nav{position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:4px 6% 18px;display:grid;grid-template-columns:1fr 1fr;gap:0 8%;border-bottom:1px solid var(--rule);font-size:16px}
+ header.has-menu:not(.expanded) nav{visibility:hidden;opacity:0;transform:translateY(-6px)}
+ header nav a{line-height:48px;border-top:1px solid var(--rule)}
+ header nav a[aria-current]{color:var(--rb)}
+ header nav a:after{display:none}
+ header:not(.has-menu) nav{position:static;display:flex;font-size:11px;gap:6px;padding:0;flex-basis:100%}
+ header:not(.has-menu){flex-wrap:wrap}
+}
+@media(max-width:800px) and (orientation:portrait){
+ :root{--head:clamp(54px,8svh,72px);--art:min(39svh,90vw)}
+ html{scroll-snap-type:y mandatory}
+ .hero,.part,footer{scroll-snap-align:start;scroll-snap-stop:always}
+ footer{scroll-snap-align:end;height:80px}
+ .stage{padding-top:var(--head)}
+ .stage:after{content:'';position:absolute;inset:100% 0 auto;height:62px;background:linear-gradient(var(--paper) 68%,transparent);pointer-events:none}
+ figcaption{z-index:1;bottom:-42px;gap:12px;background:none}
+ #motion,#swap{min-height:44px}
+ #motion{min-width:44px}
+ #motion svg{max-width:20px}
+ .hero{padding-bottom:12svh}
+ .hero h1{font-size:min(21vw,124px);letter-spacing:-.055em}
+ .title em{margin-top:10px;font-size:clamp(16px,4.75vw,26px)}
+ .hero>a{min-height:44px;bottom:3svh}
+ .part{padding:calc(var(--head) + var(--art) + 65px) 7% 6svh}
+ .part h2,#core h2{font-size:clamp(38px,11vw,64px)}
+ .part p,#pbb p{margin:14px 0 18px;font-size:15px;line-height:1.75;max-width:100%}
+ .eyebrow{display:none}
+ .part .link{min-height:44px}
+ #pbb th,#pbb td{padding:4px 0;font-size:15px}
+ #pbb table{margin-bottom:6px}
+ .dev nav{margin-top:12px}
+ .dev pre,.api pre{line-height:1.55;min-height:0;margin:10px 0}
+ #run{min-height:36px}
+ #decoded{margin-top:12px}
+ #pbc{padding-bottom:122px}
+ @media(max-height:760px){
+  :root{--art:31svh}
+  .part,#pbb{padding-top:calc(var(--head) + var(--art) + 55px);padding-bottom:22px}
+  .part p,#pbb p{font-size:14px;margin:8px 0;line-height:1.6}
+  #pbb th,#pbb td{padding:2px 0;font-size:14px}
+  #pbc{padding-bottom:115px}
+ }
+ @media(prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
+}
+@media(max-width:660px) and (prefers-reduced-motion:no-preference){
+ .contents path{transition:transform .24s}
+ header nav{transition:opacity .2s,transform .24s,visibility .2s}
+}
+@media(max-width:800px) and (orientation:portrait) and (max-height:620px){
+ :root{--art:27svh}
+ .dev nav{margin-top:0}
+ .dev pre{margin:6px 0}
+}
+@media(max-height:540px) and (orientation:landscape) and (max-width:940px){
+ main{grid-template-columns:53% 47%;margin:0 4%}
+ header .logo{width:32px}
+ header nav a{line-height:40px}
+ .part,.hero{padding:calc(var(--head) + 10px) 0 16px}
+ .part h2,#core h2{font-size:clamp(26px,4.7vw,42px)}
+ .eyebrow{display:none}
+ .part p,#pbb p{font-size:13px;margin:6px 0;line-height:1.5}
+ .dev nav{margin:4px 0}
+ .dev pre,.api pre{margin:5px 0;min-height:0;font-size:10px;line-height:1.45}
+ .code{margin-bottom:4px;font-size:min(1.65vw,13px)}
+ .actions{gap:10px;font-size:12px}
+ #pbc{padding-bottom:112px}
+ #decoded{font-size:11px}
+ .hero h1{font-size:11vw}
+ .title em{font-size:2.5vw}
+}
