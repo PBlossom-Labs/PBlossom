@@ -34,7 +34,7 @@ PBlossom 把《梅花易数》、大六壬、小六壬等古籍里的起卦与�
 
 ## 开始使用
 - [打开官网](https://pblossom.art/)可在电脑和手机浏览器使用。手机上可以添加到主屏幕。
-- **AI / Agent** 可[通过参数链接计算](#ai-与-agent-调用)，获取 JSON 排盘结果。
+- **DeepSeek / Agent** 可[复制提示词调用官网排盘 API](#ai-与-agent-调用)，直接读取 JSON 排盘结果。
 
 记录只保存在你自己的浏览器里，不会上传。
 
@@ -61,25 +61,24 @@ PBlossom 把《梅花易数》、大六壬、小六壬等古籍里的起卦与�
 
 ## AI 与 Agent 调用
 
-普通 HTTP 客户端可直接[请求官网排盘 API](https://pblossom.art/api/v1/calculate?type=meihua&numbers=1%2C2%2C3&datetime=2026-10-25T06%3A30%3A00Z)。下表是浏览器计算页示例，记录不会写入「往昔」。
+能打开外部链接并读取响应的 DeepSeek 或其他 AI 工具，可以用普通 HTTP GET 调用官网排盘 API。接口直接返回 JSON。
 
-> **工具要求**：需要能执行 JavaScript 的浏览器工具；普通 HTTP fetch 无法取得动态计算结果。
+### 复制给 DeepSeek 的梅花提示词
 
-| 计算示例 | 返回内容 |
-| --- | --- |
-| [梅花：1、2、3](https://pblossom.art/compute.html?type=meihua&numbers=1,2,3) | 四柱、卦象与动爻 |
-| [六壬：当下](https://pblossom.art/compute.html?type=liuren) | 四课、三传与课体 |
-| [万年历：当下](https://pblossom.art/compute.html?type=calendar) | 农历、四柱与节气 |
-
-**时间**：默认取浏览器当下时刻。需要指定起卦时间时，在链接后追加带时区的参数，例如：
+这个例子用 **1、2、3** 和 **北京时间 2026-10-25 14:30** 起卦。也可以先[打开示例，查看原始 JSON](https://pblossom.art/api/v1/calculate?type=meihua&numbers=1%2C2%2C3&datetime=2026-10-25T06%3A30%3A00Z)。
 
 ```text
-&datetime=2026-10-25T14:30:00%2B08:00
+请打开 PBlossom 梅花排盘 API，读取它实际返回的 JSON。
+https://pblossom.art/api/v1/calculate?type=meihua&numbers=1%2C2%2C3&datetime=2026-10-25T06%3A30%3A00Z
+
+如果我给了新数字和时间，请用它们替换 numbers 和 datetime。numbers 是三个用英文逗号分隔的正整数，datetime 必须带时区。缺了必要信息就先问我。
+
+排盘成功后请列出本卦、动爻、变卦、体卦、用卦、互卦、体互和用互。互卦是六爻卦名。读盘时，分别对照体互、用互各自和体卦的关系。我还没说问什么时，请先列盘，再问我想了解什么。问事内容留在聊天里。
+
+如果无法打开链接或读取 JSON，请让我把接口返回的内容贴给你。
 ```
 
-**读取**：等待页面完成计算，读取 `#result` 文本或 `window.pblossomResult`，以 `ok` 判断成功与否。
-
-[完整说明 → 参数规则、时区处理与连续调用](compute.md)
+[排盘接口说明](compute.md#官网-http-api)包含四种排盘的参数和示例。[浏览器计算页说明](compute.md#浏览器计算页)适用于能运行 JavaScript 的客户端。
 
 ## 界面展示
 示例统一使用 2026-10-25 14:30：梅花取 **8、1、1**（地天泰，初爻动），六壬取同一时刻（重审课）；往昔里是几条演示记录。

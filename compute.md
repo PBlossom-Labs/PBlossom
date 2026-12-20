@@ -2,9 +2,26 @@
 
 此页在浏览器中调用与主站相同的算法。打开链接即可计算，结果不写入起卦历史、localStorage、sessionStorage、IndexedDB 或服务器数据库。
 
-浏览器执行 JavaScript 后，页面呈现 JSON，也可以直接调用浏览器函数获得对象。普通 HTTP 客户端可改用[官网排盘 API](https://pblossom.art/api/v1/calculate?type=meihua&numbers=1%2C2%2C3&datetime=2026-10-25T06%3A30%3A00Z)。
+## 官网 HTTP API
 
-## 带参数打开
+用 GET 请求 `https://pblossom.art/api/v1/calculate`。服务器计算后直接返回 JSON，适合命令行或能读取外部链接的 AI 工具。[复制给 DeepSeek 的提示词](README.md#复制给-deepseek-的梅花提示词)。
+
+| 计算类型 | 请求示例 | 该类型的参数 |
+| --- | --- | --- |
+| 梅花 | [梅花 1、2、3](https://pblossom.art/api/v1/calculate?type=meihua&numbers=1%2C2%2C3&datetime=2026-10-25T06%3A30%3A00Z) | `type=meihua`，须传 `numbers` |
+| 大六壬 | [大六壬](https://pblossom.art/api/v1/calculate?type=liuren&datetime=2026-10-25T06%3A30%3A00Z) | `type=liuren`，可选 `longitude`、`monthGeneral`、`hourBranch`、`nobleMode` |
+| 小六壬 | [小六壬 1、2、3](https://pblossom.art/api/v1/calculate?type=xiaoliuren&numbers=1%2C2%2C3&datetime=2026-10-25T06%3A30%3A00Z) | `type=xiaoliuren`，可选 `numbers`，省略时按所传时间起课 |
+| 万年历 | [万年历](https://pblossom.art/api/v1/calculate?type=calendar&datetime=2026-10-25T06%3A30%3A00Z) | `type=calendar`，省略 `type` 也会查万年历 |
+
+四种计算都须传带时区的 `datetime`。示例使用 UTC 时间 `2026-10-25T06:30:00Z`，对应北京时间 `2026-10-25T14:30:00+08:00`。把后者放进 URL 时，正号应编码为 `%2B`。如需用当前时间，请先确定当前时刻再传入。涉及报数时，`numbers` 是三个用英文逗号分隔的正安全整数。
+
+成功时返回 HTTP 200，JSON 包含 `ok: true`、`type`、`algorithmVersion`、`input` 和 `data`。梅花示例的 `data` 中，`互卦` 为「风火家人」，同时返回 `体互` 为「巽」、`用互` 为「离」。参数错误返回 HTTP 400，JSON 的 `error.message` 会说明原因。接口只接收排盘参数，请把问事原文留在聊天里。
+
+## 浏览器计算页
+
+浏览器执行 JavaScript 后，`compute.html` 呈现 JSON，也可以直接调用浏览器函数获得对象。下方参数和读取方式适用于这个页面。
+
+### 带参数打开
 
 将示例路径接在官网地址后，例如 `https://pblossom.art/compute.html`。
 
@@ -40,7 +57,7 @@ compute.html?type=liuren&date=2026-10-25&time=14:30&timezone=Asia/Shanghai&longi
 
 备注或中文参数请用 URLSearchParams 编码。只有对应计算类型会使用的参数才有作用；未知参数名返回错误。
 
-## Agent 读取方式
+### Agent 读取方式
 
 1. 用浏览器打开带参数链接。
 2. 等待 `html[data-state="ready"]` 或 `html[data-state="error"]` 出现，二者都表示计算已结束。
@@ -60,7 +77,7 @@ compute.html?type=liuren&date=2026-10-25&time=14:30&timezone=Asia/Shanghai&longi
 {"四柱":"丙午 戊戌 壬申 丁未","本卦":"天泽履","互卦":"风火家人","变卦":"乾为天","动爻":3,"体卦":"乾","用卦":"兑"}
 ```
 
-## 同一页面连续计算
+### 同一页面连续计算
 
 Agent 不必每次重新打开页面。等待入口加载后，在浏览器执行：
 
