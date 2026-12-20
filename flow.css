@@ -158,3 +158,5 @@ html[lang=en] #decoded small{letter-spacing:.02em}
  #pbb table{margin-bottom:6px}
  #pbb th,#pbb td{line-height:1.6}
 }
+#pbb th span{color:var(--rb);font-size:12px;margin-right:1.2em}
+#pbb th small{margin-left:1em;color:#65635d}

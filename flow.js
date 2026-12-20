@@ -792,6 +792,7 @@ languageLink.addEventListener('click',async event=>{
           languageLink.textContent=link.textContent
         }else{
           el.innerHTML=src.innerHTML
+          if(el.matches("#pbb a"))el.setAttribute("href",src.getAttribute("href"))
           if(el.matches('h2'))el.className=src.className
         }
       })

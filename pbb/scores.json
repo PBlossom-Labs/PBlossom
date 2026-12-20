@@ -1,0 +1,116 @@
+{
+  "version": "0.5",
+  "cohort": "extension",
+  "effort": "high",
+  "processScores": {
+    "scale": 100,
+    "questionsPerModel": 60,
+    "final": {
+      "terra": 78.6,
+      "astra": 86.9,
+      "sol": 83.4,
+      "flash": 78.1
+    },
+    "judges": [
+      {
+        "model": "gpt-6.3-astra",
+        "effort": "medium",
+        "means": {
+          "terra": 80.5,
+          "astra": 86.9,
+          "sol": 83.3,
+          "flash": 78.4
+        }
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "means": {
+          "terra": 76.9,
+          "astra": 84.7,
+          "sol": 82.4,
+          "flash": 77.5
+        }
+      }
+    ],
+    "adjudication": {
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "disagreements": 58,
+      "resolved": 58,
+      "affectedResponses": 47,
+      "groups": 8
+    },
+    "date": "2026-12-20"
+  },
+  "automated": {
+    "astra": {
+      "expected": 60,
+      "missing": 0,
+      "invalid": 0,
+      "graded": 60,
+      "directionCount": 58,
+      "directionMatch": 58,
+      "declarationPass": 60,
+      "programMisread": 0,
+      "generalErrors": 0,
+      "fatalErrors": 0,
+      "errors": {},
+      "complete": true,
+      "directionMatchPct": 100,
+      "declarationPassPct": 100,
+      "programMisreadPct": 0
+    },
+    "sol": {
+      "expected": 60,
+      "missing": 0,
+      "invalid": 0,
+      "graded": 60,
+      "directionCount": 58,
+      "directionMatch": 54,
+      "declarationPass": 60,
+      "programMisread": 0,
+      "generalErrors": 0,
+      "fatalErrors": 0,
+      "errors": {},
+      "complete": true,
+      "directionMatchPct": 93.1,
+      "declarationPassPct": 100,
+      "programMisreadPct": 0
+    },
+    "terra": {
+      "expected": 60,
+      "missing": 0,
+      "invalid": 0,
+      "graded": 60,
+      "directionCount": 58,
+      "directionMatch": 42,
+      "declarationPass": 60,
+      "programMisread": 0,
+      "generalErrors": 0,
+      "fatalErrors": 0,
+      "errors": {},
+      "complete": true,
+      "directionMatchPct": 72.41,
+      "declarationPassPct": 100,
+      "programMisreadPct": 0
+    },
+    "flash": {
+      "expected": 60,
+      "missing": 0,
+      "invalid": 0,
+      "graded": 60,
+      "directionCount": 58,
+      "directionMatch": 47,
+      "declarationPass": 60,
+      "programMisread": 0,
+      "generalErrors": 0,
+      "fatalErrors": 0,
+      "errors": {},
+      "complete": true,
+      "directionMatchPct": 81.03,
+      "declarationPassPct": 100,
+      "programMisreadPct": 0
+    }
+  }
+}

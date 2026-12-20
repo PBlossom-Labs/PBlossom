@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型排行榜 · PBlossom Bench</title><meta name="description" content="同一张盘，不同的解读。PBlossom Bench 用 60 道梅花易数题，比较 AI 如何读盘、取舍和作答。">
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css">
+<script defer src="board.js"></script></head>
+<body>
+<header><a class="brand" href="../#pbb"><img src="../assets/logo.svg" width="34" height="34" alt="">PBlossom</a>
+<nav><a href="#method">评测方法</a><a class="lang" href="en.html">EN</a><a href="https://pblossom.art/">打开应用<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></nav></header>
+<main>
+<section class="intro"><div><div class="kicker">PBlossom Bench &ensp; / &ensp; v0.5</div><h1>模型排行榜</h1>
+<p>梅花易数 · 每个模型 60 题 · 双评委盲评</p></div><svg class="ribbon" aria-hidden="true" viewBox="0 0 700 270"><path d="M0 140 C165 185 219 -105 383 91 S570 245 700 65" /><path d="M0 141.4 C165 180.5 219 -92.875 383 93.25 S570 237.75 700 66.35" /><path d="M0 142.8 C165 176 219 -80.75 383 95.5 S570 230.5 700 67.7" /><path d="M0 144.2 C165 171.5 219 -68.625 383 97.75 S570 223.25 700 69.05" /><path d="M0 145.6 C165 167 219 -56.5 383 100 S570 216 700 70.4" /><path d="M0 147 C165 162.5 219 -44.375 383 102.25 S570 208.75 700 71.75" /><path d="M0 148.4 C165 158 219 -32.25 383 104.5 S570 201.5 700 73.1" /><path d="M0 149.8 C165 153.5 219 -20.125 383 106.75 S570 194.25 700 74.45" /><path d="M0 151.2 C165 149 219 -8 383 109 S570 187 700 75.8" /><path d="M0 152.6 C165 144.5 219 4.125 383 111.25 S570 179.75 700 77.15" /><path d="M0 154 C165 140 219 16.25 383 113.5 S570 172.5 700 78.5" /><path d="M0 155.4 C165 135.5 219 28.375 383 115.75 S570 165.25 700 79.85" /><path d="M0 156.8 C165 131 219 40.5 383 118 S570 158 700 81.2" /><path d="M0 158.2 C165 126.5 219 52.625 383 120.25 S570 150.75 700 82.55" /><path d="M0 159.6 C165 122 219 64.75 383 122.5 S570 143.5 700 83.9" /><path d="M0 161 C165 117.5 219 76.875 383 124.75 S570 136.25 700 85.25" /><path d="M0 162.4 C165 113 219 89 383 127 S570 129 700 86.6" /><path d="M0 163.8 C165 108.5 219 101.125 383 129.25 S570 121.75 700 87.95" /><path d="M0 165.2 C165 104 219 113.25 383 131.5 S570 114.5 700 89.3" /><path d="M0 166.6 C165 99.5 219 125.375 383 133.75 S570 107.25 700 90.65" /><path d="M0 168 C165 95 219 137.5 383 136 S570 100 700 92" stroke="#ba482c" stroke-width="2"/><path d="M0 169.4 C165 90.5 219 149.625 383 138.25 S570 92.75 700 93.35" /><path d="M0 170.8 C165 85.99999999999999 219 161.75 383 140.5 S570 85.5 700 94.7" /><path d="M0 172.2 C165 81.50000000000001 219 173.875 383 142.75 S570 78.25 700 96.05" /><path d="M0 173.6 C165 77 219 186 383 145 S570 71 700 97.4" /><path d="M0 175 C165 72.5 219 198.125 383 147.25 S570 63.75 700 98.75" /><path d="M0 176.4 C165 68 219 210.25 383 149.5 S570 56.5 700 100.1" /><path d="M0 177.8 C165 63.499999999999986 219 222.375 383 151.75 S570 49.25 700 101.45" /><path d="M0 179.2 C165 59.000000000000014 219 234.5 383 154 S570 42 700 102.8" /><path d="M0 180.6 C165 54.5 219 246.625 383 156.25 S570 34.75 700 104.15" /><path d="M0 182 C165 50 219 258.75 383 158.5 S570 27.5 700 105.5" /><path d="M0 183.4 C165 45.5 219 270.875 383 160.75 S570 20.25 700 106.85" /><path d="M0 184.8 C165 41 219 283 383 163 S570 13 700 108.2" /><path d="M0 186.2 C165 36.5 219 295.125 383 165.25 S570 5.75 700 109.55" /><path d="M0 187.6 C165 32 219 307.25 383 167.5 S570 -1.5 700 110.9" /><path d="M0 189 C165 27.5 219 319.375 383 169.75 S570 -8.75 700 112.25" /><path d="M0 190.4 C165 23 219 331.5 383 172 S570 -16 700 113.6" /><path d="M0 191.8 C165 18.5 219 343.625 383 174.25 S570 -23.25 700 114.95" /><path d="M0 193.2 C165 14 219 355.75 383 176.5 S570 -30.5 700 116.3" /><path d="M0 194.6 C165 9.5 219 367.875 383 178.75 S570 -37.75 700 117.65" /><path d="M0 196 C165 5 219 380 383 181 S570 -45 700 119" /></svg></section>
+<section id="board" aria-label="模型排行榜">
+<div class="controls"><div role="group" aria-label="显示范围"><button id="best" aria-pressed="true">每家最高分</button><button id="all" aria-pressed="false">全部模型</button></div>
+<label><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input type="search" autocomplete="off" placeholder="搜索模型或厂商" aria-label="搜索模型或厂商"></label></div>
+<div class="cols"><span>#</span><span>模型</span><span class="scale">0 — 100</span><span>分析分</span></div>
+<details class="model" data-top="true" data-search="Astra 6.3 OpenAI gpt-6.3-astra">
+<summary><span class="rank">01</span><span class="name">Astra 6.3<small>OpenAI</small></span><span class="trace" aria-hidden="true"><i style="width:86.9%"></i></span><span class="score">86.9</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18"/><path d="M10 2V18"/></svg></summary>
+<div class="detail"><code>gpt-6.3-astra</code><dl>
+<dt>Astra 初评</dt><dd>86.9</dd>
+<dt>Sol 初评</dt><dd>84.7</dd>
+<dt>读盘声明合格</dt><dd>60 / 60</dd>
+<dt>判断方向与参考一致</dt><dd>58 / 58</dd>
+</dl></div></details>
+<details class="model" hidden data-top="false" data-search="Sol 6.2 OpenAI gpt-6.2-sol">
+<summary><span class="rank">02</span><span class="name">Sol 6.2<small>OpenAI</small></span><span class="trace" aria-hidden="true"><i style="width:83.4%"></i></span><span class="score">83.4</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18"/><path d="M10 2V18"/></svg></summary>
+<div class="detail"><code>gpt-6.2-sol</code><dl>
+<dt>Astra 初评</dt><dd>83.3</dd>
+<dt>Sol 初评</dt><dd>82.4</dd>
+<dt>读盘声明合格</dt><dd>60 / 60</dd>
+<dt>判断方向与参考一致</dt><dd>54 / 58</dd>
+</dl></div></details>
+<details class="model" hidden data-top="false" data-search="Terra 6.1 OpenAI gpt-6.1-terra">
+<summary><span class="rank">03</span><span class="name">Terra 6.1<small>OpenAI</small></span><span class="trace" aria-hidden="true"><i style="width:78.6%"></i></span><span class="score">78.6</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18"/><path d="M10 2V18"/></svg></summary>
+<div class="detail"><code>gpt-6.1-terra</code><dl>
+<dt>Astra 初评</dt><dd>80.5</dd>
+<dt>Sol 初评</dt><dd>76.9</dd>
+<dt>读盘声明合格</dt><dd>60 / 60</dd>
+<dt>判断方向与参考一致</dt><dd>42 / 58</dd>
+</dl></div></details>
+<details class="model" data-top="true" data-search="DeepSeek Flash DeepSeek deepseek-flash">
+<summary><span class="rank">02</span><span class="name">DeepSeek Flash<small>DeepSeek</small></span><span class="trace" aria-hidden="true"><i style="width:78.1%"></i></span><span class="score">78.1</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18"/><path d="M10 2V18"/></svg></summary>
+<div class="detail"><code>deepseek-flash</code><dl>
+<dt>Astra 初评</dt><dd>78.4</dd>
+<dt>Sol 初评</dt><dd>77.5</dd>
+<dt>读盘声明合格</dt><dd>60 / 60</dd>
+<dt>判断方向与参考一致</dt><dd>47 / 58</dd>
+</dl></div></details>
+<p id="empty" role="status" hidden>没有找到相关模型。</p>
+<div class="note"><span>分数衡量解读质量，不代表预测准确率。</span><time>2026-12-20</time></div>
+</section>
+<section id="method"><h2>评测方法</h2><div><details><summary>分数怎么算？<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18"/><path d="M10 2V18"/></svg></summary><p>每个模型独立作答 60 题，推理档位为 High。每题给出盘面，隐去参考结论。评委逐条查对原文，净得分除以正分总和，限制在 0 到 1 后乘以 100。一般错误每项扣 3 分，最低 0 分。重大读盘错误封顶 40 分。最后取 60 题的平均分。</p></details>
+<details><summary>为什么总分可能高于两位评委的初评？<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18"/><path d="M10 2V18"/></svg></summary><p>两位 AI 评委 Astra 6.3 和 Sol 6.2 分别盲评，均使用 Medium。47 份答卷出现 58 处分歧，由独立的 Astra 6.3 Medium 会话匿名裁决。逐条裁定后重新计分，因此最终分可能高于两次初评。普通错项和违背原文等非二元扣分沿用主评委 Astra 的记录。</p></details>
+<details><summary>这个分数代表预测准确率吗？<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18"/><path d="M10 2V18"/></svg></summary><p>分数衡量解读与评分标准的一致程度，不能换算成预测准确率。两道天时题不判方向，其余 58 题的方向一致数只供参考，临近分档边界时允许相邻档。两位评委也参加了测试，可能偏好同系列模型。每题只答一次，微小分差不宜解读为稳定优势。</p></details>
+<details><summary>榜单收录了哪些结果？<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H18"/><path d="M10 2V18"/></svg></summary><p>本页仅列 PBB 0.5 梅花易数扩展组。每家选取本组得分最高的一款，分数相同时沿用报告顺序。切换到全部模型可查看同一家其他结果。本组评委与首批方案不同，成绩单独列出。Flash 首题因输出额度不足未返回答案，提高上限后补答。</p></details></div></section>
+</main><footer><a href="../#pbb">PBlossom</a><a href="scores.json" download>下载评分数据 · JSON<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></footer>
+</body></html>
