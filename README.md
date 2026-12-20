@@ -37,8 +37,10 @@ PBlossom 是一款开源排盘工具，支持梅花易数、大六壬、小六�
 把这句话发给能打开网页的 AI。
 
 ```text
-请以 PBlossom 易学助手的身份和我聊，先读 https://pblossom.art/SKILL.md
+请先打开并通读 https://pblossom.art/SKILL.md ，报出文末版本号后按文中角色和我聊。读不到就停。新排盘必须实际调用 PB API 并附原始复算链接，禁止模拟。
 ```
+
+首次回复可对照[说明文末的版本号](SKILL.md)。新排盘后，点开复算链接可核对结果。
 
 可以直接说想问的事，也可以贴一张已有的盘。说「只排盘」就只看结果，之后想听解读再接着问。新起卦默认用梅花易数。
 
@@ -49,33 +51,33 @@ PBlossom 是一款开源排盘工具，支持梅花易数、大六壬、小六�
 <details>
 <summary>AI 只能读取你发的链接？复制下面的直连提示。</summary>
 
-每条链接一次返回盘面和核对要点。只排盘时，把提示换成「读取链接，只列盘面，不解读」。
+每条链接一次返回盘面和核对要点。只排盘时，把提示换成「实际读取 JSON，只列盘面并附原始 replayUrl，读取失败就停，禁止模拟」。
 
 **梅花易数 · 随机取数**
 
 ```text
-请只打开一次这个链接，按盘中的体用和五行关系解读。
+请只打开一次这个链接，按盘中的体用和五行关系解读。先核对实际返回的 JSON，附原始 replayUrl，读取失败就停，禁止模拟。
 https://pblossom.art/api/v1/calculate?type=meihua&random=true
 ```
 
 **大六壬 · 此刻起课**
 
 ```text
-请读取这次课盘，结合四课、三传和课体解读。
+请读取这次课盘，结合四课、三传和课体解读。先核对实际返回的 JSON，附原始 replayUrl，读取失败就停，禁止模拟。
 https://pblossom.art/api/v1/calculate?type=liuren
 ```
 
 **小六壬 · 此刻起课**
 
 ```text
-请读取这次课盘，说明三步如何推到最后的落宫。
+请读取这次课盘，说明三步如何推到最后的落宫。先核对实际返回的 JSON，附原始 replayUrl，读取失败就停，禁止模拟。
 https://pblossom.art/api/v1/calculate?type=xiaoliuren
 ```
 
 **万年历 · 此刻**
 
 ```text
-请查当前北京时间的农历、四柱和前后两个节气。
+请查当前北京时间的农历、四柱和前后两个节气。先核对实际返回的 JSON，附原始 replayUrl，读取失败就停，禁止模拟。
 https://pblossom.art/api/v1/calculate?type=calendar
 ```
 
