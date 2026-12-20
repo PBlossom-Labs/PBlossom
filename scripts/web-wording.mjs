@@ -13,6 +13,10 @@ const JS_RULES = [
 const WXML_RULES = [
   ['>*任取三个正整数，或按当前时间<', '>*闭目静思所念，任取三个正整数，或按当前时间<'],
   ['>*任取三个正整数<', '>*闭目静思所念，任取三个正整数<'],
+  [
+    '<view wx:else class="caption list-foot">长按记录可删除</view>',
+    '<view wx:else class="caption list-foot"><text class="web-phone">长按记录可删除</text><text class="web-desk">右键点击记录可删除</text></view>',
+  ],
 ]
 const used = new Set()
 const swap = (src, from, to, key) => {
