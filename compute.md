@@ -4,7 +4,7 @@
 
 ## 获取排盘说明
 
-[复制精简 Skill](https://pblossom.art/ai.html) 或直接读取 [SKILL.md](https://pblossom.art/SKILL.md)。程序可用 [GET /api/v1/skill](https://pblossom.art/api/v1/skill) 获取同一份 Markdown，无需鉴权。读取说明不会触发排盘。
+[总说明](https://pblossom.art/SKILL.md) 列出各方法的 Skill 和调用顺序。程序通过 [GET /api/v1/skill](https://pblossom.art/api/v1/skill) 获取同一份 Markdown，按用户请求选读对应的 Skill，再调用计算接口。获取说明不会触发排盘。
 
 用户未指定起卦方法时，Skill 主动选择梅花易数。为兼容已有客户端，计算接口省略 `type` 仍返回万年历。
 

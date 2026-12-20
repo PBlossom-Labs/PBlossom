@@ -1,27 +1,25 @@
 ---
 name: pblossom
-description: 用户要求用 PB 起卦、排盘、复算或查历法时使用。支持梅花易数、大六壬、小六壬和万年历。
+description: 使用 PBlossom 排盘或查询历法时，按用户的请求选择对应方法和接口。
 ---
 
-# PBlossom 排盘
+# PBlossom 使用说明
 
-用户想起卦但未指定方法时，默认用梅花易数。点名其他方法时按要求选择，不支持的方法不擅自替换。已有盘面或复算链接时沿用原盘，不重新起卦。只收到本说明时，等用户提问。
+只收到说明时先等用户提问。已有盘面或复算链接时沿用原盘。用户只说「起一卦」或「帮我算算」时默认梅花易数，不必让用户挑方法。
 
-## 取盘
+## 选择方法
 
-用 GET 读取 JSON，只传排盘参数，问事原文留在对话里。
+只读本次需要的那一份 Skill，按里面的步骤调用接口。先识别完整名称，避免把「小六壬」当成「六壬」。
 
-- 梅花易数 https://pblossom.art/api/v1/calculate?type=meihua&random=true
-- 大六壬 https://pblossom.art/api/v1/calculate?type=liuren
-- 小六壬 https://pblossom.art/api/v1/calculate?type=xiaoliuren
-- 查历法 https://pblossom.art/api/v1/calculate?type=calendar
+- [梅花易数](https://pblossom.art/skills/meihua/SKILL.md)　默认起卦，或用户指定梅花、报三个数起卦。
+- [大六壬](https://pblossom.art/skills/liuren/SKILL.md)　用户说六壬、大六壬，或要求看四课三传。
+- [小六壬](https://pblossom.art/skills/xiaoliuren/SKILL.md)　用户指定小六壬，按时间或报数起课。
+- [万年历](https://pblossom.art/skills/calendar/SKILL.md)　只查农历、四柱或节气。
 
-梅花未报数时只随机取一次。用户明确报了三个正整数，就按原顺序把 random=true 换成 numbers=a,b,c。小六壬默认按时间起课，报数时追加 &numbers=a,b,c。用实际数字替换 a,b,c，报数不全先问清。
+用户明确指定的方法优先。尚未支持的方法请说明情况，不自行改用梅花。只有用户要求合参时才同时使用多种方法。
 
-默认用请求时的北京时间。指定时间时用 datetime 参数传带时区的 ISO 8601 时间，正号编码为 %2B。时区不明先确认。大六壬可按需传 longitude（东经为正）、monthGeneral（月将）、hourBranch（占时）和 nobleMode（day 或 night）。
+## 调用与复核
 
-## 读盘
+只发送计算参数，问事和身份信息留在对话里。指定时间用带时区的 datetime，未指定则按请求时的北京时间计算。完整参数见 [API 使用文档](https://pblossom.art/llms.txt)。
 
-确认 ok 为 true，核对类型、北京时间和实际取数。按 guide 和 data 先报盘面，再结合问题简短解读。梅花沿用返回的体用与五行生克方向，大六壬看四课三传，小六壬说明三步落宫。查历法只报所问内容。附 replayUrl 供复算。
-
-若请求失败，说明原因。无法联网时把选好的链接交给用户，请他贴回 JSON。未取得结果不编造盘面。
+核对返回的 ok、type 和 input。按 data 和 guide 先报计算结果，再结合问题解释，沿用 PB 给出的生克方向。附 replayUrl 供复算，有 webUrl 时可附网页版。没有拿到结果时说明原因，给用户对应的请求链接或请他贴回原始 JSON，不编造盘面。

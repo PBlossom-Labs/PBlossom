@@ -11,9 +11,9 @@
     "/api/v1/skill": {
       "get": {
         "operationId": "getSkill",
-        "summary": "读取精简排盘说明，不触发计算",
+        "summary": "读取排盘总说明和各方法的 Skill 链接，不触发计算",
         "responses": {
-          "200":{"description":"PBlossom Skill 原文","content":{"text/markdown":{"schema":{"type":"string"}}}}
+          "200":{"description":"PBlossom 总说明","content":{"text/markdown":{"schema":{"type":"string"}}}}
         }
       }
     },

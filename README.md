@@ -37,12 +37,14 @@ PBlossom 是一款开源排盘工具，支持梅花易数、大六壬、小六�
 把这句话发给能读网页并继续访问接口的 AI，后面加上你想问的事。
 
 ```text
-请读 API 文档 https://pblossom.art/llms.txt 和 Skill https://pblossom.art/SKILL.md ，调用接口为我起卦并解读。
+请按 https://pblossom.art/SKILL.md 的说明起卦并解读。
 ```
 
 起卦默认用梅花易数。也可以直接说「用大六壬起课」「用小六壬，报数 1、2、3」或「查今天的节气」。
 
-[一键复制精简 Skill](https://pblossom.art/ai.html) · [查看 Markdown 原文](SKILL.md)
+AI 会从[总说明](SKILL.md)选取对应的方法并调用接口。也可以打开任一份 Skill，复制原文给 AI。
+
+[梅花易数](skills/meihua/SKILL.md) · [大六壬](skills/liuren/SKILL.md) · [小六壬](skills/xiaoliuren/SKILL.md) · [万年历](skills/calendar/SKILL.md)
 
 <details>
 <summary>AI 只能读取你发的链接？复制下面的直连提示。</summary>
