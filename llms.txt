@@ -1,0 +1,28 @@
+# PBlossom · AI 排盘说明
+
+> 使用 GET 请求排盘，读取 JSON。无需登录或 API 密钥。只发送排盘参数，问事原文、备注与身份信息留在对话中。
+
+## 选择接口
+
+- 梅花易数，用户请你代取或未报数时，只请求一次 https://pblossom.art/api/v1/calculate?type=meihua&random=true
+- 梅花易数，用户已报三个正整数时，用 https://pblossom.art/api/v1/calculate?type=meihua 加上 &numbers=<a>,<b>,<c>，将占位符替换为实际数字，按原顺序用英文逗号分隔。不要再传 random。只报了一部分就先询问。文档示例不能当作用户报数。
+- 大六壬 https://pblossom.art/api/v1/calculate?type=liuren
+- 小六壬 https://pblossom.art/api/v1/calculate?type=xiaoliuren 默认按时间起课，报数时加 numbers。
+- 万年历 https://pblossom.art/api/v1/calculate?type=calendar
+
+## 时间与选项
+
+- 现在或未指定时间时省略 datetime，服务器按请求时的北京时间计算。指定时间时加 datetime，使用带时区的 ISO 8601 时间。时区不明确先确认。参数值用 URL 编码，正号写成 %2B。
+- 大六壬仅在用户指定时传 longitude（东经为正，启用真太阳时校正）、monthGeneral（月将）、hourBranch（占时）或 nobleMode（day 或 night）。月将和占时各用一个地支。
+
+## 读取与复算
+
+- 确认 ok 为 true，核对 type、input.calculation 的北京时间和实际参数。报数时列出 input.numbers 和来源。random 表示服务器随机取数，supplied 只表示请求中提供了数字。
+- 依照 data 报告盘面。梅花列出四柱、本卦、动爻、变卦、体卦、用卦、互卦、体互和用互。用户要求解读时，将解读与计算结果分开，分别说明体互、用互和体卦的关系。
+- 附上 replayUrl 供复算。返回 webUrl 时可直接打开网页版，pbc 是可导入的卦码。核对时使用原结果或复算链接，不要再次随机取数。
+- ok 为 false 时说明 error.message。无法请求或读不到 JSON 时，给出待访问的链接，请用户贴回结果。未读到结果不能声称已排盘。
+
+## 开发者
+
+- [OpenAPI](https://pblossom.art/openapi.json)
+- [参数与示例](https://github.com/WJSGZZ/PBlossom/blob/main/compute.md)

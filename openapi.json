@@ -1,0 +1,69 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PBlossom 排盘 API",
+    "version": "1.0.0",
+    "description": "只传计算参数。问事内容、个人信息和备注留在对话中。"
+  },
+  "servers": [{"url":"https://pblossom.art"}],
+  "externalDocs": {"url":"https://pblossom.art/llms.txt"},
+  "paths": {
+    "/api/v1/calculate": {
+      "get": {
+        "operationId": "calculate",
+        "summary": "按北京时间排盘或查询历法",
+        "description": "梅花须提供 numbers 或 random=true，二选一。只取一次随机数。小六壬可选 numbers。大六壬可选经度、月将、占时和贵人模式。复算用返回的 replayUrl。",
+        "parameters": [
+          {"name":"type","in":"query","description":"梅花、大六壬、小六壬或万年历","schema":{"type":"string","enum":["meihua","liuren","xiaoliuren","calendar"],"default":"calendar"}},
+          {"name":"numbers","in":"query","description":"梅花或小六壬，三个正整数按原顺序用英文逗号分隔","schema":{"type":"string","pattern":"^0*[1-9][0-9]*,0*[1-9][0-9]*,0*[1-9][0-9]*$"}},
+          {"name":"random","in":"query","description":"仅梅花。需要代取时传 true，否则省略。","schema":{"type":"boolean","enum":[true]}},
+          {"name":"datetime","in":"query","description":"带时区的完整时间。现在起卦请省略。","schema":{"type":"string","format":"date-time"}},
+          {"name":"longitude","in":"query","description":"仅大六壬，真太阳时校正，东经为正","schema":{"type":"number","minimum":-180,"maximum":180}},
+          {"name":"monthGeneral","in":"query","description":"仅大六壬，手动指定月将","schema":{"$ref":"#/components/schemas/Branch"}},
+          {"name":"hourBranch","in":"query","description":"仅大六壬，手动指定占时","schema":{"$ref":"#/components/schemas/Branch"}},
+          {"name":"nobleMode","in":"query","description":"仅大六壬，昼贵或夜贵","schema":{"type":"string","enum":["day","night"]}}
+        ],
+        "responses": {
+          "200":{"description":"排盘结果","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Result"}}}},
+          "400":{"$ref":"#/components/responses/Error"},
+          "429":{"$ref":"#/components/responses/Error"},
+          "500":{"$ref":"#/components/responses/Error"}
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Branch":{"type":"string","enum":["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"]},
+      "Result":{
+        "type":"object",
+        "required":["ok","type","algorithmVersion","input","data","replayUrl"],
+        "properties":{
+          "ok":{"type":"boolean","const":true},
+          "type":{"type":"string","enum":["meihua","liuren","xiaoliuren","calendar"]},
+          "algorithmVersion":{"type":"string"},
+          "input":{"type":"object","required":["instant","calculation"],"properties":{
+            "instant":{"type":"string","format":"date-time"},
+            "calculation":{"type":"object","required":["date","time","timezone"],"properties":{"date":{"type":"string"},"time":{"type":"string"},"timezone":{"type":"string"}}},
+            "numbers":{"type":"array","items":{"type":"integer","minimum":1},"minItems":3,"maxItems":3},
+            "numberSource":{"type":"string","enum":["random","supplied"]},
+            "longitude":{"type":"number"},
+            "overrides":{"type":"object"}
+          }},
+          "data":{"type":"object","description":"按计算类型返回中文字段。盘面与解读分开呈现。"},
+          "replayUrl":{"type":"string","format":"uri","description":"固定起课参数的复算链接"},
+          "webUrl":{"type":"string","format":"uri","description":"可用时返回网页版排盘链接"},
+          "pbc":{"type":"string","description":"可用时返回可导入的卦码"}
+        }
+      }
+    },
+    "responses":{
+      "Error":{"description":"参数错误、请求过多或计算失败","content":{"application/json":{"schema":{
+        "type":"object","required":["ok","error"],"properties":{
+          "ok":{"type":"boolean","const":false},
+          "error":{"type":"object","required":["code","message"],"properties":{"code":{"type":"string"},"message":{"type":"string"}}}
+        }
+      }}}}
+    }
+  }
+}

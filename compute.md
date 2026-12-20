@@ -1,6 +1,6 @@
-# 一次性计算入口
+# 排盘接口与浏览器计算
 
-此页在浏览器中调用与主站相同的算法。打开链接即可计算，结果不写入起卦历史、localStorage、sessionStorage、IndexedDB 或服务器数据库。
+[AI 调用说明](https://pblossom.art/llms.txt) · [OpenAPI](https://pblossom.art/openapi.json)
 
 ## 官网 HTTP API
 
@@ -8,16 +8,20 @@
 
 | 计算类型 | 请求示例 | 该类型的参数 |
 | --- | --- | --- |
-| 梅花 | [梅花 1、2、3](https://pblossom.art/api/v1/calculate?type=meihua&numbers=1%2C2%2C3&datetime=2026-10-25T06%3A30%3A00Z) | `type=meihua`，须传 `numbers` |
+| 梅花 | [梅花 1、2、3](https://pblossom.art/api/v1/calculate?type=meihua&numbers=1%2C2%2C3&datetime=2026-10-25T06%3A30%3A00Z) | `type=meihua`，传 `numbers` 或 `random=true`，二选一 |
 | 大六壬 | [大六壬（此刻）](https://pblossom.art/api/v1/calculate?type=liuren) | `type=liuren`，可选 `longitude`、`monthGeneral`、`hourBranch`、`nobleMode` |
 | 小六壬 | [小六壬（此刻）](https://pblossom.art/api/v1/calculate?type=xiaoliuren) | `type=xiaoliuren`，可选 `numbers`，省略报数时按时间起课 |
 | 万年历 | [万年历（此刻）](https://pblossom.art/api/v1/calculate?type=calendar) | `type=calendar`，省略 `type` 也会查万年历 |
 
-四种计算都可省略 `datetime`，由服务器取接到请求的时刻，按北京时间（UTC+08:00）排盘。指定时间时，传带时区的 `datetime`。例如 `2026-10-25T06:30:00Z` 与 `2026-10-25T14:30:00+08:00` 表示同一时刻。把后者放进 URL 时，正号应编码为 `%2B`。需要复算同一卦时，把响应中的 `input.instant` 用作下一次的 `datetime`。涉及报数时，`numbers` 是三个用英文逗号分隔的正安全整数。
+四种计算都可省略 `datetime`，由服务器取接到请求的时刻，按北京时间（UTC+08:00）排盘。指定时间时，传带时区的 `datetime`。例如 `2026-10-25T06:30:00Z` 与 `2026-10-25T14:30:00+08:00` 表示同一时刻。把后者放进 URL 时，正号应编码为 `%2B`。复算请直接打开返回的 `replayUrl`。它固定原始时刻、数字和选项。涉及报数时，`numbers` 是三个用英文逗号分隔的正安全整数。
+
+梅花随机起卦使用 [random=true](https://pblossom.art/api/v1/calculate?type=meihua&random=true)，每次请求都会重新取三个 1–120 的整数，允许重复。请保留第一次成功的结果。`input.numberSource` 标明数字来自服务端随机取数（`random`）或请求参数（`supplied`）。
 
 大六壬的 `longitude` 为十进制度数，范围 −180 到 180，东经为正，传入时启用真太阳时校正。需要手动指定月将或占时时，分别用 `monthGeneral` 和 `hourBranch`，值为一个地支。需要指定昼贵或夜贵时，用 `nobleMode=day` 或 `nobleMode=night`。这些参数都可省略，由排盘规则自动处理。
 
-成功时返回 HTTP 200，JSON 包含 `ok: true`、`type`、`algorithmVersion`、`input` 和 `data`。梅花示例的 `data` 中，`互卦` 为「风火家人」，同时返回 `体互` 为「巽」、`用互` 为「离」。参数错误返回 HTTP 400，JSON 的 `error.message` 会说明原因。接口只接收排盘参数，请把问事原文留在聊天里。
+成功时返回 HTTP 200，JSON 包含 `ok: true`、`type`、`algorithmVersion`、`input`、`data` 和 `replayUrl`。若卦码能完整复现盘面，还会返回 `pbc`（卦码）和 `webUrl`（网页版链接）。
+
+梅花示例的 `data` 中，`互卦` 为「风火家人」，同时返回 `体互` 为「巽」、`用互` 为「离」。参数错误返回 HTTP 400，JSON 的 `error.message` 会说明原因。接口只接收排盘参数，请把问事原文留在聊天里。
 
 ## 浏览器计算页
 
