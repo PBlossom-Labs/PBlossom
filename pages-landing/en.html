@@ -1,0 +1,51 @@
+<!doctype html><html lang="en" data-page="home"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PBlossom · Chinese Calendar and Divination Charts</title>
+<meta name="description" content="Explore the Chinese calendar, cast a divination chart, and share it with a single code. Build with the PBlossom API or run calculations offline.">
+<meta name="referrer" content="no-referrer">
+<script src="./redirect.js"></script>
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh-CN" href="./">
+<link rel="alternate" hreflang="en" href="./en.html">
+<link rel="stylesheet" href="./flow.css">
+<header><div class="brand"><a class="logo" href="#" aria-label="PBlossom home"><svg aria-hidden="true" viewBox="-20 -20 240 240" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- 橙色区域：单一路径 + 挖空灰圆位置 -->
+  <path fill="#DA7756" fill-rule="evenodd"
+        d="
+          M 55,10
+          L 145,10
+          A 45,45 0 0 1 145,100
+          A 45,45 0 0 0 100,145
+          A 45,45 0 0 1 10,145
+          L 10,55
+          A 45,45 0 0 1 55,10
+          Z
+
+          M 145,100
+          A 45,45 0 1 1 145,190
+          A 45,45 0 1 1 145,100
+          Z
+        " />
+
+  <!-- 灰色圆：完整独立 -->
+  <circle cx="145" cy="145" r="45" fill="#B1ADA1" />
+
+</svg></a><a class="language" href="./" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文">中文</a></div><nav><a href="#time">Calendar</a><a href="#charts">Charts</a><a href="#pbc">PBC</a><a href="#api">API</a><a href="#core">Core</a></nav><a href="https://pblossom.art/">Open app<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><g><path d="M3 13L13 3M4 3H13V12"/><path transform="translate(-14 14)" d="M3 13L13 3M4 3H13V12"/></g></svg></a></header>
+
+<main><figure class="stage"><canvas aria-hidden="true"></canvas><figcaption><button id="swap" aria-pressed="false">Change pattern</button><span id="legend" hidden></span><button id="motion" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 4V16M13 4V16"/><path class="play" d="M6 4L16 10L6 16Z"/></svg></button></figcaption></figure>
+<div class="story"><section class="hero" id="home"><div class="title"><h1>PBlossom</h1><em>Ancient Wisdom, Modern Elegance</em></div><a href="#time">Explore<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><g><path d="M3 13L13 3M4 3H13V12"/><path transform="translate(-14 14)" d="M3 13L13 3M4 3H13V12"/></g></svg></a></section>
+<section id="time" class="part">
+<article><div class="eyebrow">01</div><h2>Calendar</h2><p>See where a moment falls in the Chinese calendar. Choose a date and time to find its lunar date, solar term, and Four Pillars.</p><a class="link" href="https://pblossom.art/?s=1&amp;p=calendar">Open calendar<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><g><path d="M3 13L13 3M4 3H13V12"/><path transform="translate(-14 14)" d="M3 13L13 3M4 3H13V12"/></g></svg></a></article></section>
+
+<section id="charts" class="part">
+<article><div class="eyebrow">02</div><h2>Charts</h2><p>Cast a chart from a moment in time or a set of numbers. Explore three Chinese divination traditions — Plum Blossom, Da Liu Ren, and Xiao Liu Ren.</p><a class="link" href="https://pblossom.art/?pbc=PB1000G2085WTTY9C8D0C1GC083S1H6GV">Explore a chart<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><g><path d="M3 13L13 3M4 3H13V12"/><path transform="translate(-14 14)" d="M3 13L13 3M4 3H13V12"/></g></svg></a></article></section>
+
+<section id="pbc" class="part">
+<article><div class="eyebrow">03</div><h2>PBC</h2><p>One short code captures the moment. Send it to a friend and they can open the very same chart.</p><div class="code"></div><div class="actions"><button id="decode" aria-expanded="false" aria-controls="decoded">Show inputs<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8H14"/><path class="stem" d="M8 2V14"/></svg></button><button id="copy">Copy PBC</button></div><div id="decoded" aria-hidden="true" aria-live="polite"></div></article></section>
+
+<section id="api" class="part api">
+<article><div class="eyebrow">04</div><h2>API</h2><p>Bring PBlossom into your app. Send one request and get the chart back as JSON.</p><div class="actions"><a id="json">View JSON<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><g><path d="M3 13L13 3M4 3H13V12"/><path transform="translate(-14 14)" d="M3 13L13 3M4 3H13V12"/></g></svg></a><a href="https://pblossom.art/llms.txt">API guide<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><g><path d="M3 13L13 3M4 3H13V12"/><path transform="translate(-14 14)" d="M3 13L13 3M4 3H13V12"/></g></svg></a></div><pre></pre></article></section>
+
+<section id="core" class="part dev">
+<article><div class="eyebrow">05</div><h2>PBlossom-Core</h2><p>Cast charts on your own device with JavaScript or Python, even when you’re offline.</p><nav><button>JavaScript</button><button>Python</button></nav><pre></pre><button id="run">Copy code</button></article></section>
+</div></main><footer><a href="#">PBlossom</a><nav><a href="https://github.com/WJSGZZ/PBlossom">GitHub<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><g><path d="M3 13L13 3M4 3H13V12"/><path transform="translate(-14 14)" d="M3 13L13 3M4 3H13V12"/></g></svg></a><a href="#">Back to top<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><g><path d="M3 13L13 3M4 3H13V12"/><path transform="translate(-14 14)" d="M3 13L13 3M4 3H13V12"/></g></svg></a></nav></footer>
+<script src="./flow.js"></script></html>
