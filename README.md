@@ -1,23 +1,31 @@
 <p align="center">
-  <img src="./assets/logo.svg" width="132" alt="PBlossom Logo"/>
+  <img src="./assets/logo.svg" width="104" alt="PBlossom Logo"/>
 </p>
 
 <h1 align="center">PBlossom</h1>
 <p align="center"><em>Ancient Wisdom, Modern Elegance</em></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Web-7C9CAE?style=flat-square" alt="Platform Web"/>
-  <a href="https://pblossom.art/"><img src="https://img.shields.io/badge/Web-打开网页版-DA7756?style=flat-square&logo=googlechrome&logoColor=white" alt="Web"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-228B22?style=flat-square&logo=github&logoColor=white" alt="License"/></a>
+  <a href="#版本"><img src="https://img.shields.io/badge/Version-3.5-8A2BE2?style=flat-square" alt="Version 3.5"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-228B22?style=flat-square" alt="MIT License"/></a>
 </p>
 
-PBlossom 是一款开源的历法与排盘工具。你可以在浏览器中查历、排盘和分享记录，也可以让 AI 调用接口排盘，再对照原盘解读。
+<p align="center">开源的在线排盘与历法工具，支持梅花易数、大六壬和小六壬。</p>
+<p align="center">
+  <a href="https://pblossom.art/"><strong>在线排盘</strong></a> ·
+  <a href="https://pblossom.art/?s=1&p=calendar">万年历</a> ·
+  <a href="#和-pblossom-对话">AI 助手</a> ·
+  <a href="compute.md#官网-http-api">API 文档</a> ·
+  <a href="#本地运行">本地运行</a>
+</p>
 
-[打开排盘](https://pblossom.art/) · [查看时令](https://pblossom.art/?s=1&p=calendar) · [使用 AI](#和-pblossom-对话) · [开发者指南](#开发者指南) · [界面展示](#界面展示) · [本地运行](#本地运行与开发) · [许可](#许可)
+[![PBlossom 网页版，点击进入排盘](pictures/web/calc.jpg)](https://pblossom.art/)
 
-## 开始使用
+## 快速开始
 
-在「今朝」选择排盘方法。默认使用当前时间，也可以在高级设置中指定时刻。查历请打开「时令」。
+[打开示例盘](https://pblossom.art/?pbc=PB1000G2085WTTY9C8D0C1GC083S1H6GV)，查看水天需如何变为水泽节。这个例子取北京时间 2026 年 12 月 11 日 23:55:31，报数 6、1、3，第三爻动。
+
+自己排盘时，在「今朝」选择方法。默认取当前时间，复盘时可在高级设置中指定时刻。查日期、节气或四柱，直接打开「时令」。
 
 | 功能 | 输入 | 主要结果 |
 | --- | --- | --- |
@@ -26,19 +34,100 @@ PBlossom 是一款开源的历法与排盘工具。你可以在浏览器中查�
 | 大六壬（Beta） | 起课时间，可选真太阳时校正 | 天地盘、四课、三传与课体 |
 | 小六壬 | 时间或三个正整数 | 起课步骤与落宫 |
 
-[打开梅花易数示例](https://pblossom.art/?pbc=PB1000G2085WTTY9C8D0C1GC083S1H6GV)　北京时间 2026 年 12 月 11 日 23:55:31，报数 6、1、3，得水天需，第三爻动，变水泽节。
-
 ### 保存与分享
 
-- **记录**　排盘记录保存在当前浏览器的「往昔」。可以搜索卦名或备注，按年份、方法、标签和反馈筛选。换设备前可批量导出文本，再将文件拖入新设备上的网页版。
-- **分享**　链接和二维码用于还原原盘。手动导出的完整编码（PBC）还可能包含问事、标签和反馈，分享前请检查内容。
-- **界面与导出**　排盘结果和时令都能导出为图片。网页支持深色模式、主题色和五行标记，也可添加到手机主屏幕。
+- **分享盘面**　发送链接或二维码，对方打开就能按原参数复算。排盘结果和万年历也可以导出为图片。
+- **查找记录**　排盘记录保存在当前浏览器的「往昔」中。可搜索卦名和备注，也可按年份、方法、标签或反馈筛选。
+- **迁移记录**　在「往昔」批量导出文本，再将文件拖入另一台电脑的网页版。完整的 PBC 编码可能包含问事、标签和反馈，分享前请检查。
 
-网页版为梅花易数和大六壬提供阶段评分（0–5 分）与候选时段。权重由项目设定，计算方法和出处见「常见问题」。评分、应期和 AI 解读仅供传统文化学习与研究参考。
+### 界面预览
+
+网页版支持深色模式、主题色和五行标记，可添加到手机主屏幕。
+
+<details>
+<summary>电脑端 · 排盘、往昔与时令</summary>
+
+示例取北京时间 2026 年 10 月 25 日 14:30。梅花易数报数 8、1、1，得地天泰，初爻动。大六壬同刻起课，得重审课。「往昔」展示的是演示记录。
+
+<table>
+  <tr>
+    <td align="center" valign="top"><img src="pictures/web/meihua.jpg" width="420" alt="梅花结果：地天泰，含结论、应期与物象"/></td>
+    <td align="center" valign="top"><img src="pictures/web/liuren.jpg" width="420" alt="六壬结果：重审课，含结论与应期"/></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>梅花结果</strong></td>
+    <td align="center"><strong>六壬结果</strong></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="pictures/web/history.jpg" width="420" alt="往昔"/></td>
+    <td align="center"><img src="pictures/web/calendar.jpg" width="420" alt="时令"/></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>往昔</strong></td>
+    <td align="center"><strong>时令</strong></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="pictures/web/faq.jpg" width="420" alt="常见问题"/></td>
+    <td align="center"><img src="pictures/web/dark.jpg" width="420" alt="深色模式下的时令"/></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>常见问题</strong></td>
+    <td align="center"><strong>深色模式</strong></td>
+  </tr>
+</table>
+
+</details>
+
+<details>
+<summary>手机端 · 排盘与记录搜索</summary>
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" valign="top"><img src="pictures/phone/calc.jpg" width="190" alt="手机今朝"/></td>
+    <td align="center" valign="top"><img src="pictures/phone/meihua.jpg" width="190" alt="手机梅花结论与应期"/></td>
+    <td align="center" valign="top"><img src="pictures/phone/liuren.jpg" width="190" alt="手机六壬结论"/></td>
+    <td align="center" valign="top"><img src="pictures/phone/history.jpg" width="190" alt="手机往昔：筛选与搜索"/></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>今朝</strong></td>
+    <td align="center"><strong>梅花结论</strong></td>
+    <td align="center"><strong>六壬结论</strong></td>
+    <td align="center"><strong>往昔搜索</strong></td>
+  </tr>
+</table>
+</div>
+
+</details>
+
+<details>
+<summary>导出图片 · 梅花易数、大六壬与万年历</summary>
+
+排盘结果和时令都可以导出为图片。扫码可打开原盘，分享前请检查图中的备注和标签。
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" valign="top"><img src="pictures/export/meihua.jpg" width="260" alt="梅花导出图"/></td>
+    <td align="center" valign="top"><img src="pictures/export/liuren.jpg" width="260" alt="六壬导出图"/></td>
+    <td align="center" valign="top"><img src="pictures/export/calendar.jpg" width="260" alt="时令导出图"/></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>梅花</strong></td>
+    <td align="center"><strong>六壬</strong></td>
+    <td align="center"><strong>时令</strong></td>
+  </tr>
+</table>
+</div>
+
+</details>
 
 ## 和 PBlossom 对话
 
-复制下方提示词，在末尾写下问题。已有盘面时，直接附上文字或截图。
+将提示词和问题一起发给 AI。已有盘面时，附上文字或截图即可。
+
+<details>
+<summary>展开并复制完整提示词</summary>
 
 ```text
 你是 PBlossom 易学助手。先了解我的问题，缺少关键信息再询问。普通聊天不起卦。已有盘面或继续追问时沿用原盘，除非我明确要求重起。
@@ -51,6 +140,8 @@ PBlossom 是一款开源的历法与排盘工具。你可以在浏览器中查�
 小六壬 https://pblossom.art/skills/xiaoliuren/SKILL.md
 万年历 https://pblossom.art/skills/calendar/SKILL.md
 ```
+
+</details>
 
 **复算时请使用首次响应中的 `replayUrl`。** 重新打开随机链接会再次取数，按当前时间起课也可能得到不同结果。
 
@@ -85,6 +176,8 @@ PBlossom 是一款开源的历法与排盘工具。你可以在浏览器中查�
 
 ## 开发者指南
 
+网页版在浏览器中完成计算。需要从程序获取 JSON 时可调用 HTTP API，离线计算可使用 PBlossom Core。
+
 | 任务 | 入口 |
 | --- | --- |
 | 在线排盘，获取 JSON | [HTTP API](compute.md#官网-http-api) · [OpenAPI](https://pblossom.art/openapi.json) |
@@ -93,86 +186,9 @@ PBlossom 是一款开源的历法与排盘工具。你可以在浏览器中查�
 | 用 JavaScript 或 Python 离线排盘 | [PBlossom Core](https://github.com/WJSGZZ/PBlossom-Core) |
 | 编解码 PBC | [格式规范与实现](https://github.com/WJSGZZ/pbcode) · [npm](https://www.npmjs.com/package/@wjsgzz/pbcode) |
 
-网页版在浏览器中计算，HTTP API 在服务器上计算。两者使用同一套基础排盘规则。网页版沿用含评分和应期的 0.1.0 版，公开的 Core 0.2.0 提供基础排盘。历法使用覆盖 1898–2201 年、精确到分钟的节气表。大六壬可按经度和均时差校正真太阳时。
-
 PBC 把一条记录编码为以 `PB1` 开头的文本，采用 Crockford Base32 和 bech32m 校验。
 
-## 界面展示
-
-示例取北京时间 2026 年 10 月 25 日 14:30。梅花易数报数 8、1、1，得地天泰，初爻动。大六壬同刻起课，得重审课。「往昔」展示的是演示记录。
-
-### 电脑
-
-<div align="center">
-  <img width="1280" src="pictures/web/calc.jpg" alt="今朝：输入 8、1、1，高级设置收起"/>
-  <p><strong>今朝</strong></p>
-<table>
-  <tr>
-    <td align="center" valign="top"><img src="pictures/web/meihua.jpg" width="420" alt="梅花结果：地天泰，含结论、应期与物象"/></td>
-    <td align="center" valign="top"><img src="pictures/web/liuren.jpg" width="420" alt="六壬结果：重审课，含结论与应期"/></td>
-  </tr>
-  <tr>
-    <td align="center"><strong>梅花结果</strong></td>
-    <td align="center"><strong>六壬结果</strong></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="pictures/web/history.jpg" width="420" alt="往昔"/></td>
-    <td align="center"><img src="pictures/web/calendar.jpg" width="420" alt="时令"/></td>
-  </tr>
-  <tr>
-    <td align="center"><strong>往昔</strong></td>
-    <td align="center"><strong>时令</strong></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="pictures/web/faq.jpg" width="420" alt="常见问题"/></td>
-    <td align="center"><img src="pictures/web/dark.jpg" width="420" alt="深色模式下的时令"/></td>
-  </tr>
-  <tr>
-    <td align="center"><strong>常见问题</strong></td>
-    <td align="center"><strong>深色模式</strong></td>
-  </tr>
-</table>
-</div>
-
-### 手机
-
-<div align="center">
-<table>
-  <tr>
-    <td align="center" valign="top"><img src="pictures/phone/calc.jpg" width="190" alt="手机今朝"/></td>
-    <td align="center" valign="top"><img src="pictures/phone/meihua.jpg" width="190" alt="手机梅花结论与应期"/></td>
-    <td align="center" valign="top"><img src="pictures/phone/liuren.jpg" width="190" alt="手机六壬结论"/></td>
-    <td align="center" valign="top"><img src="pictures/phone/history.jpg" width="190" alt="手机往昔：筛选与搜索"/></td>
-  </tr>
-  <tr>
-    <td align="center"><strong>今朝</strong></td>
-    <td align="center"><strong>梅花结论</strong></td>
-    <td align="center"><strong>六壬结论</strong></td>
-    <td align="center"><strong>往昔搜索</strong></td>
-  </tr>
-</table>
-</div>
-
-### 导出图片
-
-排盘结果和时令都可以导出为图片。扫码可打开原盘，分享前请检查图中的备注和标签。
-
-<div align="center">
-<table>
-  <tr>
-    <td align="center" valign="top"><img src="pictures/export/meihua.jpg" width="260" alt="梅花导出图"/></td>
-    <td align="center" valign="top"><img src="pictures/export/liuren.jpg" width="260" alt="六壬导出图"/></td>
-    <td align="center" valign="top"><img src="pictures/export/calendar.jpg" width="260" alt="时令导出图"/></td>
-  </tr>
-  <tr>
-    <td align="center"><strong>梅花</strong></td>
-    <td align="center"><strong>六壬</strong></td>
-    <td align="center"><strong>时令</strong></td>
-  </tr>
-</table>
-</div>
-
-## 本地运行与开发
+## 本地运行
 
 网页版基于 Vue 3 和 Canvas。用 Python 3 启动静态服务器即可本地排盘。以下命令不会启动官网 API。
 
@@ -189,11 +205,18 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - `assets/` 和 `vendor/` 存放字体、图标与第三方库。
 - `app/stats.js` 使用 [GoatCounter](https://www.goatcounter.com) 统计页面类型、来源站点和屏幕宽度，不使用 Cookie，也不发送问事内容。清空站点代码可关闭统计。
 
-## 名称与标志
+## 版本
+
+项目版本 **3.5** · [网页构建 3.3.2](versions.json) · [历史发布包](https://github.com/WJSGZZ/PBlossom/releases)
+
+网页版使用 0.1.0 版算法，提供梅花易数和大六壬的阶段评分（0–5 分）与候选时段。公开的 Core 0.2.0 提供基础排盘。节气表覆盖 1898–2201 年，精确到分钟。大六壬支持按经度和均时差校正真太阳时。
+
+评分权重由项目设定，计算方法和出处见「常见问题」。评分、应期和 AI 解读仅供传统文化学习与研究参考。
+
+## 许可与品牌
 
 PBlossom 取自 Plum Blossom（梅花），灵感来自梅花易数。标志将珊瑚橙的 P 与灰褐色的 B 叠在一起。
 
-## 许可
 代码采用 [MIT 许可](LICENSE)。分发时请保留版权声明和许可声明。
 
 **名称与标志另有使用限制。** MIT 许可不涵盖 PBlossom 名称、`assets/logo.svg` 及其衍生图形与配色组合。未经同意，请勿将这些元素用于其他项目、产品或宣传，也请勿暗示衍生版本由本项目发布。发布修改版时，请使用自己的名称和标志。
