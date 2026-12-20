@@ -2,17 +2,26 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PBlossom 排盘 API",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "只传计算参数。问事内容、个人信息和备注留在对话中。"
   },
   "servers": [{"url":"https://pblossom.art"}],
   "externalDocs": {"url":"https://pblossom.art/llms.txt"},
   "paths": {
+    "/api/v1/skill": {
+      "get": {
+        "operationId": "getSkill",
+        "summary": "读取精简排盘说明，不触发计算",
+        "responses": {
+          "200":{"description":"PBlossom Skill 原文","content":{"text/markdown":{"schema":{"type":"string"}}}}
+        }
+      }
+    },
     "/api/v1/calculate": {
       "get": {
         "operationId": "calculate",
         "summary": "按北京时间排盘或查询历法",
-        "description": "梅花须提供 numbers 或 random=true，二选一。只取一次随机数。小六壬可选 numbers。大六壬可选经度、月将、占时和贵人模式。复算用返回的 replayUrl。",
+        "description": "用户未指定起卦方式时选 meihua。直接省略 type 会查万年历。梅花须提供 numbers 或 random=true，二选一。只取一次随机数。小六壬可选 numbers。大六壬可选经度、月将、占时和贵人模式。复算用返回的 replayUrl。",
         "parameters": [
           {"name":"type","in":"query","description":"梅花、大六壬、小六壬或万年历","schema":{"type":"string","enum":["meihua","liuren","xiaoliuren","calendar"],"default":"calendar"}},
           {"name":"numbers","in":"query","description":"梅花或小六壬，三个正整数按原顺序用英文逗号分隔","schema":{"type":"string","pattern":"^0*[1-9][0-9]*,0*[1-9][0-9]*,0*[1-9][0-9]*$"}},

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="复制 PBlossom 的排盘提示或 Skill 正文，交给你使用的 AI 工具。">
+  <title>AI 排盘 · PBlossom</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f7f4ef;
+      --paper: #fffdf9;
+      --ink: #292623;
+      --muted: #645b55;
+      --line: #e7ded3;
+      --accent: #a84935;
+      --accent-soft: #f7eae2;
+      --button: #a84935;
+      --button-ink: #fffaf5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #201c1a;
+        --paper: #2a2421;
+        --ink: #f6efe7;
+        --muted: #ccc0b4;
+        --line: #473b35;
+        --accent: #f2a590;
+        --accent-soft: #3c2b25;
+        --button: #ec9a84;
+        --button-ink: #281812;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--ink);
+      font: 1rem/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    main { width: min(56rem, calc(100% - 2rem)); margin: 0 auto; padding: 1.75rem 0 3rem; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    button, a, pre, textarea { outline-offset: .22rem; }
+    :focus-visible { outline: 2px solid var(--accent); }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      color: var(--ink);
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .brand img { width: 1.8rem; height: 1.8rem; }
+    .intro { padding: 2.1rem 0 1.45rem; }
+    h1, h2, p { margin: 0; }
+    h1 {
+      font: 700 clamp(2.25rem, 6vw, 3.4rem)/1.15 "Songti SC", "Noto Serif CJK SC", serif;
+      letter-spacing: -.035em;
+    }
+    .intro p { color: var(--muted); margin-top: .65rem; }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+    .panel {
+      min-width: 0;
+      padding: clamp(1rem, 4vw, 1.5rem);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 1.15rem;
+    }
+    h2 { font-size: 1.18rem; line-height: 1.4; }
+    .description, .status { color: var(--muted); font-size: .9rem; }
+    .description { margin-top: .4rem; }
+    .prompt {
+      margin: 1rem 0 .9rem;
+      padding: .7rem .85rem;
+      border-radius: .65rem;
+      background: var(--accent-soft);
+      overflow-wrap: anywhere;
+      user-select: text;
+    }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .85rem; }
+    button {
+      min-height: 2.75rem;
+      padding: .43rem .85rem;
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      background: var(--background);
+      color: var(--ink);
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 620;
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) { border-color: var(--accent); }
+    button:disabled { opacity: .55; cursor: default; }
+    .primary { background: var(--button); color: var(--button-ink); border-color: var(--button); }
+    .methods { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; margin-top: 1rem; }
+    .body-panel { margin-top: 1rem; }
+    .body-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem; }
+    .load-status { color: var(--muted); margin-top: .75rem; }
+    pre, textarea {
+      width: 100%;
+      margin: .85rem 0 0;
+      padding: .9rem;
+      background: var(--background);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      font: inherit;
+      font-size: .92rem;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      user-select: text;
+    }
+    pre { max-height: min(36rem, 65vh); overflow: auto; }
+    textarea { display: block; resize: vertical; }
+    textarea[hidden] { display: none; }
+    .status:not(:empty) { margin-top: .6rem; }
+
+    @media (max-width: 43rem) {
+      .options { grid-template-columns: 1fr; }
+      main { padding-top: 1.1rem; }
+      .intro { padding-top: 1.45rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="./" aria-label="PBlossom 首页">
+      <img src="./assets/logo.svg" alt="">
+      PBlossom
+    </a>
+    <header class="intro">
+      <h1>AI 排盘</h1>
+      <p>把提示复制给能打开外部链接的 AI 工具。</p>
+    </header>
+
+    <div class="options">
+      <section class="panel copy-area" aria-labelledby="skill-link-title">
+        <h2 id="skill-link-title">用 Skill 排盘</h2>
+        <p class="description">默认用梅花。也可以在提示里点名大六壬、小六壬或万年历。</p>
+        <p class="prompt" id="short-prompt">请读 https://pblossom.art/SKILL.md 帮我起一卦。</p>
+        <div class="actions">
+          <button class="primary" type="button" data-copy="short">复制短提示</button>
+          <a href="./SKILL.md">查看原文件</a>
+        </div>
+      </section>
+
+      <section class="panel copy-area" aria-labelledby="direct-title">
+        <h2 id="direct-title">只读一条链接时</h2>
+        <p class="description">选一种计算，复制含 API 直连的提示。梅花由接口代取三个数。</p>
+        <div class="methods">
+          <button type="button" data-method="meihua" aria-label="复制梅花直连提示">梅花</button>
+          <button type="button" data-method="liuren" aria-label="复制大六壬直连提示">大六壬</button>
+          <button type="button" data-method="xiaoliuren" aria-label="复制小六壬直连提示">小六壬</button>
+          <button type="button" data-method="calendar" aria-label="复制万年历直连提示">万年历</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel body-panel copy-area" aria-labelledby="body-title">
+      <div class="body-header">
+        <h2 id="body-title">Skill 正文</h2>
+        <button id="copy-body" type="button" data-copy="body" disabled>复制正文</button>
+      </div>
+      <p id="load-status" class="load-status" role="status">正在读取正文…</p>
+      <pre id="skill-body" tabindex="0" aria-label="Skill 正文" hidden></pre>
+      <noscript><p class="description">可打开 <a href="./SKILL.md">SKILL.md 原文件</a>并手动复制。</p></noscript>
+    </section>
+
+    <div id="copy-feedback" hidden>
+      <p class="status" role="status"></p>
+      <textarea rows="4" readonly aria-label="手动复制内容" hidden></textarea>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const body = document.getElementById('skill-body')
+      const copyBody = document.getElementById('copy-body')
+      const loadStatus = document.getElementById('load-status')
+      const feedback = document.getElementById('copy-feedback')
+      const message = feedback.querySelector('[role="status"]')
+      const fallback = feedback.querySelector('textarea')
+      const methodNames = { meihua: '梅花', liuren: '大六壬', xiaoliuren: '小六壬', calendar: '万年历' }
+      let copyAttempt = 0
+
+      async function loadSkill() {
+        try {
+          const response = await fetch('./SKILL.md')
+          if (!response.ok || response.headers.get('content-type')?.includes('text/html')) {
+            throw new Error('无法读取 Skill')
+          }
+          const source = (await response.text()).replace(/^\uFEFF/, '')
+          const text = source.replace(/^---[ \t]*\r?\n(?:[^\n]*\n)*?(?:---|\.\.\.)[ \t]*(?:\r?\n|$)/, '').trim()
+          if (!text) {
+            loadStatus.textContent = '正文为空，可查看原文件。'
+            return
+          }
+          body.textContent = text
+          body.hidden = false
+          loadStatus.hidden = true
+          copyBody.disabled = false
+        } catch (error) {
+          loadStatus.textContent = '暂时读不到正文，可查看原文件。'
+        }
+      }
+
+      function directPrompt(method) {
+        const url = new URL('https://pblossom.art/api/v1/calculate')
+        url.searchParams.set('type', method)
+        if (method === 'meihua') url.searchParams.set('random', 'true')
+        return `请打开这个 PBlossom ${methodNames[method]}链接，读取实际返回的 JSON，并按 guide 回报结果。\n${url.href}`
+      }
+
+      function copyText(button) {
+        if (button.dataset.method) return directPrompt(button.dataset.method)
+        if (button.dataset.copy === 'short') return document.getElementById('short-prompt').textContent
+        return body.textContent
+      }
+
+      async function copy(button) {
+        const text = copyText(button)
+        const attempt = ++copyAttempt
+        button.closest('.copy-area').append(feedback)
+        feedback.hidden = false
+        message.textContent = ''
+        fallback.hidden = true
+        try {
+          await navigator.clipboard.writeText(text)
+          if (attempt === copyAttempt) message.textContent = '已复制。'
+        } catch (error) {
+          if (attempt !== copyAttempt) return
+          message.textContent = '无法自动复制，可手动选取下方内容。'
+          fallback.value = text
+          fallback.hidden = false
+          fallback.focus()
+          fallback.select()
+        }
+      }
+
+      for (const button of document.querySelectorAll('[data-copy], [data-method]')) {
+        button.addEventListener('click', () => copy(button))
+      }
+      loadSkill()
+    })()
+  </script>
+</body>
+</html>

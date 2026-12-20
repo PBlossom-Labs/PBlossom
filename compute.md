@@ -2,6 +2,12 @@
 
 [AI 调用说明](https://pblossom.art/llms.txt) · [OpenAPI](https://pblossom.art/openapi.json)
 
+## 获取排盘说明
+
+[复制精简 Skill](https://pblossom.art/ai.html) 或直接读取 [SKILL.md](https://pblossom.art/SKILL.md)。程序可用 [GET /api/v1/skill](https://pblossom.art/api/v1/skill) 获取同一份 Markdown，无需鉴权。读取说明不会触发排盘。
+
+用户未指定起卦方法时，Skill 主动选择梅花易数。为兼容已有客户端，计算接口省略 `type` 仍返回万年历。
+
 ## 官网 HTTP API
 
 用 GET 请求 `https://pblossom.art/api/v1/calculate`。服务器计算后直接返回 JSON，适合命令行或能读取外部链接的 AI 工具。[复制四种调用示例](README.md#ai-与-agent-调用)。

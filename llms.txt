@@ -2,7 +2,11 @@
 
 > 使用 GET 请求排盘，读取 JSON。无需登录或 API 密钥。只发送排盘参数，问事原文、备注与身份信息留在对话中。
 
+[精简 Skill](https://pblossom.art/SKILL.md) · [复制到对话](https://pblossom.art/ai.html)
+
 ## 选择接口
+
+用户要起卦但未指定方法时，默认用梅花易数。明确查历法用万年历。已有盘面或复算链接时沿用原盘。
 
 - 梅花易数，用户请你代取或未报数时，只请求一次 https://pblossom.art/api/v1/calculate?type=meihua&random=true
 - 梅花易数，用户已报三个正整数时，用 https://pblossom.art/api/v1/calculate?type=meihua 加上 &numbers=<a>,<b>,<c>，将占位符替换为实际数字，按原顺序用英文逗号分隔。不要再传 random。只报了一部分就先询问。文档示例不能当作用户报数。
