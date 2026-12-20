@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>一问 · PBlossom</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="ask.css">
+<script defer src="ask.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="https://wjsgzz.github.io/PBlossom/"><img src="../assets/logo.svg" width="46" height="46" alt="">PBlossom</a>
+<nav><button id="lang" aria-label="English">EN</button><a href="../"><span data-en="Open app">打开应用</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3H13V12"/></svg></a></nav>
+</header>
+<main>
+<section>
+<h1 data-en="One Question">一问</h1>
+<p data-en="Write your question. Copy it with the instructions, then paste it into your AI chat.">写下想问的事，连同提示词一起复制，粘贴到你常用的 AI 对话里。</p>
+<label class="field">
+<textarea id="question" rows="3" aria-label="你的问题" placeholder="此刻，你想问什么？" autocomplete="off"></textarea>
+</label>
+<div class="row">
+<label class="pick"><select id="method" aria-label="选择方法">
+<option value="meihua" data-en="Plum Blossom">梅花易数</option>
+<option value="liuren" data-en="Da Liu Ren">大六壬</option>
+<option value="xiaoliuren" data-en="Xiao Liu Ren">小六壬</option>
+<option value="calendar" data-en="Calendar">万年历</option>
+</select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></label>
+<button id="attach" aria-expanded="false" aria-controls="chart"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8H14"/><path class="stem" d="M8 2V14"/></svg><span data-en="Existing chart">已有盘面</span></button>
+</div>
+<textarea id="chart" rows="4" hidden aria-label="原盘" placeholder="粘贴盘面文字或复算链接" autocomplete="off"></textarea>
+<div class="row actions">
+<button id="copy"><span data-en="Copy for AI">复制给 AI</span><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M4 13H3V2H13V4"/></svg></button>
+<button id="preview" data-en="Preview">预览全文</button>
+</div>
+<div id="status" role="status"></div>
+</section>
+<figure>
+<svg id="lines" viewBox="0 0 600 540" aria-hidden="true"></svg>
+<button id="motion" aria-label="暂停动效"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3V15M12 3V15"/></svg></button>
+</figure>
+</main>
+<dialog aria-labelledby="heading">
+<div class="row"><strong id="heading" data-en="Your prompt">复制内容</strong><button id="close" aria-label="关闭"><svg viewBox="0 0 16 16"><path d="M3 3L13 13M3 13L13 3"/></svg></button></div>
+<textarea readonly id="text" aria-labelledby="heading"></textarea>
+<button id="again" data-en="Copy">复制</button><span role="status" id="feedback"></span>
+</dialog>
+</body></html>

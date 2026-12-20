@@ -1,0 +1,47 @@
+*{box-sizing:border-box}
+:root{--ink:#24231e;--rust:#aa4126;--paper:#f8f7f2;--rule:#ceccc2}
+body,figure,h1,p{margin:0}
+body{font:15px/1.7 "Helvetica Neue",Arial,"PingFang SC",sans-serif;background:var(--paper);color:var(--ink);padding:0 5%}
+a,button,select,textarea{color:inherit;font:inherit;background:transparent;border:0;padding:0;text-decoration:none}
+button,select,a{cursor:pointer;transition:color .24s}
+button,a,.pick,nav,header,.row{display:flex;align-items:center;gap:9px}
+button,a,.pick{min-height:42px}
+header,.row{justify-content:space-between}
+header{height:clamp(76px,11svh,120px);font-size:14px}
+nav{gap:26px}
+.brand{font:26px Baskerville,"Times New Roman",serif;letter-spacing:-.05em}
+a:hover,button:hover,.pick:hover{color:var(--rust)}
+svg{fill:none;stroke:currentColor;stroke-width:1.35;stroke-linejoin:round;stroke-linecap:round;width:16px}
+main{min-height:82svh;margin:0 auto;max-width:1600px;display:grid;grid-template-columns:39% 54%;align-items:center;justify-content:space-between;padding:4vh 0 6vh 3%}
+h1{font:400 clamp(62px,6.9vw,124px)/1.16 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.08em}
+html[lang=en] h1{font-family:Baskerville,"Times New Roman",serif;letter-spacing:-.056em;font-size:clamp(42px,5.95vw,100px)}
+p{max-width:27em;color:#625e55;line-height:1.85;margin:20px 0 34px;text-wrap:pretty}
+textarea{width:100%;resize:vertical;line-height:1.65;font-size:17px;border-bottom:1px solid var(--rule);border-radius:0;padding:10px 0;transition:border-color .3s}
+textarea:focus{outline:none;border-color:var(--rust)}
+textarea::placeholder{color:#807d74}
+.row{font-size:14px}
+.pick{position:relative}
+select{appearance:none;padding:10px 24px 10px 0}
+.pick svg{position:absolute;right:0;pointer-events:none}
+.stem{transform-origin:center;transition:transform .25s}
+[aria-expanded=true] .stem{transform:scaleY(0)}
+.actions{margin-top:32px;justify-content:flex-start;gap:28px}
+#copy,#again{background:var(--ink);color:var(--paper);padding:0 24px;height:48px;gap:16px;border-radius:30px;transition:background .25s}
+#copy:hover,#again:hover{background:var(--rust)}
+#preview{color:#615e55;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:6px}
+#status,#feedback{color:var(--rust);font-size:13px;min-height:26px;padding-top:7px}
+figure{position:relative}
+#lines{display:block;width:100%;stroke-width:1.05;max-height:74svh}
+#motion{position:absolute;bottom:0;right:0;width:42px;justify-content:center}
+dialog{color:inherit;background:var(--paper);border:0;padding:24px 30px;width:min(92vw,570px)}
+dialog::backdrop{background:#24231e55}
+#text{font-size:14px;height:46svh;resize:none;border-top:1px solid var(--rule);margin:14px 0}
+#again{display:inline-flex;margin-right:14px;font-size:14px}
+@media(max-width:780px){
+ body{padding:0 6%}header{height:72px;font-size:13px}.brand{font-size:21px}.brand img{width:34px;height:34px}nav{gap:15px}
+ main{display:flex;flex-direction:column-reverse;padding:0 0 20px;justify-content:flex-end;max-width:510px}
+ section,figure{width:100%}#lines{height:clamp(128px,26svh,260px)}
+ h1,html[lang=en] h1{font-size:clamp(42px,12vw,62px)}
+ p{font-size:14px;margin:12px 0 16px}.actions{margin-top:18px}#question{height:94px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
