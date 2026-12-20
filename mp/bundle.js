@@ -1530,7 +1530,7 @@ Page({
     if (!text.trim()) return wx.showToast({ title: '盘面不完整', icon: 'none' })
     wx.setClipboardData({
       data: [prompt.join('\n'), text.trim(), last].join('\n\n'),
-      success: () => this.showCopiedToast('已复制盘面和解读指南链接'),
+      success: () => this.showCopiedToast(),
       fail: () => wx.showToast({ title: '复制失败，请检查剪贴板权限', icon: 'none' }),
     })
   },
