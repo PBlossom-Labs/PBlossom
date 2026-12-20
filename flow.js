@@ -4,7 +4,7 @@ const {sin,cos,PI}=Math,red='#bb4a2a'
 
 $('.code').textContent=code
 const canvas=$('canvas'),g=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
-const state={u:0,v:0,x:0,dx:0,y:0,dy:0},target={u:0,x:0,y:0},parts=[...document.querySelectorAll('section')],labels=['','01 / 05','02 / 05','03 / 05','04 / 05','05 / 05']
+const state={u:0,v:0,x:0,dx:0,y:0,dy:0},target={u:0,x:0,y:0},parts=[...document.querySelectorAll('section')],labels=parts.map((_,i)=>i?String(i).padStart(2,'0')+' / '+String(parts.length-1).padStart(2,'0'):'')
 let paused=false,chapter=0,phase=0,prev=-1,scale=1,raf=0,last=0
 const clamp=t=>Math.min(1,Math.max(0,t)),mix=(a,b,t)=>a+(b-a)*t,smooth=t=>t*t*(3-2*t)
 const rows=Array.from({length:165},(_,i)=>{
@@ -15,7 +15,7 @@ return {j,q,f,i,bit,band,strand:(i-lo)/(hi-lo-1)-.5}})
 function draw(){
 g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,canvas.width,canvas.height)
 g.setTransform(scale,0,0,scale,canvas.width/2+scale*22*state.x,canvas.height/2+scale*19*state.y)
-const order=[0,1,5,2,3,4],idx=Math.floor(chapter),a=order[idx],b=order[Math.min(5,idx+1)],thin=canvas.clientWidth<510
+const order=[0,1,5,2,3,4,6],idx=Math.floor(chapter),a=order[idx],b=order[Math.min(order.length-1,idx+1)],thin=canvas.clientWidth<510
 g.globalAlpha=1;const wind=sin(phase)*.44+state.x*.61
 let X,Y
 for(const {i,j,q,f,bit,band,strand} of rows){
@@ -33,6 +33,11 @@ for(const {i,j,q,f,bit,band,strand} of rows){
   }else if(n===1){
    const z=i*2*PI/165-PI/2,rad=137+26*cos(z*2+wind)+s*(120+36*sin(z*3-wind)+(i%5===0?20:0))
    X=rad*cos(z);Y=rad*sin(z)
+  }else if(n===6){
+   // Four strands fan out from a common baseline.
+   const span=sin(PI*s),bend=sin(2*PI*s+wind*.8)
+   X=(s-.5)*684
+   Y=off*(101-90*span*span)+span*(124*bend+off*73*cos(PI*s+wind*.4))+f*(20+68*span*span)
   }else if(n===5){
    const z=2*PI*s,u=2*q-1
    const rad=202+41*cos(3*z+.72+.9*wind+u*1.19)+19*sin(2*z+.4*state.y)+11*sin(4*z+.53*wind)+u*(49+15*cos(z+.6))
@@ -51,12 +56,12 @@ for(const {i,j,q,f,bit,band,strand} of rows){
  }
  function width(n){return n===5?1.14:n===0?.91:n===1?1.18:n===2?bit?1.6:.78:n===3?.74:.86}
 
- function weight(n){return n===5?+((i-82)%(thin?8:6)===0):n===2||n===1?1:n===0?+(i%(thin?4:2)===0):n===3?i%(thin?5:3)===0?1:0: i%(thin?3:2)===0?1:0}
+ function weight(n){return n===6?+(i%(thin?5:4)===0):n===5?+((i-82)%(thin?8:6)===0):n===2||n===1?1:n===0?+(i%(thin?4:2)===0):n===3?i%(thin?5:3)===0?1:0: i%(thin?3:2)===0?1:0}
  const alpha=mix(weight(a),weight(b),t)
  if(!alpha)continue
  g.globalAlpha=alpha
  g.lineWidth=mix(width(a),width(b),t)*(thin?1.7:1.23)
- function tint(n){return n===5?+(i===82):n===0?+(band===3):n===1?+(i<3||i>161):n===2?+(i<15||i>=135):n===3?+(Math.abs(i-82)<6):+ink}
+ function tint(n){return n===6?+(j===1):n===5?+(i===82):n===0?+(band===3):n===1?+(i<3||i>161):n===2?+(i<15||i>=135):n===3?+(Math.abs(i-82)<6):+ink}
  const c=mix(tint(a),tint(b),t)
  g.strokeStyle=c===1?red:c===0?'#24251f':'rgb('+Math.round(36+c*151)+','+Math.round(37+c*37)+','+Math.round(31+c*11)+')'
  g.beginPath()
@@ -774,7 +779,7 @@ languageLink.addEventListener('click',async event=>{
     document.documentElement.lang=next
     document.title=doc.title
     $('meta[name=description]').content=doc.querySelector('meta[name=description]').content
-    for(const selector of ['header','footer','.hero>a','.part h2','.part p','.part a','#swap','#decode','#copy','#run']){
+    for(const selector of ['header','footer','.hero>a','.part h2','.part p','#pbb caption','.part a','#swap','#decode','#copy','#run']){
       const translated=doc.querySelectorAll(selector)
       document.querySelectorAll(selector).forEach((el,i)=>{
         const src=translated[i]

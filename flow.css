@@ -133,3 +133,28 @@ html[lang=en] #decoded small{letter-spacing:.02em}
 }
 
 @media(max-width:800px){header{display:flex;justify-content:space-between}.tools{gap:12px}}
+
+/* PBlossom Bench */
+#pbb h2 small{font:400 14px/1.2 'Helvetica Neue',sans-serif;letter-spacing:.05em;color:var(--rb);vertical-align:middle}
+#pbb p{margin:18px 0;line-height:1.7}
+#pbb table{width:min(96%,25em);border-collapse:collapse;margin-bottom:20px;font-variant-numeric:tabular-nums}
+#pbb caption{text-align:left;font-size:12px;letter-spacing:.06em;color:#655f56;padding-bottom:7px}
+#pbb tr{border-top:1px solid var(--rule)}
+#pbb th{text-align:left;font-weight:400}
+#pbb td{text-align:right;font-size:18px}
+#pbb th,#pbb td{padding:3px 0}
+@media(max-width:800px) and (orientation:portrait),(max-height:690px){
+ #pbb table{margin-bottom:12px;width:100%;max-width:25em}
+ #pbb th,#pbb td{padding:1px 0;font-size:14px}
+ #pbb p{margin:10px 0;font-size:13px}
+ #pbb .eyebrow{margin-bottom:6px}
+ #pbb caption{padding-bottom:4px}
+}
+@media(max-width:800px) and (orientation:portrait) and (max-height:680px){
+ #pbb{padding-top:calc(var(--head) + var(--art) + 38px);padding-bottom:14px}
+ #pbb .eyebrow{display:none}
+ #pbb h2{font-size:34px}
+ #pbb p{line-height:1.5;margin:7px 0}
+ #pbb table{margin-bottom:6px}
+ #pbb th,#pbb td{line-height:1.6}
+}
