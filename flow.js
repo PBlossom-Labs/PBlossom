@@ -144,8 +144,8 @@ $('#decode').onclick=function(){
  this.setAttribute('aria-expanded',open);$('#decoded').setAttribute('aria-hidden',!open)
 }
 $('#copy').onclick=async function(){try{await navigator.clipboard.writeText(code);this.textContent=(en?'Copied':'已复制');clearTimeout(this.reset);this.reset=setTimeout(()=>this.textContent=(en?'Copy PBC':'复制编码'),1600)}catch{prompt((en?'Copy PBC':'复制编码'),code)}}
-const replay='https://pblossom.art/api/v1/calculate?datetime=2026-12-11T15%3A55%3A31.000Z&numbers=6%2C1%2C3&type=meihua'
-const examples=['GET  /api/v1/calculate\n\n'+[...new URL(replay).searchParams].reverse().map(([key,value])=>key.padEnd(12)+value).join('\n'),"const { meihua } = require('./javascript')\n\nconst chart = meihua.cast(\n  [6, 1, 3], '2026-12-11T23:55:31+08:00'\n)","from pblossom import meihua\n\nchart = meihua.cast(\n    [6, 1, 3], '2026-12-11T23:55:31+08:00'\n)"]
+const replay='https://api.pblossom.art/v1/calculate?datetime=2026-12-11T15%3A55%3A31.000Z&numbers=6%2C1%2C3&type=meihua'
+const examples=['GET  /v1/calculate\n\n'+[...new URL(replay).searchParams].reverse().map(([key,value])=>key.padEnd(12)+value).join('\n'),"const { meihua } = require('./javascript')\n\nconst chart = meihua.cast(\n  [6, 1, 3], '2026-12-11T23:55:31+08:00'\n)","from pblossom import meihua\n\nchart = meihua.cast(\n    [6, 1, 3], '2026-12-11T23:55:31+08:00'\n)"]
 $('#json').href=replay
 $('.api pre').textContent=examples[0]
 const buttons=[...document.querySelectorAll('.dev nav button')]
