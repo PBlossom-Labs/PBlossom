@@ -7,6 +7,7 @@
 //   node scripts/sync-miniprogram.mjs [小程序目录，默认 ../miniprogram]
 
 import fs from 'node:fs'
+import { createHash } from 'node:crypto'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { webJs, webWxml, checkAllUsed } from './web-wording.mjs'
@@ -26,6 +27,11 @@ if (!/^\d+\.\d+\.\d+$/.test(algorithm) || !app || !Number.isInteger(pbcProtocol)
 }
 const versions = { app, algorithm, pbcProtocol }
 const core = coreBundle({ miniprogram: MP })
+// 旧版网页保留已公开的 0.1.0 计算包，避免把后续私有判断代码同步到浏览器。
+const publishedHash = '5400f0f455c89a8501b376240404469caf978d8c6a5880c3414ef9945fe7887c'
+if (createHash('sha256').update(core.source).digest('hex') !== publishedHash) {
+  throw new Error('计算包与公开版不一致，已停止同步。新判断逻辑应保留在服务端。')
+}
 fs.mkdirSync(OUT, { recursive: true })
 fs.writeFileSync(path.join(OUT, 'core.js'), core.source)
 fs.mkdirSync(path.join(WEB, 'assets', 'fonts'), { recursive: true })

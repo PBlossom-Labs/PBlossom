@@ -55,6 +55,8 @@ PBlossom 是一款开源排盘工具，支持梅花易数、大六壬、小六�
 
 ## 技术实现
 
+[PBlossom Core](https://github.com/WJSGZZ/PBlossom-Core) 提供 JavaScript 和 Python 两套基础排盘实现。网页版沿用含评分和应期的 0.1.0 版。
+
 网页在浏览器内计算，HTTP API 在服务器上运行同一套核心算法。历法使用精确到分钟的节气表，覆盖 1898–2201 年。大六壬可按经度和均时差校正真太阳时。
 
 [卦码 PBC](https://github.com/WJSGZZ/pbcode) 将一条记录编码为以 `PB1` 开头的文本，使用 Crockford Base32 和 bech32m 校验。仓库提供格式规范、测试样例及 JavaScript 和 Python 实现，也可通过 [npm](https://www.npmjs.com/package/@wjsgzz/pbcode) 安装。
