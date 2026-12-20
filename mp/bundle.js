@@ -1447,15 +1447,11 @@ Page({
     else this.copyCurrentResult()
   },
 
-  // 复制给 AI（Xik 2026-12-12）：App 不内置 AI，就把提示词（data/ai-prompts.js）和这一卦的文字拼成一段，一次复制，
-  // 粘到 AI 对话框里就能发，不用两头来回复制。只有梅花、六壬有提示词；小六壬没有，不显示这一项
-  // ── Ask AI 按钮的流光（utils/ai-glint.js）──
-  // 结果页（梅花、六壬）显示按钮时才转；进出结果页的地方很多，就不一处处去开关，
-  // 用一个很轻的看门定时器每 0.4 秒对一次：该转没转就拿画布开始，不该转就停。页面切走（onHide）全停
+  // 三种排盘共用结果栏，离开结果页后停止流光。
   _aiGlintWatch() {
     clearInterval(this._aiGlintTimer)
     this._aiGlintTimer = setInterval(() => {
-      const want = this.data.resultMode && !this.data.xlrMode
+      const want = this.data.resultMode && this.aiPromptKind()
       if (want && !this._aiGlint) this._aiGlintStart()
       if (!want && this._aiGlint) this._aiGlintEnd()
     }, 120) // 进结果页后尽快亮起来（原来 400ms，加上切页时让帧，刚进来有将近一秒是空的，Xik 2026-12-12）
@@ -1511,7 +1507,7 @@ Page({
   },
 
   aiPromptKind() {
-    if (this.data.xlrMode) return ''
+    if (this.data.xlrMode) return this.data.xlrResult ? 'xiaoliuren' : ''
     if (this.data.liurenMode) return this.data.liurenResult ? 'liuren' : ''
     return this.data.currentResult ? 'meihua' : ''
   },
@@ -1520,10 +1516,23 @@ Page({
     const kind = this.aiPromptKind()
     if (!AI_PROMPTS[kind]) return
     const prompt = AI_PROMPTS[kind].slice()
-    const last = prompt.pop() // “我的问题、当前进展和处境：（填写）”，放到最后，粘过去接着写就行
-    const text = kind === 'liuren' ? this._liurenReportText() : this._meihuaReportText()
-    if (!text.trim()) return
-    wx.setClipboardData({ data: `${prompt.join('\n')}\n\n${text.trim()}\n\n${last}`, success: () => this.showCopiedToast('请粘贴给 AI') })
+    const last = prompt.pop()
+    let text
+    if (kind === 'xiaoliuren') {
+      const r = this.data.xlrResult
+      if (!r.steps || r.steps.length !== 3 || !r.palace) return wx.showToast({ title: '盘面不完整', icon: 'none' })
+      text = ['小六壬', '时间：' + r.solar, '起法：' + r.castText,
+        '三步：' + r.steps.map(x => x.label + ' ' + x.palace).join(' → '),
+        '落宫：' + r.palace.name, r.question && '备注：' + r.question].filter(Boolean).join('\n')
+    } else {
+      text = kind === 'liuren' ? this._liurenReportText() : this._meihuaReportText()
+    }
+    if (!text.trim()) return wx.showToast({ title: '盘面不完整', icon: 'none' })
+    wx.setClipboardData({
+      data: [prompt.join('\n'), text.trim(), last].join('\n\n'),
+      success: () => this.showCopiedToast('已复制盘面和解读指南链接'),
+      fail: () => wx.showToast({ title: '复制失败，请检查剪贴板权限', icon: 'none' }),
+    })
   },
 
   openResultMenu() {
@@ -5149,7 +5158,7 @@ const FAQ_DATA = [
     "question": "【新手】如何看「梅花」？",
     "answer": [
       "---注意：切勿过分相信AI解读！---",
-      "点击结果页右上角的「Ask AI」，提示词和这一卦的文字会一起复制好。",
+      "点击结果页右上角的「Ask AI」，复制当前盘面和对应的解读指南链接。",
       "打开 AI，粘贴，在最后一行按提示写清你想问的事，然后发送。",
       "写得越具体，解读越有针对性。也可以同时问两三个 AI，对照着看。"
     ]
@@ -5179,19 +5188,17 @@ const FAQ_DATA = [
       "---注意：切勿过分相信AI解读！---",
       "这是测试版：大部分情况已核对无误，个别排法仍可能有出入。",
       "在「今朝」页切换到「六壬」，打开「真太阳时」完成校准，然后点击「开始」。",
-      "点击结果页右上角的「Ask AI」，提示词和这一卦的文字会一起复制好。",
+      "点击结果页右上角的「Ask AI」，复制当前盘面和对应的解读指南链接。",
       "打开 AI，粘贴，在最后一行按提示写清你想问的事，然后发送。",
       "写得越具体，解读越有针对性。也可以同时问两三个 AI，对照着看。"
     ]
   },
   {
-    "question": "如何寻找合适的AI解读？",
+    "question": "如何使用 Ask AI？",
     "answer": [
-      "---注意：切勿过分相信AI解读！---",
-      "AI 越强，解读通常越可靠。我自己用下来，推荐：",
-      "· 国内：DeepSeek",
-      "· 国外：ChatGPT",
-      "使用时打开「深度思考」和「联网搜索」，解读会更严谨。"
+      "在梅花易数、大六壬或小六壬的结果页点击「Ask AI」，再粘贴到 AI 对话框。发送前检查备注，在末尾补充问题和时间范围。",
+      "AI 可以直接沿用这张盘。如果它打不开指南链接，可自行打开链接，将正文粘贴给它。",
+      "按钮只复制文字，不会自动向 AI 发送内容。"
     ]
   },
   {
@@ -5226,40 +5233,23 @@ module.exports = FAQ_DATA
 
 }
 defs["data/ai-prompts.js"] = function (module, exports, require) {
-// 「复制给 AI」用的提示词（2026-12-12 从常见问题挪到这里，常见问题只讲怎么用；同日按 meihua-yishu、liuren 技能的盲断、标来源、先冻结等要点改写）。
-// 复制出来是：提示词（最后一行除外）→ 空一行 → 这一卦的文字 → 空一行 → 最后一行（留给用户写问题）
-// 小程序也会带上这段文字：避开审核敏感词（吉、凶、应验、问事、所问、运势等），tests/copy-for-ai.cjs 会查
-const AI_PROMPTS = {
-  "meihua": [
-    "请按梅花易数解读下面这一卦（PBlossom 排盘）。只依据卦象和我在最后写的问题判断，不拿你对我或这件事的其他印象作依据；我盼的结果只用来分清哪种走向算好，不影响判断本身。问题没写清（谁、什么事、到了哪一步、多久之内）就先问我，最多 3 个问题，问清前不解卦。",
-    "1. 核盘：核对数字、时间、本卦、动爻、互卦、变卦，有矛盾就指出，不改原盘。",
-    "2. 体用定结构：不动的经卦为体（我），动爻所在的经卦为用（事或对方）。用生体是外力在帮我；比和是阻力小；体生用是我在付出、消耗；体克用是我有推动的余地，但不等于结果由我掌控；用克体是事情或对方压着我。互卦、变卦的上下卦分别对照体卦看生克，五行重新认，不照搬本卦。",
-    "3. 月令看环境：用当月看体、用各自旺衰，说明眼下行动的成本高低。月令只调轻重，不单独定结果。",
-    "4. 爻辞看细节：动爻爻辞是主线。引原文，关键字按古义理解（可参照《说文》、孔颖达《正义》），给白话译文，再说它对应我这件事的哪一环；字面义和注家引申分开说。卦名只用来定位，不从字面推断。爻辞和体用方向不一致时，说明冲突在哪，并降低结论的把握。",
-    "5. 顺序：本卦看眼下，变卦看后势，互卦补中间过程。时间结合事情本身的尺度、生克、卦气和动静来推，说清推法；依据不足就给宽范围或直说定不了。",
-    "6. 输出：先一句结论倾向，再分本卦、变卦、互卦写依据，然后是最强的反面信号、在什么条件下会变、时间、2～3 条能做的建议。涉及别人的态度、决定，只说可能性升高还是降低，不写“一定会”。",
-    "7. 每条判断注明出自哪一卦、哪一爻、依据哪条规则；卦上看不出的就说看不出，不拿常理去补。这份判断写完就定下；我之后补充的情况，另写一段“结合背景”，不回头改前面的判断。",
-    "用简明中文，术语随文解释，不编引文，不作保证。",
-    "我的问题（写清谁、什么事、到了哪一步、多久之内、我盼什么；备注里写过可略）："
-  ],
-  "liuren": [
-    "请按大六壬解读下面这一课（PBlossom 排盘）。只依据课盘和我在最后写的问题判断，不拿你对我或这件事的其他印象作依据；我盼的结果只用来分清哪种走向算好，不影响判断本身。问题没写清（谁、什么事、到了哪一步、多久之内）就先问我，最多 3 个问题，问清前不断课。",
-    "1. 核盘：核对日干支、月将、占时、昼夜贵人、旬空、四课、三传和取三传的门，有矛盾或口径分歧就指出，不改原盘。",
-    "2. 课体定基调：说明是哪一门取的用、课体叫什么。引课体断语要列全句，逐句说跟我的事相关不相关，不只挑有利的；条件句只说条件成立时怎样，不当作条件已经成立。",
-    "3. 干支分彼我：干为我、为外，支为对方、为事、为内；看干上、支上两神对干支的生克刑冲合。发用出在哪一课，说明事情从哪一边起。",
-    "4. 三传看始终：初传起因，中传变化，末传归结。看各传对日干的六亲、三传之间递生递克、入墓、空亡。",
-    "5. 类神：按我的问题取类神并写明依据（问人先取人的类神，财爻不能代替人），类神不在课传里就直说，不硬找替代。",
-    "6. 天将与贵人：天将好坏以所乘之神对日干的生克为准，不只背“青龙好、白虎坏”；贵人顺行事顺，逆行事迟；用神在贵人前事快，在后事慢。",
-    "7. 旺衰空亡：以月建论旺相休囚死，旺相主力足、主眼下，休囚死主力弱或已过去。旬空所主之事不实或延后，出旬或被冲再论。空亡看我盼什么：盼的落空不利，怕的落空反而有利。",
-    "8. 时间：说明按哪一条推（发用是月建应在当月、日辰应在一旬内、生日干之日或克日干之日等），给一个时间窗口；依据不足就直说定不了。毕法、神煞只作旁证，并说明去掉它主结论还成不成立。不因单一符号就断疾病、破财或人品。",
-    "9. 输出：先一句结论倾向，再按上面顺序写依据，然后是最强的反面信号、在什么条件下会变、时间、2～3 条能做的建议。涉及别人的态度、决定，只说可能性升高还是降低，不写“一定会”。",
-    "10. 每条判断注明出自哪一传、哪一神、依据哪条规则；盘上看不出的就说看不出，不拿常理去补。这份判断写完就定下；我之后补充的情况，另写一段“结合背景”，不回头改前面的判断。",
-    "用简明中文，术语随文解释，不编引文，不作保证。",
-    "我的问题（写清谁、什么事、到了哪一步、多久之内、我盼什么；备注里写过可略）："
+// Ask AI 只复制当前盘面和对应方法的解读入口，无需再次调用排盘接口。
+function prompt(method, name, focus) {
+  return [
+    `请按${name}解读下方 PBlossom 原盘。先读取对应的解读指南（Skill）：`,
+    `https://pblossom.art/skills/${method}/SKILL.md`,
+    '沿用原盘，不重新排盘。读不到指南时请直说，并请我粘贴指南或确认是否仅按盘面分析。',
+    '只依据本次问题和盘面判断。问题不清楚就先问我。' + focus,
+    '用简明中文先说倾向，再解释依据和反面信号。分清盘面与推断，不编引文，不作保证。',
+    '我的问题（可补充近况和时间范围，备注已写可略）：',
   ]
 }
 
-module.exports = AI_PROMPTS
+module.exports = {
+  meihua: prompt('meihua', '梅花易数', '核对动爻，以体卦为参照，写清本卦、互卦和变卦中谁生谁、谁克谁。'),
+  liuren: prompt('liuren', '大六壬', '核对月将、占时与贵人，结合四课、三传、课体和空亡说明依据。'),
+  xiaoliuren: prompt('xiaoliuren', '小六壬', '核对起法和三步，以最终落宫为主，不把三步当作三个未来事件。'),
+}
 
 }
 defs["utils/ai-glint.js"] = function (module, exports, require) {
