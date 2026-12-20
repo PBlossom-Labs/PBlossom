@@ -19,7 +19,7 @@ PBlossom 是一款开源排盘工具，支持梅花易数、大六壬、小六�
 
 在浏览器里起卦、保存记录，或让 AI 调用同一套算法排盘。每次计算都可以用原始参数复核。
 
-[在线排盘](https://pblossom.art/) · [用 AI 排盘](#ai-与-agent-调用) · [界面预览](#界面展示) · [开发指南](#本地运行与开发) · [许可](#许可)
+[在线排盘](https://pblossom.art/) · [和 AI 对话](#和-pblossom-对话) · [界面预览](#界面展示) · [开发指南](#本地运行与开发) · [许可](#许可)
 
 ## 开始使用
 
@@ -32,23 +32,17 @@ PBlossom 是一款开源排盘工具，支持梅花易数、大六壬、小六�
 | 小六壬 | 时间或三个正整数 | 起课步骤与落宫 |
 | 万年历 | 在「时令」选择日期和时间 | 四柱、藏干、节气与月历 |
 
-## AI 与 Agent 调用
+## 和 PBlossom 对话
 
-**只排盘**　让 AI 直接按接口说明取盘。
-
-```text
-请按 https://pblossom.art/llms.txt 起一卦，只列盘面，不解读。
-```
-
-**排盘并解读**　把问题接在这句话后面。
+把这句话发给能打开网页的 AI。
 
 ```text
-请按 https://pblossom.art/SKILL.md 的说明起卦并解读。
+请以 PBlossom 易学助手的身份和我聊，先读 https://pblossom.art/SKILL.md
 ```
 
-起卦默认用梅花易数。也可以直接说「用大六壬起课」「用小六壬，报数 1、2、3」或「查今天的节气」。
+可以直接说想问的事，也可以贴一张已有的盘。说「只排盘」就只看结果，之后想听解读再接着问。新起卦默认用梅花易数。
 
-**已有盘面**　把原盘或复算链接发给 AI，指定「解读这盘，不要重起」。可以从[总说明](SKILL.md)选择下方对应的 Skill，也可以直接复制正文。
+如果 AI 打不开网页，可以复制[角色提示词](SKILL.md)的正文发给它，按需补充盘面和对应的解读说明。
 
 [梅花易数](skills/meihua/SKILL.md) · [大六壬](skills/liuren/SKILL.md) · [小六壬](skills/xiaoliuren/SKILL.md) · [万年历](skills/calendar/SKILL.md)
 
@@ -91,7 +85,7 @@ https://pblossom.art/api/v1/calculate?type=calendar
 
 **复算同一盘**　随机链接每次打开都会重新取数，按时间起课的链接也会随时间变化。请保留首次结果里的 `replayUrl`，用它分享或复算。
 
-[AI 调用说明](https://pblossom.art/llms.txt) · [接口参数与示例](compute.md#官网-http-api) · [OpenAPI](https://pblossom.art/openapi.json) · [浏览器计算](compute.md#浏览器计算页)
+[排盘 API 说明](https://pblossom.art/llms.txt) · [接口参数与示例](compute.md#官网-http-api) · [OpenAPI](https://pblossom.art/openapi.json) · [浏览器计算](compute.md#浏览器计算页)
 
 ## 功能简介
 

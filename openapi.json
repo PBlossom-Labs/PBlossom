@@ -11,9 +11,9 @@
     "/api/v1/skill": {
       "get": {
         "operationId": "getSkill",
-        "summary": "读取解读目录。仅排盘时无需调用",
+        "summary": "读取易学助手角色提示词。直接排盘时无需调用",
         "responses": {
-          "200":{"description":"PBlossom 总说明","content":{"text/markdown":{"schema":{"type":"string"}}}}
+          "200":{"description":"PBlossom 易学助手角色提示词","content":{"text/markdown":{"schema":{"type":"string"}}}}
         }
       }
     },
