@@ -4,7 +4,7 @@
 
 ## 官网 HTTP API
 
-用 GET 请求 `https://pblossom.art/api/v1/calculate`。服务器计算后直接返回 JSON，适合命令行或能读取外部链接的 AI 工具。[复制给 DeepSeek 的提示词](README.md#复制给-deepseek-的梅花提示词)。
+用 GET 请求 `https://pblossom.art/api/v1/calculate`。服务器计算后直接返回 JSON，适合命令行或能读取外部链接的 AI 工具。[复制梅花排盘提示词](README.md#梅花排盘提示词)。
 
 | 计算类型 | 请求示例 | 该类型的参数 |
 | --- | --- | --- |

@@ -34,7 +34,7 @@ PBlossom 把《梅花易数》、大六壬、小六壬等古籍里的起卦与�
 
 ## 开始使用
 - [打开官网](https://pblossom.art/)可在电脑和手机浏览器使用。手机上可以添加到主屏幕。
-- **DeepSeek / Agent** 可[复制提示词调用官网排盘 API](#ai-与-agent-调用)，直接读取 JSON 排盘结果。
+- **AI / Agent** 可[复制提示词调用官网排盘 API](#梅花排盘提示词)，读取 JSON 排盘结果。
 
 记录只保存在你自己的浏览器里，不会上传。
 
@@ -61,11 +61,11 @@ PBlossom 把《梅花易数》、大六壬、小六壬等古籍里的起卦与�
 
 ## AI 与 Agent 调用
 
-能打开外部链接并读取响应的 DeepSeek 或其他 AI 工具，可以用普通 HTTP GET 调用官网排盘 API。接口直接返回 JSON。
+能打开外部链接并读取响应的 AI 工具，可以通过 HTTP GET 请求官网排盘 API。接口直接返回 JSON。
 
-### 复制给 DeepSeek 的梅花提示词
+### 梅花排盘提示词
 
-这个例子用 **1、2、3** 和 **北京时间 2026-10-25 14:30** 起卦。也可以先[打开示例，查看原始 JSON](https://pblossom.art/api/v1/calculate?type=meihua&numbers=1%2C2%2C3&datetime=2026-10-25T06%3A30%3A00Z)。
+把下面这段复制给能读取链接的 AI 工具。示例用 **1、2、3** 和 **北京时间 2026-10-25 14:30** 起卦。也可以先[打开示例，查看原始 JSON](https://pblossom.art/api/v1/calculate?type=meihua&numbers=1%2C2%2C3&datetime=2026-10-25T06%3A30%3A00Z)。
 
 ```text
 请打开 PBlossom 梅花排盘 API，读取它实际返回的 JSON。
