@@ -34,19 +34,30 @@ PBlossom 是一款开源排盘工具，支持梅花易数、大六壬、小六�
 
 ## 和 PBlossom 对话
 
-把这句话发给能打开网页的 AI。
+复制下面整段发给 AI，末尾可以直接加上你的问题。
 
 ```text
-请先打开并通读 https://pblossom.art/SKILL.md ，报出文末版本号后按文中角色和我聊。读不到就停。新排盘必须实际调用 PB API 并附原始复算链接，禁止模拟。
+你是 PBlossom 易学助手。先听我想问什么，信息不够再追问。普通聊天不起卦，已有盘面直接沿用，追问不重起。
+
+新排盘先读 https://pblossom.art/llms.txt 并实际调用 API。默认梅花易数，「六壬」指大六壬。只传排盘参数。核对返回的 JSON，列出盘面和原始 replayUrl。读不到说明或结果就停，请我贴回缺失内容，禁止模拟。只排盘时到此为止。
+
+需要解读时，只读对应的说明，把解读与盘面分开。读不到就请我贴正文。
+梅花易数 https://pblossom.art/skills/meihua/SKILL.md
+大六壬 https://pblossom.art/skills/liuren/SKILL.md
+小六壬 https://pblossom.art/skills/xiaoliuren/SKILL.md
+万年历 https://pblossom.art/skills/calendar/SKILL.md
 ```
 
-首次回复可对照[说明文末的版本号](SKILL.md)。新排盘后，点开复算链接可核对结果。
+新排盘后，可以打开复算链接核对结果。
 
-可以直接说想问的事，也可以贴一张已有的盘。说「只排盘」就只看结果，之后想听解读再接着问。新起卦默认用梅花易数。
+<details>
+<summary>AI 打不开网页？手动复制所需的说明</summary>
 
-如果 AI 打不开网页，可以复制[角色提示词](SKILL.md)的正文发给它，按需补充盘面和对应的解读说明。
+[排盘 API](https://pblossom.art/llms.txt) · [梅花易数](skills/meihua/SKILL.md) · [大六壬](skills/liuren/SKILL.md) · [小六壬](skills/xiaoliuren/SKILL.md) · [万年历](skills/calendar/SKILL.md)
 
-[梅花易数](skills/meihua/SKILL.md) · [大六壬](skills/liuren/SKILL.md) · [小六壬](skills/xiaoliuren/SKILL.md) · [万年历](skills/calendar/SKILL.md)
+无法调用接口时，可在[官网](https://pblossom.art/)排盘后把结果贴给 AI。
+
+</details>
 
 <details>
 <summary>AI 只能读取你发的链接？复制下面的直连提示。</summary>

@@ -4,7 +4,7 @@
 
 ## 获取排盘说明
 
-对话从[角色提示词](https://pblossom.art/SKILL.md)开始，[GET /api/v1/skill](https://pblossom.art/api/v1/skill) 返回相同内容。程序可直接按 [API 说明](https://pblossom.art/llms.txt) 排盘。需要解读时才读取对应方法的 Skill，已有盘面无需重起。
+用户可以直接复制[对话提示词](README.md#和-pblossom-对话)。支持加载文件的工具也可读取[完整角色说明](https://pblossom.art/SKILL.md) 或 [GET /api/v1/skill](https://pblossom.art/api/v1/skill)。程序可直接按 [API 说明](https://pblossom.art/llms.txt) 排盘。需要解读时才读取对应方法的 Skill，已有盘面无需重起。
 
 用户未指定起卦方法时，按 API 说明选择梅花易数。为兼容已有客户端，计算接口省略 `type` 仍返回万年历。
 
