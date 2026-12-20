@@ -1,26 +1,887 @@
-<!doctype html>
-<html lang="zh-CN" data-page="home">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="referrer" content="no-referrer">
-    <meta name="description" content="PBlossom 网页排盘工具，支持梅花易数、大六壬、小六壬和节气历法。">
-    <title>PBlossom · 网页排盘</title>
-    <script src="./redirect.js"></script>
-    <link rel="canonical" href="https://pblossom.art/">
-    <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./styles.css">
-  </head>
-  <body>
-    <main>
-      <header class="intro">
-        <img class="mark" src="./assets/logo.svg" width="56" height="56" alt="">
-        <h1>PBlossom</h1>
-        <p>在浏览器里起卦、排盘和查时令。支持梅花易数、大六壬和小六壬，网页记录保存在当前浏览器。</p>
-        <a class="primary" href="https://pblossom.art/">打开 PB 官网</a>
-        <a class="text-link" href="https://pblossom.art/api/v1/calculate?type=meihua&amp;numbers=1%2C2%2C3&amp;datetime=2026-10-25T06%3A30%3A00Z">查看排盘示例</a>
-        <a class="text-link" href="https://github.com/WJSGZZ/PBlossom">查看源码</a>
-      </header>
-    </main>
-  </body>
-</html>
+<!doctype html><html lang="zh-CN" data-page="home"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PBlossom</title>
+<meta name="description" content="认识 PBlossom 的历法、排盘、PBC 编码、在线 API 和本地计算工具。">
+<meta name="referrer" content="no-referrer">
+<script src="./redirect.js"></script>
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body,h1,h2,p,figure{margin:0}body{--ink:#21231f;--rb:#ae4127;--rule:#d1cfc6;background:#faf9f5;color:var(--ink);font:15px/1.9 'Helvetica Neue','PingFang SC',sans-serif}a,button{background:none;border:0;text-decoration:none;cursor:pointer;font:inherit;color:inherit;padding:0;transition:color .22s}a:hover,button:hover{color:var(--rb)}
+.hero{min-height:max(100svh,620px);display:grid;grid-template-rows:auto 1fr auto}header,footer,.bottom,nav,.actions,.caption{display:flex;align-items:center;justify-content:space-between;gap:28px;font-size:14px}header,footer,.bottom{margin:0 5%;height:100px}header>a:last-child,.link{display:inline-flex;align-items:center;gap:18px}.arrow{display:inline-block;width:25px;height:1px;background:currentColor;position:relative;transition:transform .35s}.arrow:after{content:'';position:absolute;right:0;top:-4px;width:8px;height:8px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg)}a:hover .arrow{transform:translateX(5px)}.logo{width:53px}.logo svg{display:block;width:100%}
+.spread,.part{display:grid;grid-template-columns:42% 58%;align-items:center;width:88%;max-width:1600px;margin:auto}
+h1,h2{font:400 clamp(70px,8.9vw,164px)/1.05 Baskerville,'Times New Roman',serif;letter-spacing:-.057em}h1{margin-left:-.032em}.title p{letter-spacing:.33em;font:400 clamp(16px,1.4vw,25px) 'Songti SC',serif;margin-top:24px}
+svg{display:block;width:100%;overflow:visible;fill:none;stroke:currentColor}#drawing{width:100%;touch-action:pan-y;cursor:pointer}.bottom{font-size:13px}.bottom a{display:flex;gap:18px;align-items:center}.bottom .arrow{transform:rotate(90deg);width:19px}.caption{gap:20px}.caption b{font:400 18px 'Songti SC',serif;letter-spacing:.15em}.caption:before{content:'';background:var(--rb);width:32px;height:1px}#hint{color:var(--rb);font-size:13px}#cast{padding:10px 0}
+.part{border-top:1px solid var(--rule);padding:clamp(90px,10vw,180px) 0;grid-template-columns:43% 50%;justify-content:space-between;width:84%;max-width:1400px}.eyebrow{font:13px 'Helvetica Neue','PingFang SC',sans-serif;letter-spacing:.12em;margin-bottom:26px;display:flex;align-items:center;gap:20px}.eyebrow:before{content:'';height:1px;width:28px;background:var(--rb)}
+h2{font-size:clamp(52px,6vw,110px)}h2.zh{font:400 clamp(36px,4vw,70px) 'Songti SC',serif;letter-spacing:.03em}.part p{max-width:24em;color:#55564e;margin:25px 0}.link,.actions{font-size:14px}.actions{justify-content:start;flex-wrap:wrap;gap:12px 24px}.actions button,.actions a,#run{border-bottom:1px solid #988e7d}.code{font:clamp(10px,1.04vw,18px) monospace;letter-spacing:.065em;text-align:center;overflow-wrap:anywhere}#decoded{font-size:13px;margin-top:18px;color:var(--rb)}.dark{background:#252721}.dark .part{border:none}.dark p{color:#d2d1ca}.dark #decoded{color:#f2b297}.dark .eyebrow:before{background:#f2b297}
+figcaption{display:flex;justify-content:space-between;font-size:13px;margin-top:16px;color:#66675e}.part figure{min-width:0}.api pre,.dev pre{font:clamp(12px,1vw,16px)/1.85 ui-monospace,monospace;overflow:auto;margin:20px 0}.dev nav{justify-content:start;margin-top:28px}.dev button[aria-pressed=true]{color:var(--rb);box-shadow:0 1px currentColor}#run{font-size:13px}#core h2{font-size:clamp(38px,5.2vw,90px)}footer{border-top:1px solid var(--rule)}footer>a{font:26px Baskerville,serif;letter-spacing:-.05em}
+@media(max-width:760px){header,footer,.bottom{height:80px;font-size:13px;gap:8px}nav,.caption{gap:14px;font-size:13px}.logo{width:38px}header>a:last-child{gap:9px}.arrow{width:17px}.spread,.part{grid-template-columns:100%;gap:44px}.spread{padding:32px 0}.title{text-align:center}h1{font-size:17vw}.title p{font-size:15px;margin-top:13px}.part{padding:76px 0;width:86%}.part p{font-size:14px}.code{font-size:3.15vw}.caption:before{display:none}.caption b{font-size:16px}.dev pre,.api pre{font-size:min(3.15vw,14px)}.bottom a{gap:8px}.hero{min-height:100svh}.actions{font-size:13px;gap:16px}#drawing{max-width:480px;margin:auto}footer nav{gap:10px}}
+@media(max-width:370px){header nav{gap:10px}header .arrow{display:none}.caption{gap:9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+:root{--paper:#f8f7f2;--head:clamp(72px,10vh,112px)}
+body{background:var(--paper);--ink:#24231e;--rb:#ac4122}
+header{position:fixed;inset:0 0 auto;z-index:4;background:var(--paper);height:var(--head);margin:0;padding:0 5%}
+header nav{gap:clamp(20px,3.1vw,56px)}header nav a{position:relative}
+header nav a:after{content:'';position:absolute;inset:auto 0 -3px;height:1px;transform:scaleX(0);background:var(--rb);transition:transform .45s}
+header nav a[aria-current]:after{transform:scaleX(1)}
+main{position:relative;display:grid;grid-template-columns:42% 58%;margin:0 4% 0 6%}
+.story{grid-area:1/1;min-width:0}.stage{grid-area:1/2;align-self:start;position:sticky;top:0;height:100svh;display:grid;place-items:center}
+canvas{display:block;width:100%;height:min(79svh,55vw);touch-action:pan-y}
+.hero,.part{min-height:100svh;position:relative;display:flex;align-items:center;padding:calc(var(--head) + 20px) 0;width:100%;margin:0;border:none}
+.title{text-align:left}.title p{font-family:'Songti SC',serif;letter-spacing:.37em;margin-top:26px}
+h1{font-family:'Baskerville','Times New Roman',serif;font-size:9.28vw;letter-spacing:-.063em}
+.hero>a{position:absolute;bottom:5vh;left:0;display:flex;align-items:center;gap:18px;font-size:13px}.hero>a i{transform:rotate(90deg)}
+figcaption{position:absolute;bottom:5vh;right:2%;display:flex;gap:20px;align-items:center;margin:0;color:var(--ink)}
+#cast{padding:0;min-height:32px}.caption:before{display:none}#hint{letter-spacing:.05em}
+#legend{font-size:13px;letter-spacing:.1em}
+.eyebrow{letter-spacing:.19em;color:var(--rb)}
+.part article{min-width:0;width:100%}.part h2{font-weight:400}.part p{max-width:min(24em,96%);line-height:2.05;margin:26px 0 32px}
+.code{margin:0 0 27px;text-align:left;font-size:clamp(11px,1.15vw,18px);letter-spacing:.03em}
+pre{color:#48483d}.api pre,.dev pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(11px,1vw,16px)}
+footer{height:115px}.actions{gap:12px 22px}
+[hidden]{display:none!important}
+@media(max-width:800px) and (orientation:portrait){
+:root{--head:68px;--art:38svh}
+main{display:block;margin:0}
+.stage{height:calc(var(--head) + var(--art));padding-top:var(--head);position:sticky;z-index:2;background:var(--paper)}
+canvas{height:var(--art);width:96%}
+.story{margin-top:calc(-1 * (var(--head) + var(--art)))}
+.hero,.part{min-height:100svh;padding:calc(var(--head) + var(--art) + 24px) 7% 60px}
+.title{text-align:center;width:100%}h1{font-size:18vw}.title p{margin-top:20px}
+figcaption{right:0;left:0;justify-content:center;bottom:-24px;background:var(--paper);min-height:26px}
+#legend{font-size:11px}.caption b{font-size:15px}#hint{font-size:12px}
+.hero>a{left:50%;transform:translateX(-50%);bottom:4svh}
+header nav{gap:16px}.part p{margin:16px 0;line-height:1.85}.eyebrow{margin-bottom:14px}.part h2{font-size:42px}#core h2{font-size:clamp(32px,9vw,48px)}
+.api pre,.dev pre{margin:14px 0;font-size:min(3.1vw,14px)}
+}
+@media(max-width:370px){header nav{gap:10px}.code{font-size:10px}}
+@media(max-height:540px) and (orientation:landscape){:root{--head:48px}.stage{padding-top:25px}canvas{height:70svh}figcaption{bottom:1vh}.hero>a{bottom:2vh}header .logo{width:34px}}
+#pbc{background:transparent;color:var(--ink)}#decoded{color:var(--rb)}.dev nav button{padding:4px 0}header nav a:after{transition:transform .28s}
+@media(max-width:800px) and (orientation:portrait){.part{padding-top:calc(var(--head) + var(--art) + 52px)}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}header .logo{width:54px}header .logo svg{stroke:none}
+.title em{display:block;font:italic clamp(17px,1.92vw,37px)/1.4 Baskerville,Georgia,serif;color:#55524a;margin:1.3vw 0 0 .15em;letter-spacing:-.018em}
+.title p{font:clamp(14px,1.1vw,21px) "PingFang SC",sans-serif;margin:2.7vw 0 0 .28em;letter-spacing:.34em}
+h1{font-weight:400;letter-spacing:-.059em}
+.sign i:nth-child(4){background:var(--rb);position:relative}.sign i:nth-child(4):after{content:'';position:absolute;background:var(--paper);inset:0 50%;transition:inset .5s}.caption[aria-pressed=true] .sign i:nth-child(4):after{inset:0 41%}
+#motion{height:36px;width:36px;display:grid;place-items:center}#motion svg{width:18px;stroke-width:1.5}#motion:not([data-paused=true]) .play,#motion[data-paused=true] .pause{display:none}
+#cast{gap:15px}#hint{min-width:5em;text-align:left}figcaption{gap:8px}#legend{color:#575750}
+@media(max-width:800px) and (orientation:portrait){header .logo{width:40px}.title em{font-size:clamp(16px,4.8vw,28px);margin-top:14px}.title p{margin-top:24px;font-size:13px}figcaption{bottom:-32px}.caption{gap:10px}.sign{width:19px}.sign i{height:1.6px}}
+@media(prefers-reduced-motion:reduce){#motion{display:none}.sign i:after{transition:none!important}}
+
+header{display:grid;grid-template-columns:1fr auto 1fr}header>a:last-child{justify-self:end}
+.actions{align-items:center;gap:clamp(14px,1.6vw,28px)}
+.actions>* ,footer nav a,#run{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.actions button,.actions a,#run{height:40px;border-color:#c1bfb6}
+.actions svg,.external{width:15px;height:15px;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+#copy{width:4em}#decode .stem{transform-origin:center;transition:transform .36s cubic-bezier(.25,.85,.22,1)}
+#decode[aria-expanded=true] .stem{transform:scaleY(0)}
+#decoded{display:grid;grid-template-columns:auto auto auto;justify-content:start;gap:clamp(12px,2vw,36px);font-size:13px;line-height:1.7;opacity:0;transform:translateY(-5px);transition:opacity .24s,transform .32s;pointer-events:none;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:24px}
+#decoded[aria-hidden=false]{opacity:1;transform:none;pointer-events:auto}
+#decoded small{display:block;font-size:11px;letter-spacing:.08em;color:#79776d}
+#decoded span{white-space:nowrap}
+#pbc article{position:relative}#decoded{position:absolute;top:100%;left:0;width:100%}
+#pbc{padding-bottom:max(128px,calc(var(--head) + 20px))}
+#legend{font:italic 16px Baskerville,Georgia,serif;letter-spacing:.02em}
+.dev pre{min-height:10em}
+@media(max-width:800px) and (orientation:portrait){#decoded{font-size:12px;gap:14px}#pbc{padding-bottom:120px}.actions{font-size:13px;gap:18px}header{gap:5px}header nav{gap:12px}.actions>*{gap:5px}header>a:last-child{gap:6px}}
+@media(max-width:370px){.actions{gap:12px;font-size:12px}header nav{gap:9px}#decoded{font-size:11px;gap:10px}}
+@media(prefers-reduced-motion:reduce){#decoded,#decode .stem{transition:none}}
+@media(max-width:800px) and (orientation:portrait){.code{font-size:clamp(11px,3.35vw,15px)}}
+@media(max-width:800px) and (max-height:760px) and (orientation:portrait){:root{--art:31svh}.part p{font-size:13px;margin:12px 0}.code{margin-bottom:12px}#decoded{margin-top:15px}.eyebrow{margin-bottom:10px}}
+#run{border:0;border-bottom:1px solid var(--rule);min-width:4em}.dev pre{margin-bottom:0}
+@media(max-width:520px){header{display:flex;gap:0;padding:0 4%;font-size:12px}header nav{font-size:12px;gap:clamp(9px,3vw,16px)}header .logo{width:32px}header .arrow{display:none}}
+
+a .external{flex:none;width:15px;height:15px;overflow:hidden;transform-origin:center}
+footer nav a{display:inline-flex;align-items:center;gap:8px}
+@media(prefers-reduced-motion:no-preference){
+ a .external{transition:transform .32s cubic-bezier(.22,.68,.23,1)}
+ a .external g{transition:transform .42s cubic-bezier(.33,0,.16,1)}
+ @media(hover:hover) and (pointer:fine){
+  a:hover .external g{transform:translate(14px,-14px)}
+ }
+ a:focus-visible .external g{transform:translate(14px,-14px)}
+ a:active .external{transform:scale(.83);transition-duration:.1s}
+}
+header>a:last-child,.link,.hero>a{gap:8px}#swap{font-size:13px;letter-spacing:.08em;min-height:36px}#swap[aria-pressed=true]{color:var(--rb)}@media(max-width:370px){header nav{gap:7px}header>a:last-child{gap:3px}header .external{width:12px}}</style><header><a class="logo" href="#" aria-label="PBlossom 首页"><svg aria-hidden="true" viewBox="-20 -20 240 240" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- 橙色区域：单一路径 + 挖空灰圆位置 -->
+  <path fill="#DA7756" fill-rule="evenodd"
+        d="
+          M 55,10
+          L 145,10
+          A 45,45 0 0 1 145,100
+          A 45,45 0 0 0 100,145
+          A 45,45 0 0 1 10,145
+          L 10,55
+          A 45,45 0 0 1 55,10
+          Z
+
+          M 145,100
+          A 45,45 0 1 1 145,190
+          A 45,45 0 1 1 145,100
+          Z
+        " />
+
+  <!-- 灰色圆：完整独立 -->
+  <circle cx="145" cy="145" r="45" fill="#B1ADA1" />
+
+</svg></a><nav><a href="#time">历法</a><a href="#charts">排盘</a><a href="#pbc">PBC</a><a href="#api">API</a><a href="#core">Core</a></nav><a href="https://pblossom.art/">打开应用<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><g><path d="M3 13L13 3M4 3H13V12"/><path transform="translate(-14 14)" d="M3 13L13 3M4 3H13V12"/></g></svg></a></header>
+
+<main><figure class="stage"><canvas aria-hidden="true"></canvas><figcaption><button id="swap" aria-pressed="false">点击切换</button><span id="legend" hidden></span><button id="motion" aria-label="暂停动效" title="暂停动效"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 4V16M13 4V16"/><path class="play" d="M6 4L16 10L6 16Z"/></svg></button></figcaption></figure>
+<div class="story"><section class="hero" id="home"><div class="title"><h1>PBlossom</h1><em>Ancient Wisdom, Modern Elegance</em></div><a href="#time">向下浏览<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><g><path d="M3 13L13 3M4 3H13V12"/><path transform="translate(-14 14)" d="M3 13L13 3M4 3H13V12"/></g></svg></a></section><section id="time" class="part"><article><div class="eyebrow">01</div><h2 class="zh">历法</h2><p>查农历、节气与四柱。</p><a class="link" href="https://pblossom.art/?s=1&amp;p=calendar">打开时令<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><g><path d="M3 13L13 3M4 3H13V12"/><path transform="translate(-14 14)" d="M3 13L13 3M4 3H13V12"/></g></svg></a></article></section>
+<section id="charts" class="part"><article><div class="eyebrow">02</div><h2 class="zh">排盘</h2><p>梅花易数、大六壬、小六壬。</p><a class="link" href="https://pblossom.art/?pbc=PB1000G2085WTTY9C8D0C1GC083S1H6GV">打开示例盘<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><g><path d="M3 13L13 3M4 3H13V12"/><path transform="translate(-14 14)" d="M3 13L13 3M4 3H13V12"/></g></svg></a></article></section>
+<section id="pbc" class="part"><article><div class="eyebrow">03</div><h2>PBC</h2><p>分享一行编码，还原同一张盘。</p><div class="code"></div><div class="actions"><button id="decode" aria-expanded="false" aria-controls="decoded">查看参数<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8H14"/><path class="stem" d="M8 2V14"/></svg></button><button id="copy">复制编码</button></div><div id="decoded" aria-hidden="true" aria-live="polite"></div></article></section>
+<section id="api" class="part api"><article><div class="eyebrow">04</div><h2>API</h2><p>在线排盘，返回 JSON。</p><div class="actions"><a id="json">查看 JSON<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><g><path d="M3 13L13 3M4 3H13V12"/><path transform="translate(-14 14)" d="M3 13L13 3M4 3H13V12"/></g></svg></a><a href="https://pblossom.art/llms.txt">接口文档<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><g><path d="M3 13L13 3M4 3H13V12"/><path transform="translate(-14 14)" d="M3 13L13 3M4 3H13V12"/></g></svg></a></div><pre></pre></article></section>
+<section id="core" class="part dev"><article><div class="eyebrow">05</div><h2>PBlossom-Core</h2><p>在本地排盘，无需联网。</p><nav><button>JavaScript</button><button>Python</button></nav><pre></pre><button id="run">复制代码</button></article></section></div></main><footer><a href="#">PBlossom</a><nav><a href="https://github.com/WJSGZZ/PBlossom">GitHub<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><g><path d="M3 13L13 3M4 3H13V12"/><path transform="translate(-14 14)" d="M3 13L13 3M4 3H13V12"/></g></svg></a><a href="#">回到顶部<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><g><path d="M3 13L13 3M4 3H13V12"/><path transform="translate(-14 14)" d="M3 13L13 3M4 3H13V12"/></g></svg></a></nav></footer>
+<script>
+const $=s=>document.querySelector(s),code='PB1000G2085WTTY9C8D0C1GC083S1H6GV'
+const {sin,cos,PI}=Math,red='#bb4a2a'
+
+$('.code').textContent=code
+const canvas=$('canvas'),g=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const state={u:0,v:0,x:0,dx:0,y:0,dy:0},target={u:0,x:0,y:0},parts=[...document.querySelectorAll('section')],labels=['','01 / 05','02 / 05','03 / 05','04 / 05','05 / 05']
+let paused=false,chapter=0,phase=0,prev=-1,scale=1,raf=0,last=0
+const clamp=t=>Math.min(1,Math.max(0,t)),mix=(a,b,t)=>a+(b-a)*t,smooth=t=>t*t*(3-2*t)
+const rows=Array.from({length:165},(_,i)=>{
+const j=Math.floor(i*4/165),q=i/164,k=i-Math.ceil(j*41.25),f=k/(Math.ceil((j+1)*41.25)-Math.ceil(j*41.25)-1)-.5
+const bit='0123456789ABCDEFGHJKMNPQRSTVWXYZ'.indexOf(code[Math.floor(i/5)])&(16>>(i%5))
+const band=Math.floor(i*6/165),lo=Math.ceil(band*165/6),hi=Math.ceil((band+1)*165/6)
+return {j,q,f,i,bit,band,strand:(i-lo)/(hi-lo-1)-.5}})
+function draw(){
+g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,canvas.width,canvas.height)
+g.setTransform(scale,0,0,scale,canvas.width/2+scale*22*state.x,canvas.height/2+scale*19*state.y)
+const order=[0,1,5,2,3,4],idx=Math.floor(chapter),a=order[idx],b=order[Math.min(5,idx+1)],thin=canvas.clientWidth<510
+g.globalAlpha=1;const wind=sin(phase)*.44+state.x*.61
+let X,Y
+for(const {i,j,q,f,bit,band,strand} of rows){
+ const t=smooth(clamp((chapter-idx-.07-q*.135)/.72))
+ const off=j-1.5,r=band*.66+wind,angle=r+.7,phi=phase+band*.6
+ const ink=j===2
+ const height=(bit?1:.42)*(106+73*sin(PI*q)**2),wave=sin(q*PI*2+wind)*86
+ const A=(band-2.5)*89,amp=34+13*cos(r),tilt=sin(r)*12
+ const shift=sin(phi)*4+sin(PI*state.u)*cos(band*1.8)*7
+ function point(n,s){
+  if(n===0){
+   const v=s*2-1
+   X=v*347+(band-2.5)*7+strand*15*cos(v*PI+wind)
+   Y=A-40*v+amp*sin(v*PI+angle*.56)+strand*(56*cos(v*2.8+angle*.52)+10)+tilt+shift
+  }else if(n===1){
+   const z=i*2*PI/165-PI/2,rad=137+26*cos(z*2+wind)+s*(120+36*sin(z*3-wind)+(i%5===0?20:0))
+   X=rad*cos(z);Y=rad*sin(z)
+  }else if(n===5){
+   const z=2*PI*s,u=2*q-1
+   const rad=202+41*cos(3*z+.72+.9*wind+u*1.19)+19*sin(2*z+.4*state.y)+11*sin(4*z+.53*wind)+u*(49+15*cos(z+.6))
+   const xx=rad*cos(z)*1.08,yy=rad*sin(z)*.93
+   const angle=-.48+.14*wind+u*.09
+   X=xx*cos(angle)-yy*sin(angle);Y=xx*sin(angle)+yy*cos(angle)
+  }else if(n===2){
+   X=(q-.5)*711+sin(s*PI)*3*cos(PI*q+wind);Y=wave+(s*2-1)*height
+  }else if(n===3){
+   const v=s*2-1
+   X=v*356;Y=(q-.5)*(58+410*v*v)+sin(PI*v)*(75+28*sin(phase))+12*cos(PI*q+wind)
+  }else{
+   const z=s*2*PI+.26*wind,rad=196+f*54
+   X=rad*cos(z)*1.44;Y=off*110+rad*sin(z)*.48+cos(2*z+wind)*12
+  }
+ }
+ function width(n){return n===5?1.14:n===0?.91:n===1?1.18:n===2?bit?1.6:.78:n===3?.74:.86}
+
+ function weight(n){return n===5?+((i-82)%(thin?8:6)===0):n===2||n===1?1:n===0?+(i%(thin?4:2)===0):n===3?i%(thin?5:3)===0?1:0: i%(thin?3:2)===0?1:0}
+ const alpha=mix(weight(a),weight(b),t)
+ if(!alpha)continue
+ g.globalAlpha=alpha
+ g.lineWidth=mix(width(a),width(b),t)*(thin?1.7:1.23)
+ function tint(n){return n===5?+(i===82):n===0?+(band===3):n===1?+(i<3||i>161):n===2?+(i<15||i>=135):n===3?+(Math.abs(i-82)<6):+ink}
+ const c=mix(tint(a),tint(b),t)
+ g.strokeStyle=c===1?red:c===0?'#24251f':'rgb('+Math.round(36+c*151)+','+Math.round(37+c*37)+','+Math.round(31+c*11)+')'
+ g.beginPath()
+ const count=a===5||b===5&&t>0?144:a===1&&t===0?2:a===2&&t===0?16:72
+ for(let k=0;k<=count;k++){
+  const s=k/count
+  const gap=a===0?(1-t)*.081*((band===0||band===2)?1:band===3?state.u:0):0
+  if(gap&&k===count/2){vertex(.5-gap,false);vertex(.5+gap,true)}
+  else vertex(s+Math.sign(s-.5)*(1-2*Math.abs(s-.5))*gap,k===0)
+ }
+ function vertex(s,move){
+  point(a,s)
+  if(t>0){let x=X,y=Y;point(b,s);X=mix(x,X,t);Y=mix(y,Y,t)}
+  if(move)g.moveTo(X,Y);else g.lineTo(X,Y)
+ }
+ g.stroke()
+}
+}
+function sync(){
+ let y=window.scrollY
+ chapter=0
+ for(let i=1;i<parts.length;i++)chapter+=clamp((y-parts[i-1].offsetTop)/(parts[i].offsetTop-parts[i-1].offsetTop))
+ const n=Math.round(chapter)
+ if(reduce.matches)chapter=n
+ if(n!==prev){
+ prev=n;$("#swap").hidden=n!==0;canvas.style.cursor=n===0?"pointer":"default";$('#legend').hidden=n===0;$('#legend').textContent=labels[n]
+ document.querySelectorAll('header nav a').forEach((e,i)=>{if(i+1===n)e.setAttribute('aria-current','location');else e.removeAttribute('aria-current')})
+
+ }
+ wake()
+}
+function fit(){
+ const d=Math.max(1.5,Math.min(2.5,devicePixelRatio))
+ canvas.width=Math.round(canvas.clientWidth*d);canvas.height=Math.round(canvas.clientHeight*d)
+ scale=Math.min(canvas.width/820,canvas.height/730);sync()
+}
+function frame(now){
+ raf=0;let dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now
+ let moving=false
+ for(let [k,v,f] of [['u','v',10],['x','dx',9],['y','dy',9]]){
+ const d=state[k]-target[k],a=state[v]+f*d,e=Math.exp(-f*dt)
+ state[k]=target[k]+(d+a*dt)*e;state[v]=(state[v]-f*a*dt)*e
+ if(reduce.matches||Math.abs(state[k]-target[k])+Math.abs(state[v])<.0001){state[k]=target[k];state[v]=0}else moving=true
+ }
+ if(!reduce.matches)phase+=paused?0:dt*.46
+ draw()
+ if(!reduce.matches&&(moving||!paused))raf=requestAnimationFrame(frame)
+}
+function wake(){if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
+addEventListener('scroll',sync,{passive:true});addEventListener('resize',fit)
+new ResizeObserver(fit).observe($('.story'));reduce.onchange=sync;fit()
+window.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch'||reduce.matches||paused)return
+ target.x=2*clamp(e.clientX/innerWidth)-1
+ target.y=2*clamp(e.clientY/innerHeight)-1
+ wake()
+},{passive:true,capture:true})
+$('#motion').onclick=function(){paused=!paused;this.dataset.paused=paused;this.title=paused?'播放动效':'暂停动效';this.setAttribute('aria-label',this.title);wake()}
+function centerArt(){target.x=target.y=0;wake()}
+document.documentElement.addEventListener('pointerleave',centerArt)
+window.addEventListener('blur',centerArt)
+window.addEventListener('pointercancel',centerArt)
+
+$('#swap').onclick=function(){target.u=1-target.u;this.setAttribute('aria-pressed',!!target.u);wake()}
+canvas.onclick=()=>{if(prev===0)$('#swap').click()}
+const decoded=moduleData=>{
+const a=moduleData.decode(code).cast,t=a.time,details=$('#decoded')
+const pad=n=>String(n).padStart(2,'0')
+for(const [label,value] of [['方法',a.method==='meihua'?'梅花易数':a.method],['北京时间',[t.y,t.mo,t.d].map(pad).join('.')+' '+[t.h,t.mi,t.s].map(pad).join(':')],['报数',a.numbers.join(' · ')]]){
+const span=document.createElement('span'),small=document.createElement('small')
+small.textContent=label;span.append(small,value);details.append(span)
+}}
+$('#decode').onclick=function(){
+ const open=this.getAttribute('aria-expanded')!=='true'
+ if(!$('#decoded').childElementCount)decoded(module.exports)
+ this.setAttribute('aria-expanded',open);$('#decoded').setAttribute('aria-hidden',!open)
+}
+$('#copy').onclick=async function(){try{await navigator.clipboard.writeText(code);this.textContent='已复制';clearTimeout(this.reset);this.reset=setTimeout(()=>this.textContent='复制编码',1600)}catch{prompt('复制编码',code)}}
+const replay='https://pblossom.art/api/v1/calculate?datetime=2026-12-11T15%3A55%3A31.000Z&numbers=6%2C1%2C3&type=meihua'
+const examples=['GET  /api/v1/calculate\n\n'+[...new URL(replay).searchParams].reverse().map(([key,value])=>key.padEnd(12)+value).join('\n'),"const { meihua } = require('./javascript')\n\nconst chart = meihua.cast(\n  [6, 1, 3], '2026-12-11T23:55:31+08:00'\n)","from pblossom import meihua\n\nchart = meihua.cast(\n    [6, 1, 3], '2026-12-11T23:55:31+08:00'\n)"]
+$('#json').href=replay
+$('.api pre').textContent=examples[0]
+const buttons=[...document.querySelectorAll('.dev button')]
+buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(k=>k.setAttribute('aria-pressed',k===b));$('.dev pre').textContent=examples[i+1];$('#run').textContent='复制代码'});buttons[0].click()
+$('#run').onclick=async function(){const v=$('.dev pre').textContent;try{await navigator.clipboard.writeText(v);if(v===$('.dev pre').textContent)this.textContent='已复制';clearTimeout(this.timer);this.timer=setTimeout(()=>this.textContent='复制代码',1600)}catch{prompt('复制代码',v)}}
+</script><script>const module={exports:{}}
+/*MIT License
+
+Copyright (c) 2026 WJSGZZ
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+// PBC（PBCode，卦码）：一卦的永久、唯一标识。规范与样例见 https://github.com/WJSGZZ/pbcode（SPEC.zh.md）。
+// 只记“这一卦是什么”（起卦参数），不记“怎么解”；问事、标签、反馈（原名应验）是可选附注。
+// 本文件里的字段号、方法号、标签位一经发布永不改含义，只能往后加。
+
+const VERSION = 1
+const HRP = 'pb'
+const PREFIX = 'PB'
+const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ' // Crockford Base32
+const BECH32M_CONST = 0x2bc830a3
+const CHECK_LEN = 6
+const MAX_UVARINT_BYTES = 9
+
+// 方法登记表（§3.3）
+// 按名字查的表不带原型：否则标签叫 toString、方法叫 constructor 时会查到对象自带的函数（Python 移植时发现）
+function lookup(o) { return Object.assign(Object.create(null), o) }
+
+const METHODS = {
+  1: { name: 'meihua', required: [1, 3], allowed: [6, 1, 3] },
+  2: { name: 'xiaoliuren', required: [1], allowed: [6, 1, 3] },
+  3: { name: 'liuren', required: [1], allowed: [1, 2, 4, 5] },
+}
+const METHOD_ID = lookup({ meihua: 1, xiaoliuren: 2, liuren: 3 })
+
+// 字段号（§3.1、§3.2）
+const F = { METHOD: 0, TIME: 1, OFFSET: 2, NUMBERS: 3, LONGITUDE: 4, LIUREN_OVERRIDES: 5, QUESTION: 64, TAGS: 65, CUSTOM_TAG: 66, ACCURACY: 67 }
+const KNOWN_IDENTITY = [0, 1, 2, 3, 4, 5]
+const DEFAULT_OFFSET = 480
+const MAX_OFFSET = 18 * 60
+const MAX_LONGITUDE = 18000
+const MAX_QUESTION = 30
+const MAX_CUSTOM_TAG = 8
+const MAX_TAGS = 3
+// 标签位的永久顺序，不随 tags.js 的展示顺序变
+// 第 2 位原名“财运”，2026-12-10 改名“钱财”，位的含义不变；编码时旧名照样落在第 2 位
+const TAG_BITS = ['感情', '事业', '钱财', '健康', '学业', '出行', '寻物']
+const TAG_ALIASES = lookup({ 财运: '钱财' })
+// 反馈（原名应验）：第 1、2、3 值依次是符合、部分、不符（原为挺准、半准、不准，2026-12-10 改名，含义不变）
+const ACCURACY = ['符合', '部分', '不符']
+const ACCURACY_ALIASES = lookup({ 挺准: '符合', 半准: '部分', 不准: '不符' })
+const ZHI = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥']
+
+class CastCodeError extends Error {
+  constructor(code, message, extra) {
+    super(message)
+    this.name = 'CastCodeError'
+    this.code = code
+    if (extra) Object.assign(this, extra)
+  }
+}
+const fail = (code, message, extra) => { throw new CastCodeError(code, message, extra) }
+
+// ---------- 整数 ----------
+function isUint(n) { return Number.isSafeInteger(n) && n >= 0 }
+function zigzag(n) {
+  if (!Number.isSafeInteger(n)) fail('range', '整数超出范围')
+  return n >= 0 ? n * 2 : -n * 2 - 1
+}
+function unzigzag(v) { return v % 2 === 0 ? v / 2 : -(v + 1) / 2 }
+
+function writeUvarint(out, n) {
+  if (!isUint(n)) fail('range', '整数超出范围')
+  while (n >= 0x80) { out.push((n % 0x80) + 0x80); n = Math.floor(n / 0x80) }
+  out.push(n)
+}
+function readUvarint(bytes, pos) {
+  let value = 0
+  let scale = 1
+  for (let i = 0; i < MAX_UVARINT_BYTES; i++) {
+    if (pos + i >= bytes.length) fail('truncated', '数据不完整')
+    const b = bytes[pos + i]
+    value += (b & 0x7f) * scale
+    if (!Number.isSafeInteger(value)) fail('range', '整数超出范围')
+    if (b < 0x80) {
+      if (i > 0 && b === 0) fail('noncanonical', '整数不是最短写法')
+      return { value, next: pos + i + 1 }
+    }
+    scale *= 0x80
+  }
+  fail('range', '整数过长')
+}
+// 值里只能恰好装着若干个 uvarint
+function readUvarints(bytes) {
+  const out = []
+  let pos = 0
+  while (pos < bytes.length) { const r = readUvarint(bytes, pos); out.push(r.value); pos = r.next }
+  return out
+}
+function uvarintBytes(list) { const out = []; list.forEach((n) => writeUvarint(out, n)); return out }
+
+// ---------- 文字 ----------
+function nfc(s) { return typeof s.normalize === 'function' ? s.normalize('NFC') : s }
+function utf8Encode(str) {
+  const out = []
+  for (const ch of str) {
+    const c = ch.codePointAt(0)
+    if (c >= 0xd800 && c <= 0xdfff) fail('text', '文字里有无效字符')
+    if (c < 0x80) out.push(c)
+    else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63))
+    else if (c < 0x10000) out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63))
+    else out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63))
+  }
+  return out
+}
+function utf8Decode(bytes) {
+  let s = ''
+  let i = 0
+  while (i < bytes.length) {
+    const b = bytes[i]
+    let n, c, min
+    if (b < 0x80) { n = 0; c = b; min = 0 } else if (b >= 0xc2 && b < 0xe0) { n = 1; c = b & 31; min = 0x80 } else if (b >= 0xe0 && b < 0xf0) { n = 2; c = b & 15; min = 0x800 } else if (b >= 0xf0 && b < 0xf5) { n = 3; c = b & 7; min = 0x10000 } else fail('text', '文字不是合法 UTF-8')
+    for (let k = 1; k <= n; k++) {
+      const x = bytes[i + k]
+      if (x === undefined || (x & 0xc0) !== 0x80) fail('text', '文字不是合法 UTF-8')
+      c = c * 64 + (x & 63)
+    }
+    if (c < min || c > 0x10ffff || (c >= 0xd800 && c <= 0xdfff)) fail('text', '文字不是合法 UTF-8')
+    s += String.fromCodePoint(c)
+    i += n + 1
+  }
+  return s
+}
+function charCount(s) { return Array.from(s).length }
+function cleanText(s, max, what) {
+  const t = nfc(String(s == null ? '' : s).trim())
+  if (charCount(t) > max) fail('too-long', `${what}超过 ${max} 字`, { limit: max })
+  return t
+}
+function checkStoredText(bytes, max, what) {
+  const s = utf8Decode(bytes)
+  if (!s) fail('noncanonical', `${what}为空`)
+  if (nfc(s) !== s) fail('noncanonical', `${what}不是规范的 Unicode 写法`)
+  if (s !== s.trim()) fail('noncanonical', `${what}首尾有空白`)
+  if (charCount(s) > max) fail('too-long', `${what}超过 ${max} 字`, { limit: max })
+  return s
+}
+function compareBytes(a, b) {
+  for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) return a[i] - b[i]
+  return a.length - b.length
+}
+
+// ---------- 时间：本地钟面时间 ↔ 1970-01-01 00:00:00 起的秒数（前推格里历，有公元 0 年） ----------
+function wallSeconds(t) {
+  const { y, mo, d, h = 0, mi = 0, s = 0 } = t || {}
+  if (![y, mo, d, h, mi, s].every(Number.isInteger)) fail('time', '开始时间无效')
+  const date = new Date(0)
+  date.setUTCFullYear(y, mo - 1, d)
+  date.setUTCHours(h, mi, s, 0)
+  const ms = date.getTime()
+  const back = wallParts(ms / 1000)
+  if (!Number.isFinite(ms) || back.y !== y || back.mo !== mo || back.d !== d || back.h !== h || back.mi !== mi || back.s !== s) fail('time', '开始时间无效')
+  return ms / 1000
+}
+function wallParts(sec) {
+  const date = new Date(sec * 1000)
+  if (!Number.isFinite(date.getTime())) fail('time', '开始时间无效')
+  return { y: date.getUTCFullYear(), mo: date.getUTCMonth() + 1, d: date.getUTCDate(), h: date.getUTCHours(), mi: date.getUTCMinutes(), s: date.getUTCSeconds() }
+}
+
+// ---------- 二进制层 ----------
+// cast → 字段表 [{num, bytes}]，已按规范形式排好
+function castToFields(cast, identityOnly) {
+  if (!cast || typeof cast !== 'object') fail('input', '缺少卦的信息')
+  const methodId = METHOD_ID[cast.method]
+  if (!methodId) fail('method', '不认识的方法')
+  const spec = METHODS[methodId]
+  const fields = []
+  const put = (num, bytes) => fields.push({ num, bytes })
+
+  put(F.METHOD, uvarintBytes([methodId]))
+  put(F.TIME, uvarintBytes([zigzag(wallSeconds(cast.time))]))
+
+  const offset = cast.offset == null ? DEFAULT_OFFSET : cast.offset
+  if (!Number.isInteger(offset) || Math.abs(offset) > MAX_OFFSET) fail('range', '时区偏移无效')
+  if (offset !== DEFAULT_OFFSET) put(F.OFFSET, uvarintBytes([zigzag(offset)]))
+
+  if (cast.numbers != null) {
+    if (spec.allowed.indexOf(F.NUMBERS) < 0) fail('field', '这种方法不用报数')
+    const nums = cast.numbers.map(Number)
+    if (nums.length !== 3 || !nums.every(isUint)) fail('numbers', '报数必须是三个非负整数')
+    put(F.NUMBERS, uvarintBytes(nums))
+  } else if (spec.required.indexOf(F.NUMBERS) >= 0) fail('numbers', '缺少报数')
+
+  if (cast.longitude != null && cast.longitude !== '') {
+    if (spec.allowed.indexOf(F.LONGITUDE) < 0) fail('field', '这种方法不用经度')
+    const lon = Math.round(Number(cast.longitude) * 100)
+    if (!Number.isInteger(lon) || Math.abs(lon) > MAX_LONGITUDE) fail('range', '经度无效')
+    put(F.LONGITUDE, uvarintBytes([zigzag(lon)]))
+  }
+
+  const ov = cast.overrides || {}
+  const mg = ov.monthGeneral ? ZHI.indexOf(ov.monthGeneral) + 1 : 0
+  const hb = ov.hourBranch ? ZHI.indexOf(ov.hourBranch) + 1 : 0
+  const nm = ov.nobleMode === 'day' ? 1 : ov.nobleMode === 'night' ? 2 : 0
+  if ((ov.monthGeneral && mg === 0) || (ov.hourBranch && hb === 0) || (ov.nobleMode && nm === 0)) fail('overrides', '手动改动无效')
+  if (mg || hb || nm) {
+    if (spec.allowed.indexOf(F.LIUREN_OVERRIDES) < 0) fail('field', '这种方法没有手动改动')
+    put(F.LIUREN_OVERRIDES, uvarintBytes([mg, hb, nm]))
+  }
+
+  if (!identityOnly) {
+    const q = cleanText(cast.question, MAX_QUESTION, '备注')
+    if (q) put(F.QUESTION, utf8Encode(q))
+
+    const tags = []
+    ;(cast.tags || []).forEach((t) => {
+      const c = cleanText(t, MAX_CUSTOM_TAG, '标签')
+      const s = TAG_ALIASES[c] || c
+      if (s && tags.indexOf(s) < 0) tags.push(s)
+    })
+    if (tags.length > MAX_TAGS) fail('too-many', `标签最多 ${MAX_TAGS} 个`)
+    let mask = 0
+    const custom = []
+    tags.forEach((t) => { const bit = TAG_BITS.indexOf(t); if (bit >= 0) mask += 2 ** bit; else custom.push(utf8Encode(t)) })
+    if (mask) put(F.TAGS, uvarintBytes([mask]))
+    custom.sort(compareBytes).forEach((b) => put(F.CUSTOM_TAG, b))
+
+    if (cast.accuracy) {
+      const a = ACCURACY.indexOf(ACCURACY_ALIASES[cast.accuracy] || cast.accuracy) + 1
+      if (!a) fail('accuracy', '反馈只能是符合、部分、不符')
+      put(F.ACCURACY, uvarintBytes([a]))
+    }
+  }
+  return fields
+}
+
+function fieldsToBytes(fields) {
+  const out = []
+  fields.forEach((f) => { writeUvarint(out, f.num); writeUvarint(out, f.bytes.length); f.bytes.forEach((b) => out.push(b)) })
+  return out
+}
+
+// 字节流 → 字段表；检查排序、重复、截断
+function bytesToFields(bytes) {
+  const fields = []
+  let pos = 0
+  while (pos < bytes.length) {
+    const n = readUvarint(bytes, pos)
+    const len = readUvarint(bytes, n.next)
+    if (len.next + len.value > bytes.length) fail('truncated', '数据不完整')
+    const value = bytes.slice(len.next, len.next + len.value)
+    const prev = fields[fields.length - 1]
+    if (prev) {
+      if (n.value < prev.num) fail('noncanonical', '字段顺序不对')
+      if (n.value === prev.num && (n.value !== F.CUSTOM_TAG || compareBytes(prev.bytes, value) >= 0)) fail('noncanonical', '字段重复')
+    }
+    fields.push({ num: n.value, bytes: value })
+    pos = len.next + len.value
+  }
+  return fields
+}
+
+// 字段表 → cast；逐条核对规范形式
+function fieldsToCast(fields) {
+  if (!fields.length || fields[0].num !== F.METHOD) fail('method', '缺少方法')
+  const one = (f) => { const v = readUvarints(f.bytes); if (v.length !== 1) fail('noncanonical', '字段长度不对'); return v[0] }
+  const methodId = one(fields[0])
+  const spec = METHODS[methodId]
+  if (!spec) fail('unsupported', '这个 PBC 来自更新的版本，请更新到最新版本', { field: 0 })
+  const cast = { method: spec.name }
+  const seen = new Set()
+  let lossy = false // 含有不认识的附注信息：重新编码时会丢掉
+  const tags = []
+
+  fields.slice(1).forEach((f) => {
+    const num = f.num
+    if (num < 64 || num >= 128) {
+      if (KNOWN_IDENTITY.indexOf(num) < 0) fail('unsupported', '这个 PBC 来自更新的版本，请更新到最新版本', { field: num })
+      if (spec.allowed.indexOf(num) < 0) fail('field', '这种方法不该有这个字段', { field: num })
+    }
+    seen.add(num)
+    switch (num) {
+      case F.TIME: cast.time = wallParts(unzigzag(one(f))); break
+      case F.OFFSET: {
+        const v = unzigzag(one(f))
+        if (v === DEFAULT_OFFSET) fail('noncanonical', '写出了默认的时区偏移')
+        if (Math.abs(v) > MAX_OFFSET) fail('range', '时区偏移无效')
+        cast.offset = v
+        break
+      }
+      case F.NUMBERS: {
+        const v = readUvarints(f.bytes)
+        if (v.length !== 3) fail('numbers', '报数必须是三个数')
+        cast.numbers = v
+        break
+      }
+      case F.LONGITUDE: {
+        const v = unzigzag(one(f))
+        if (Math.abs(v) > MAX_LONGITUDE) fail('range', '经度无效')
+        cast.longitude = v / 100
+        break
+      }
+      case F.LIUREN_OVERRIDES: {
+        const v = readUvarints(f.bytes)
+        if (v.length !== 3 || v[0] > 12 || v[1] > 12 || v[2] > 2) fail('overrides', '手动改动无效')
+        if (!v[0] && !v[1] && !v[2]) fail('noncanonical', '写出了全为自动的手动改动')
+        cast.overrides = {
+          monthGeneral: v[0] ? ZHI[v[0] - 1] : null,
+          hourBranch: v[1] ? ZHI[v[1] - 1] : null,
+          nobleMode: v[2] === 1 ? 'day' : v[2] === 2 ? 'night' : null,
+        }
+        break
+      }
+      case F.QUESTION: cast.question = checkStoredText(f.bytes, MAX_QUESTION, '备注'); break
+      case F.TAGS: {
+        const mask = one(f)
+        if (!mask) fail('noncanonical', '写出了空的标签')
+        // 不认识的标签位来自更新的版本：附注信息，跳过
+        TAG_BITS.forEach((t, i) => { if (Math.floor(mask / 2 ** i) % 2) tags.push(t) })
+        if (mask >= 2 ** TAG_BITS.length) lossy = true
+        break
+      }
+      case F.CUSTOM_TAG: {
+        const t = checkStoredText(f.bytes, MAX_CUSTOM_TAG, '标签')
+        if (TAG_BITS.indexOf(t) >= 0) fail('noncanonical', '自带标签应写在位图里')
+        tags.push(t)
+        break
+      }
+      case F.ACCURACY: {
+        const a = one(f)
+        if (a < 1 || a > 3) fail('accuracy', '反馈无效')
+        cast.accuracy = ACCURACY[a - 1]
+        break
+      }
+      default: lossy = true // 不认识的附注字段：跳过，重新编码时也不写回
+    }
+  })
+  spec.required.forEach((num) => { if (!seen.has(num)) fail('field', '缺少必填字段', { field: num }) })
+  if (tags.length) {
+    // 位图里的标签按位序，自定义的接在后面
+    const builtin = TAG_BITS.filter((t) => tags.indexOf(t) >= 0)
+    cast.tags = builtin.concat(tags.filter((t) => TAG_BITS.indexOf(t) < 0))
+    if (cast.tags.length > MAX_TAGS) fail('too-many', `标签最多 ${MAX_TAGS} 个`)
+  }
+  return { cast, lossy }
+}
+
+// ---------- 文字层：Crockford Base32 + bech32m 校验 ----------
+function polymod(values) {
+  const GEN = [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3]
+  let chk = 1
+  values.forEach((v) => {
+    const top = chk >>> 25
+    chk = (((chk & 0x1ffffff) << 5) ^ v) >>> 0
+    for (let i = 0; i < 5; i++) if ((top >>> i) & 1) chk = (chk ^ GEN[i]) >>> 0
+  })
+  return chk
+}
+function hrpExpand(hrp) {
+  const out = []
+  for (let i = 0; i < hrp.length; i++) out.push(hrp.charCodeAt(i) >> 5)
+  out.push(0)
+  for (let i = 0; i < hrp.length; i++) out.push(hrp.charCodeAt(i) & 31)
+  return out
+}
+function checksum(symbols) {
+  const mod = polymod(hrpExpand(HRP).concat(symbols, [0, 0, 0, 0, 0, 0])) ^ BECH32M_CONST
+  const out = []
+  for (let i = 0; i < CHECK_LEN; i++) out.push((mod >>> (5 * (5 - i))) & 31)
+  return out
+}
+function verify(symbols) { return polymod(hrpExpand(HRP).concat(symbols)) === BECH32M_CONST }
+
+function bytesTo5(bytes) {
+  const out = []
+  let acc = 0
+  let bits = 0
+  bytes.forEach((b) => {
+    acc = ((acc << 8) | b) & 0xfff
+    bits += 8
+    while (bits >= 5) { bits -= 5; out.push((acc >> bits) & 31) }
+  })
+  if (bits) out.push((acc << (5 - bits)) & 31)
+  return out
+}
+function fiveToBytes(symbols) {
+  const out = []
+  let acc = 0
+  let bits = 0
+  symbols.forEach((v) => {
+    acc = ((acc << 5) | v) & 0xfff
+    bits += 5
+    if (bits >= 8) { bits -= 8; out.push((acc >> bits) & 0xff) }
+  })
+  if (bits >= 5 || ((acc << (8 - bits)) & 0xff)) fail('noncanonical', 'PBC 末尾的补齐位不对')
+  return out
+}
+
+function bytesToText(bytes) {
+  const symbols = [VERSION].concat(bytesTo5(bytes))
+  return PREFIX + symbols.concat(checksum(symbols)).map((v) => ALPHABET[v]).join('')
+}
+
+// §5.3 输入预处理：只在这里容错
+function normalizeInput(text) {
+  let s = String(text == null ? '' : text)
+  if (typeof s.normalize === 'function') s = s.normalize('NFKC')
+  s = s.toUpperCase().replace(/[\s\-‐-―−﹘﹣－​-‍⁠﻿]/g, '')
+  return s.replace(/O/g, '0').replace(/[IL]/g, '1')
+}
+
+// 校验失败时找“只错一个字符就能对上”的位置，只提示，不纠正
+function locateTypo(symbols) {
+  const hits = []
+  for (let i = 0; i < symbols.length && hits.length < 2; i++) {
+    const orig = symbols[i]
+    for (let v = 0; v < 32; v++) {
+      if (v === orig) continue
+      symbols[i] = v
+      if (verify(symbols)) { hits.push(i); break }
+    }
+    symbols[i] = orig
+  }
+  return hits.length === 1 ? hits[0] : -1
+}
+
+function textToBytes(text) {
+  const s = normalizeInput(text)
+  if (s.slice(0, PREFIX.length) !== PREFIX) fail('prefix', '不是 PBC')
+  const body = s.slice(PREFIX.length)
+  if (body.length < 1 + CHECK_LEN + 1) fail('length', 'PBC 太短')
+  const symbols = []
+  for (let i = 0; i < body.length; i++) {
+    const v = ALPHABET.indexOf(body[i])
+    if (v < 0) fail('char', `第 ${PREFIX.length + i + 1} 个字符不是 PBC里会有的字符`, { position: PREFIX.length + i })
+    symbols.push(v)
+  }
+  if (!verify(symbols)) {
+    const at = locateTypo(symbols.slice())
+    fail('checksum', at >= 0 ? `PBC 校验不通过，可能是第 ${PREFIX.length + at + 1} 个字符（不算连字符）抄错了` : 'PBC 校验不通过，可能抄错了', { position: at >= 0 ? PREFIX.length + at : -1 })
+  }
+  if (symbols[0] !== VERSION) fail('version', '这个 PBC 来自更新的版本，请更新到最新版本')
+  return fiveToBytes(symbols.slice(1, symbols.length - CHECK_LEN))
+}
+
+// ---------- 对外接口 ----------
+// cast → 规范形式的卦码（不带分隔符）。identity: true 时只编卦本身
+function encode(cast, options) {
+  const identityOnly = Boolean(options && options.identity)
+  return bytesToText(fieldsToBytes(castToFields(cast, identityOnly)))
+}
+
+// 卦码 → { cast, code, identity }。不规范、不认识的一律抛 CastCodeError
+function decode(text) {
+  const bytes = textToBytes(text)
+  const fields = bytesToFields(bytes)
+  const { cast, lossy } = fieldsToCast(fields)
+  const code = encode(cast)
+  // 带着不认识的附注信息时，code 会比原文短（附注被丢掉），这是规范要求；
+  // 除此之外原文必须本来就是规范形式（逐条检查之外再兜一次底）
+  if (!lossy && normalizeInput(text) !== code) fail('noncanonical', 'PBC 不是规范写法')
+  return { cast, code, identity: encode(cast, { identity: true }) }
+}
+
+// 只取身份码：判断是不是同一卦用它
+function identityOf(text) { return decode(text).identity }
+
+// 卦例集（规范 §13）：每行一条卦码；空行、第一个非空白字符是 # 的说明行跳过；行内不能带说明。
+// 返回每条卦码一项：{ line（从 1 起的行号）, text（原文）, cast, code, identity }，解不开的是 { line, text, error }。
+// 解不开的行不影响其他行；怎么处理（跳过、报错）由调用方决定。
+function readCollection(text) {
+  const out = []
+  String(text == null ? '' : text).replace(/^﻿/, '').split(/\r\n|\r|\n/).forEach((raw, i) => {
+    const s = raw.trim()
+    if (!s || s.charAt(0) === '#' || s.charAt(0) === '＃') return
+    try { out.push(Object.assign({ line: i + 1, text: s }, decode(s))) } catch (err) {
+      out.push({ line: i + 1, text: s, error: err })
+    }
+  })
+  return out
+}
+
+// 显示用：每 5 个字符一个连字符
+function format(code, group) {
+  const n = group || 5
+  const s = String(code)
+  const parts = []
+  for (let i = 0; i < s.length; i += n) parts.push(s.slice(i, i + n))
+  return parts.join('-')
+}
+
+// 小程序码的 scene（≤32 个字符）：身份字节流的 base64url，不带前缀和校验
+const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
+function toScene(cast) {
+  const bytes = fieldsToBytes(castToFields(cast, true))
+  let out = ''
+  for (let i = 0; i < bytes.length; i += 3) {
+    const n = (bytes[i] << 16) | ((bytes[i + 1] || 0) << 8) | (bytes[i + 2] || 0)
+    const chars = Math.min(4, Math.ceil(((bytes.length - i) * 8) / 6))
+    for (let k = 0; k < chars; k++) out += B64[(n >> (18 - 6 * k)) & 63]
+  }
+  return out
+}
+function fromScene(scene) {
+  const s = String(scene || '')
+  if (s.length % 4 === 1) fail('length', '小程序码参数无效')
+  const bytes = []
+  for (let i = 0; i < s.length; i += 4) {
+    const chunk = s.slice(i, i + 4)
+    let n = 0
+    for (let k = 0; k < 4; k++) {
+      const v = k < chunk.length ? B64.indexOf(chunk[k]) : 0
+      if (v < 0) fail('char', '小程序码参数无效')
+      n = (n << 6) | v
+    }
+    const count = chunk.length - 1
+    for (let k = 0; k < count; k++) bytes.push((n >> (16 - 8 * k)) & 0xff)
+  }
+  const fields = bytesToFields(bytes)
+  if (fields.some((f) => f.num >= 64)) fail('noncanonical', '小程序码参数里不能有附注')
+  const { cast } = fieldsToCast(fields)
+  // 补齐位不为 0 等写法，重新编码后对不上，一并拒收
+  if (toScene(cast) !== s) fail('noncanonical', '小程序码参数不是规范写法')
+  return cast
+}
+
+// ---------- 和往昔记录互转 ----------
+const pad = (n) => String(n).padStart(2, '0')
+function parseDateTime(dateStr, timeStr) {
+  const d = String(dateStr || '').match(/^(-?\d{1,6})-(\d{1,2})-(\d{1,2})$/)
+  const t = String(timeStr || '').match(/^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?$/)
+  if (!d || !t) fail('time', '开始时间无效')
+  return { y: Number(d[1]), mo: Number(d[2]), d: Number(d[3]), h: Number(t[1]), mi: Number(t[2]), s: Number(t[3] || 0) }
+}
+function dateStrOf(t) { return `${t.y}-${pad(t.mo)}-${pad(t.d)}` }
+function timeStrOf(t) { return `${pad(t.h)}:${pad(t.mi)}${t.s ? `:${pad(t.s)}` : ''}` }
+
+// 往昔记录（serializeHistoryItem 的格式）→ cast
+function fromRecord(record) {
+  if (!record) fail('input', '缺少记录')
+  const annotations = { tags: record.tags || [], accuracy: record.accuracy || null }
+  if (record.type === 'xiaoliuren') {
+    const input = record.xlrInput || {}
+    return Object.assign({ method: 'xiaoliuren', time: parseDateTime(input.dateStr, input.timeStr), numbers: input.nums || null, question: input.question || '' }, annotations)
+  }
+  if (record.type === 'liuren') {
+    const input = record.liurenInput || {}
+    return Object.assign({
+      method: 'liuren',
+      time: parseDateTime(input.dateStr, input.timeStr),
+      longitude: input.longitude == null || input.longitude === '' ? null : input.longitude,
+      overrides: input.overrides || null,
+      question: input.question || '',
+    }, annotations)
+  }
+  const m = String(record.timestamp || '').match(/^(\d{1,6})-(\d{1,2})-(\d{1,2}) (\d{1,2}:\d{1,2}(?::\d{1,2})?)$/)
+  if (!m) fail('time', '开始时间无效')
+  return Object.assign({ method: 'meihua', time: parseDateTime(`${m[1]}-${m[2]}-${m[3]}`, m[4]), numbers: record.inputNums, question: record.note || '' }, annotations)
+}
+
+// cast → 各方法的排盘输入。梅花给出钟面时刻的毫秒数，直接交给 performDivination(nums, wallMs)
+function toInput(cast) {
+  const t = cast.time
+  const base = { question: cast.question || '', tags: cast.tags || [], accuracy: cast.accuracy || null, offset: cast.offset == null ? DEFAULT_OFFSET : cast.offset }
+  if (cast.method === 'meihua') {
+    return Object.assign(base, { method: 'meihua', nums: cast.numbers.slice(), wallMs: wallSeconds(t) * 1000, timestamp: `${dateStrOf(t)} ${pad(t.h)}:${pad(t.mi)}:${pad(t.s)}` })
+  }
+  if (cast.method === 'xiaoliuren') {
+    return Object.assign(base, { method: 'xiaoliuren', dateStr: dateStrOf(t), timeStr: timeStrOf(t), nums: cast.numbers ? cast.numbers.slice() : null })
+  }
+  return Object.assign(base, {
+    method: 'liuren',
+    dateStr: dateStrOf(t),
+    timeStr: timeStrOf(t),
+    longitude: cast.longitude == null ? null : cast.longitude,
+    overrides: cast.overrides || { monthGeneral: null, hourBranch: null, nobleMode: null },
+  })
+}
+
+module.exports = {
+  CastCodeError,
+  encode,
+  decode,
+  identityOf,
+  readCollection,
+  format,
+  normalizeInput,
+  toScene,
+  fromScene,
+  fromRecord,
+  toInput,
+  MAX_QUESTION,
+  TAG_BITS,
+  // 测试用：直接拼字节、拼文字，造不规范的样例
+  _internal: { polymod, hrpExpand, BECH32M_CONST, fieldsToBytes, bytesToFields, bytesToText, textToBytes, castToFields, utf8Encode, utf8Decode, wallSeconds, wallParts },
+}
+
+</script></html>
