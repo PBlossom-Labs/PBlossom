@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/WJSGZZ/PBlossom/releases"><img src="https://img.shields.io/badge/Version-3.5-8A2BE2?style=flat-square" alt="Version 3.5"/></a>
   <img src="https://img.shields.io/badge/Platform-Web-7C9CAE?style=flat-square" alt="Platform Web"/>
-  <a href="https://wjsgzz.github.io/PBlossom/"><img src="https://img.shields.io/badge/Web-打开网页版-DA7756?style=flat-square&logo=googlechrome&logoColor=white" alt="Web"/></a>
+  <a href="https://pblossom.art/"><img src="https://img.shields.io/badge/Web-打开网页版-DA7756?style=flat-square&logo=googlechrome&logoColor=white" alt="Web"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-228B22?style=flat-square&logo=github&logoColor=white" alt="License"/></a>
 </p>
 
@@ -33,8 +33,8 @@ PBlossom 把《梅花易数》、大六壬、小六壬等古籍里的起卦与�
 </p>
 
 ## 开始使用
-- **网页**：https://wjsgzz.github.io/PBlossom/ （电脑、手机浏览器都能用；手机上可以“添加到主屏幕”，像 App 一样打开）
-- **AI / Agent**：[通过参数链接计算](#ai-与-agent-调用)，获取 JSON 排盘结果。
+- [打开官网](https://pblossom.art/)可在电脑和手机浏览器使用。手机上可以添加到主屏幕。
+- **AI / Agent** 可[通过参数链接计算](#ai-与-agent-调用)，获取 JSON 排盘结果。
 
 记录只保存在你自己的浏览器里，不会上传。
 
@@ -55,21 +55,21 @@ PBlossom 把《梅花易数》、大六壬、小六壬等古籍里的起卦与�
 - **原典规则的程序化**：起卦、互变、体用、四课三传、课体都按原书逐条实现。结论分数的方向与轻重次序取自原文（如《梅花易数》体用总诀、衰旺论，六壬“日上生日百事吉”等），具体权重原书没有，由本项目设定并公开，可以复算、可以质疑。
 - **历法**：节气、中气表覆盖 1898–2201 年，精确到分钟，压缩存储后用 SHA-256 核对与原表逐字一致；六壬支持按经度和均时差换算真太阳时。
 - **开放格式 PBC**：一卦编码成一行 Crockford Base32 文本，带 bech32m 校验，抄错一位能查出来；字段分“卦本身”和“私人备注”两层，分享只带前者。规范、测试样例和 JavaScript / Python 两种实现独立开源在 [pbcode](https://github.com/WJSGZZ/pbcode)，并以 [`@wjsgzz/pbcode`](https://www.npmjs.com/package/@wjsgzz/pbcode) 发布到 npm（GitHub Actions 自动发布，附来源证明）。
-- **一套源码，两端运行**：页面逻辑写成微信小程序格式，网页端用 Vue 3 实现小程序接口，同步脚本一键生成网页；纯静态，无后端、无构建步骤，部署在 GitHub Pages。
+- **同一套算法**用在 Vue 3 网页和官网的排盘 API。网页在浏览器中计算，独立的 API 接收参数并返回 JSON。
 - **测试**：26 个自动测试脚本覆盖排盘、历法、评分、卦码、数据迁移（升级不丢记录）和导出图几何——1352 张导出图逐张检查居中、对齐、不压线。
 - **技术栈**：JavaScript、Vue 3、WXML/WXSS 模板、Canvas 绘图、思源宋体子集、qrcode-generator、GoatCounter（无 Cookie 统计）。
 
 ## AI 与 Agent 调用
 
-打开参数链接即可取得 JSON 排盘结果，每次独立计算，不保存记录。
+普通 HTTP 客户端可直接[请求官网排盘 API](https://pblossom.art/api/v1/calculate?type=meihua&numbers=1%2C2%2C3&datetime=2026-10-25T06%3A30%3A00Z)。下表是浏览器计算页示例，记录不会写入「往昔」。
 
 > **工具要求**：需要能执行 JavaScript 的浏览器工具；普通 HTTP fetch 无法取得动态计算结果。
 
 | 计算示例 | 返回内容 |
 | --- | --- |
-| [梅花：1、2、3](https://wjsgzz.github.io/PBlossom/compute.html?type=meihua&numbers=1,2,3) | 四柱、卦象与动爻 |
-| [六壬：当下](https://wjsgzz.github.io/PBlossom/compute.html?type=liuren) | 四课、三传与课体 |
-| [万年历：当下](https://wjsgzz.github.io/PBlossom/compute.html?type=calendar) | 农历、四柱与节气 |
+| [梅花：1、2、3](https://pblossom.art/compute.html?type=meihua&numbers=1,2,3) | 四柱、卦象与动爻 |
+| [六壬：当下](https://pblossom.art/compute.html?type=liuren) | 四课、三传与课体 |
+| [万年历：当下](https://pblossom.art/compute.html?type=calendar) | 农历、四柱与节气 |
 
 **时间**：默认取浏览器当下时刻。需要指定起卦时间时，在链接后追加带时区的参数，例如：
 

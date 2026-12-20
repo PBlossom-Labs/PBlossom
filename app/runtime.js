@@ -8,13 +8,12 @@
   // 安卓版（Capacitor 壳）在 runtime 之前放好 window.PBHost，把复制、保存、震动、深浅色交给系统；
   // 网页上没有它，下面每处都照原来的浏览器做法
   const host = window.PBHost || null
-  const PUBLIC_URL = 'https://wjsgzz.github.io/PBlossom/'
+  const PUBLIC_URL = 'https://pblossom.art/'
   // 分享链接：结果页带卦码（打开即同一卦），其他页面带原来的分享参数；在本机或宿主里生成的也指向能打开的网址
   const shareLink = () => {
     const page = window.__page
-    const base = host && host.publicURL ? host.publicURL : /^https?:\/\/(localhost|127\.)/.test(location.origin) ? PUBLIC_URL : location.origin + location.pathname
     const query = String(new URLSearchParams(page.getShareLinkParams()))
-    return base + (query ? '?' + query : '')
+    return PUBLIC_URL + (query ? '?' + query : '')
   }
   // 最近一次是用鼠标、手指还是键盘操作的：菜单据此决定要不要先把焦点放在第一项
   let lastPointer = 'mouse'

@@ -1,12 +1,12 @@
 # 一次性计算入口
 
-此页仅使用 GitHub Pages 的静态文件，在浏览器中调用与主站相同的算法。无需登录、安装或手动下载，不写入起卦历史、localStorage、sessionStorage、IndexedDB 或服务器数据库。
+此页在浏览器中调用与主站相同的算法。打开链接即可计算，结果不写入起卦历史、localStorage、sessionStorage、IndexedDB 或服务器数据库。
 
-这不是返回动态 JSON 的 HTTP 服务。普通 HTTP 抓取只能取得 HTML；Agent 需要支持执行 JavaScript 的浏览器。页面以 JSON 文本显示结果，也提供直接返回对象的浏览器函数。
+浏览器执行 JavaScript 后，页面呈现 JSON，也可以直接调用浏览器函数获得对象。普通 HTTP 客户端可改用[官网排盘 API](https://pblossom.art/api/v1/calculate?type=meihua&numbers=1%2C2%2C3&datetime=2026-10-25T06%3A30%3A00Z)。
 
 ## 带参数打开
 
-将示例路径接在站点地址后，例如 `https://wjsgzz.github.io/PBlossom/compute.html`。
+将示例路径接在官网地址后，例如 `https://pblossom.art/compute.html`。
 
 ```text
 compute.html?type=meihua&numbers=1,2,3&date=2026-10-25&time=14:30&timezone=Asia/Shanghai
