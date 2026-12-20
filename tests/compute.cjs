@@ -27,6 +27,20 @@ const base = process.env.TEST_URL || 'http://127.0.0.1:8766/'
       assert.equal(result.ok, true)
       assert.match(result.algorithmVersion, /^\d+\.\d+\.\d+$/)
       assert.equal(result.algorithmVersion, await page.evaluate(() => window.__mp.versions.algorithm))
+      const core = await page.evaluate(() => {
+        const pb = window.PBlossomCore
+        const at = '2026-10-25T14:30:00+08:00'
+        return {
+          version: pb.algorithmVersion,
+          usesCore: window.__mp.require('utils/divination.js') === pb._loadMiniprogramModule('utils/divination.js'),
+          results: [
+            pb.meihua.cast([1, 2, 3], at).conclusion.score,
+            pb.liuren.cast(at, { longitude: 120.86 }).conclusion.score,
+            pb.xiaoliuren.cast(at, { numbers: [1, 2, 3] }).palace.name,
+          ],
+        }
+      })
+      assert.deepEqual(core, { version: result.algorithmVersion, usesCore: true, results: [3.8, 0.7, '赤口'] })
       assert.equal(result.input.calculation.date + ' ' + result.input.calculation.time, '2026-09-21 23:30:00')
       assert.deepEqual(result.data.四柱.split(' ').slice(2), ['己亥', '甲子'])
       assert.equal(result.data.本卦, '天泽履')

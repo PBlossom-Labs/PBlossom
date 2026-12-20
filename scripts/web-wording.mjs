@@ -3,15 +3,9 @@
 // 这里只剩还没统一的几处：梅花结论与应期只在网页出现（2026-12-11 小程序下架后）、今朝提示前的“闭目静思所念”、梅花高级设置的三行排法、六壬导出图的小标题。
 // 每条规则至少要命中一次，否则生成失败——小程序那边改了字，这里要跟着改，不能悄悄失效。
 
-// 网页的版本号，显示在常见问题页底部「关于」卡片上（Xik 2026-12-12）；发新版时改这里
-export const WEB_VERSION = '3.5'
-
 // [范围, 小程序原文, 网页说法]；范围是文件路径，'*' 为所有脚本
 const JS_RULES = [
   ['*', "cw, '排盘', 'DETAILS')", "cw, '起课', 'DETAILS')"],
-  // 梅花结论卡与应期卡：小程序关，网页开（miniprogram/utils/features.js）
-  ['utils/features.js', 'SHOW_VERDICT: false', 'SHOW_VERDICT: true'],
-  ['utils/features.js', 'SHOW_WUXIANG: false', 'SHOW_WUXIANG: true'],
   // 导出图里内嵌字形没有的字（备注、物象原文）：小程序只能用系统字体，网页有完整宋体，用它，免得同一张图里混进别的字体
   ['utils/canvas-text.js', 'px serif`', 'px "PBlossomSerif", serif`'],
   ['utils/result-share.js', "family = 'serif'", `family = '"PBlossomSerif", serif'`],
@@ -19,7 +13,6 @@ const JS_RULES = [
 const WXML_RULES = [
   ['>*任取三个正整数，或按当前时间<', '>*闭目静思所念，任取三个正整数，或按当前时间<'],
   ['>*任取三个正整数<', '>*闭目静思所念，任取三个正整数<'],
-  ['<view class="caption">GitHub 仓库</view>', `<view class="caption">GitHub 仓库 · v${WEB_VERSION}</view>`],
 ]
 const used = new Set()
 const swap = (src, from, to, key) => {
@@ -33,7 +26,7 @@ export function webJs(rel, src) {
   return src
 }
 
-export function webWxml(src) {
+export function webWxml(src, appVersion) {
   // 高级设置：小程序（和手机网页）梅花是一行（标题 + 日期、时间两颗按钮），六壬是月将、时辰、贵人一行三格；
   // 电脑网页右栏与数字格齐平的排法是照三行调的，电脑上仍用三行（Xik 2026-12-10 网页保留三行；2026-12-11 手机要和小程序一样）。
   // 两种都写进页面，web.css 按屏幕宽度只显示一种
@@ -67,11 +60,13 @@ export function webWxml(src) {
   })
   if (src !== beforeTrio) used.add('liurenAdv')
   WXML_RULES.forEach(([from, to], i) => { src = swap(src, from, to, 'wxml' + i) })
+  src = swap(src, '<view class="caption">GitHub 仓库</view>',
+    `<view class="caption">GitHub 仓库 · v${appVersion}</view>`, 'appVersion')
   return src
 }
 
 export function checkAllUsed() {
-  const all = [...JS_RULES.map((_, i) => 'js' + i), ...WXML_RULES.map((_, i) => 'wxml' + i), 'meihuaTime', 'liurenAdv']
+  const all = [...JS_RULES.map((_, i) => 'js' + i), ...WXML_RULES.map((_, i) => 'wxml' + i), 'meihuaTime', 'liurenAdv', 'appVersion']
   const miss = all.filter((k) => !used.has(k))
   if (miss.length) throw new Error('网页用词规则没有命中（小程序文字改了？）：' + miss.map((k) => k.startsWith('js') ? JS_RULES[+k.slice(2)][1] : k.startsWith('wxml') ? WXML_RULES[+k.slice(4)][0] : k).join('、'))
 }

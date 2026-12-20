@@ -1,11 +1,7 @@
 // 独立计算入口：仅加载核心模块，不启动主应用，不访问存储、历史或定位。
 (function () {
   'use strict'
-  const decoder = { base64ToArrayBuffer(value) {
-    return Uint8Array.from(atob(value), char => char.charCodeAt(0)).buffer
-  } }
-  // 核心日历数据的唯一微信依赖；此页不加载 runtime.js。
-  window.wx = decoder
+  const { algorithmVersion } = window.PBlossomCore
   const calendar = window.__mp.require('utils/calendar.js')
   const meihua = window.__mp.require('utils/divination.js')
   const liuren = window.__mp.require('utils/liuren.js')
@@ -164,7 +160,7 @@
       delete input.timeSource
       if (!input.question) delete input.question
       if (input.overrides && !Object.keys(input.overrides).length) delete input.overrides
-      return { ok: true, type, input, data, algorithmVersion: window.__mp.versions.algorithm }
+      return { ok: true, type, input, data, algorithmVersion }
     } catch (error) {
       return { ok: false, type, error: { code: 'INVALID_INPUT', message: error.message } }
     }

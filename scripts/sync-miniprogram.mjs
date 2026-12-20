@@ -10,11 +10,12 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { webJs, webWxml, checkAllUsed } from './web-wording.mjs'
+import { coreBundle } from '../../javascript/build-core.mjs'
 
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const MP = path.resolve(process.argv[2] || path.join(WEB, '..', 'miniprogram'))
 const OUT = path.join(WEB, 'mp')
-const algorithmPath = path.join(MP, '..', 'src/pblossom/data/algorithm-version.json')
+const algorithmPath = path.join(WEB, '..', 'src/pblossom/data/algorithm-version.json')
 const { version: algorithm } = JSON.parse(fs.readFileSync(algorithmPath, 'utf8'))
 const appSource = fs.readFileSync(path.join(MP, 'pages/common/page-factory.js'), 'utf8')
 const pbcSource = fs.readFileSync(path.join(MP, 'utils/cast-code.js'), 'utf8')
@@ -24,7 +25,9 @@ if (!/^\d+\.\d+\.\d+$/.test(algorithm) || !app || !Number.isInteger(pbcProtocol)
   throw new Error('PB 的应用、算法或卦码版本无效')
 }
 const versions = { app, algorithm, pbcProtocol }
+const core = coreBundle({ miniprogram: MP })
 fs.mkdirSync(OUT, { recursive: true })
+fs.writeFileSync(path.join(OUT, 'core.js'), core.source)
 fs.mkdirSync(path.join(WEB, 'assets', 'fonts'), { recursive: true })
 
 // ── JS：从入口出发收集 require 到的模块 ──────────────────────────────────────
@@ -32,7 +35,7 @@ fs.mkdirSync(path.join(WEB, 'assets', 'fonts'), { recursive: true })
 const ENTRIES = ['pages/index/index.js', 'pages/index/ui.wxs']
 const modules = new Map()
 function collect(rel) {
-  if (modules.has(rel)) return
+  if (modules.has(rel) || core.miniprogramModules.has(rel)) return
   // 统一成 LF 换行（个别小程序文件是 CRLF）
   const raw = fs.readFileSync(path.join(MP, rel), 'utf8')
   const src = webJs(rel, raw.replace(/\r\n/g, '\n'))
@@ -55,7 +58,11 @@ function dirname(p) { return p.slice(0, p.lastIndexOf('/') + 1) }
 function norm(p) { const out = []; p.split('/').forEach((s) => { if (s === '..') out.pop(); else if (s && s !== '.') out.push(s) }); return out.join('/') }
 function load(id) {
   if (cache[id]) return cache[id].exports
-  if (!defs[id]) throw new Error('module not found: ' + id)
+  if (!defs[id]) {
+    const coreModule = window.PBlossomCore._loadMiniprogramModule(id)
+    if (coreModule === undefined) throw new Error('module not found: ' + id)
+    return coreModule
+  }
   const module = { exports: {} }
   cache[id] = module
   defs[id](module, module.exports, (spec) => { let p = norm(dirname(id) + spec); if (!/\\.(js|wxs)$/.test(p)) p += '.js'; return load(p) })
@@ -107,7 +114,7 @@ fs.writeFileSync(path.join(OUT, 'mp.css'), `/* 由 scripts/sync-miniprogram.mjs 
 // ── WXML → Vue 模板 ─────────────────────────────────────────────────────────
 
 // 网页换回专业说法（见 scripts/web-wording.mjs）
-const wxml = webWxml(fs.readFileSync(path.join(MP, 'pages/index/index.wxml'), 'utf8'))
+const wxml = webWxml(fs.readFileSync(path.join(MP, 'pages/index/index.wxml'), 'utf8'), app)
 checkAllUsed()
 
 // 极简的 XML 解析：标签、属性、文字、注释
