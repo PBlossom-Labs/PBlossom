@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PBlossom 排盘 API",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "只传计算参数。问事内容、个人信息和备注留在对话中。"
   },
   "servers": [{"url":"https://pblossom.art"}],
@@ -37,7 +37,7 @@
       "Branch":{"type":"string","enum":["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"]},
       "Result":{
         "type":"object",
-        "required":["ok","type","algorithmVersion","input","data","replayUrl"],
+        "required":["ok","type","algorithmVersion","input","data","guide","replayUrl"],
         "properties":{
           "ok":{"type":"boolean","const":true},
           "type":{"type":"string","enum":["meihua","liuren","xiaoliuren","calendar"]},
@@ -50,7 +50,55 @@
             "longitude":{"type":"number"},
             "overrides":{"type":"object"}
           }},
-          "data":{"type":"object","description":"按计算类型返回中文字段。盘面与解读分开呈现。"},
+          "guide":{"type":"string","description":"与本次计算相对应的读盘说明"},
+          "data":{"oneOf":[
+            {"title":"梅花易数","type":"object",
+              "required":["四柱","本卦","互卦","变卦","动爻","体卦","用卦","体互","用互","体用关系","五行关系"],
+              "properties":{
+                "四柱":{"type":"string"},
+                "本卦":{"type":"string"},
+                "互卦":{"type":"string"},
+                "变卦":{"type":"string"},
+                "动爻":{"type":"integer"},
+                "体卦":{"type":"string"},
+                "用卦":{"type":"string"},
+                "体互":{"type":"string"},
+                "用互":{"type":"string"},
+                "体用关系":{"type":"string","enum":["体生用","用生体","体克用","用克体","比和"]},
+                "五行关系":{"type":"object","description":"按实际生克方向列出原体卦与用卦、体互、用互、变用的关系。","required":["本卦","体互","用互","变卦"],"additionalProperties":{"type":"string"}}
+              }},
+            {"title":"大六壬","type":"object",
+              "required":["四柱","农历","月将","占时","贵人","旬","空亡","天地盘","天将","四课","三传","课体"],
+              "properties":{
+                "四柱":{"type":"string"},
+                "农历":{"type":"string"},
+                "月将":{"type":"string"},
+                "占时":{"type":"string"},
+                "贵人":{"type":"object"},
+                "旬":{"type":"string"},
+                "空亡":{"type":"string"},
+                "天地盘":{"type":"object"},
+                "天将":{"type":"object"},
+                "四课":{"type":"array","items":{}},
+                "三传":{"type":"array","items":{}},
+                "课体":{"type":"array","items":{}}
+              }},
+            {"title":"小六壬","type":"object",
+              "required":["农历","起法","三步","落宫"],
+              "properties":{
+                "农历":{"type":"string"},
+                "起法":{"type":"string"},
+                "三步":{"type":"array","items":{}},
+                "落宫":{"type":"object"}
+              }},
+            {"title":"万年历","type":"object",
+              "required":["农历","四柱","节气"],
+              "properties":{
+                "农历":{"type":"string"},
+                "四柱":{"type":"string"},
+                "节气":{"type":"object"}
+              }}
+          ]},
           "replayUrl":{"type":"string","format":"uri","description":"固定起课参数的复算链接"},
           "webUrl":{"type":"string","format":"uri","description":"可用时返回网页版排盘链接"},
           "pbc":{"type":"string","description":"可用时返回可导入的卦码"}

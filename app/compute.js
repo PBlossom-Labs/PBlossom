@@ -1,9 +1,9 @@
 // 独立计算入口：仅加载核心模块，不启动主应用，不访问存储、历史或定位。
 (function () {
   'use strict'
-  const { algorithmVersion } = window.PBlossomCore
+  const { algorithmVersion, meihua, xiaoliuren } = window.PBlossomCore
   const calendar = window.__mp.require('utils/calendar.js')
-  const meihua = window.__mp.require('utils/divination.js')
+  const { relation } = window.__mp.require('utils/meihua-score.js')
   const liuren = window.__mp.require('utils/liuren.js')
   const branches = '子丑寅卯辰巳午未申酉戌亥'
   const pad = value => String(value).padStart(2, '0')
@@ -88,35 +88,65 @@
       input: Object.assign(wallText(clock(instant)), { timezone, instant: new Date(instant).toISOString(), timeSource: source, calculation }),
     }
   }
+  const BODY_USE_RELATION = {
+    体泄: '体生用', 生体: '用生体', 体克: '体克用', 克体: '用克体', 比和: '比和',
+  }
+  function describeRelation(body, other, type) {
+    switch (type) {
+      case '体泄': return `${body}生${other}`
+      case '生体': return `${other}生${body}`
+      case '体克': return `${body}克${other}`
+      case '克体': return `${other}克${body}`
+      case '比和': return `${body}与${other}比和`
+    }
+  }
+
+  function meihuaData(result) {
+    const [main, changed, mutual] = result.cards
+    const [bodyMutual, useMutual] = mutual.huDetail.rows
+    const upperIsBody = result.body_position === 'upper'
+    const bodyName = upperIsBody ? main.upperName : main.lowerName
+    const useName = upperIsBody ? main.lowerName : main.upperName
+    const changedUseName = upperIsBody ? changed.lowerName : changed.upperName
+    const body = `体卦${bodyName}${main.tiElement}`
+    const mainRelation = relation(main.yongElement, main.tiElement)
+    const describeAgainstBody = (label, name, element) =>
+      describeRelation(body, `${label}${name}${element}`, relation(element, main.tiElement))
+    return {
+      四柱: result.ganzhiText, 本卦: main.name, 互卦: mutual.name, 变卦: changed.name,
+      动爻: result.moving_line, 体卦: bodyName, 用卦: useName,
+      体互: bodyMutual.name, 用互: useMutual.name,
+      体用关系: BODY_USE_RELATION[mainRelation],
+      五行关系: {
+        本卦: describeRelation(body, `用卦${useName}${main.yongElement}`, mainRelation),
+        体互: describeAgainstBody('体互', bodyMutual.name, bodyMutual.element),
+        用互: describeAgainstBody('用互', useMutual.name, useMutual.element),
+        变卦: describeAgainstBody('变用', changedUseName, changed.yongElement),
+      },
+    }
+  }
   function calculate(params) {
     const type = params.type || 'calendar'
     const allowed = new Set(['type', 'date', 'time', 'datetime', 'timezone', 'numbers', 'question', 'longitude', 'monthGeneral', 'hourBranch', 'nobleMode'])
     try {
       for (const key of Object.keys(params)) if (!allowed.has(key)) invalid(`不支持的参数：${key}`)
-      if (!['meihua', 'liuren', 'calendar'].includes(type)) invalid('type 须为 meihua、liuren 或 calendar')
+      if (!['meihua', 'xiaoliuren', 'liuren', 'calendar'].includes(type)) invalid('type 须为 meihua、xiaoliuren、liuren 或 calendar')
       const { wall, date, time, input } = readTime(params)
       const question = params.question || ''
       if (typeof question !== 'string' || question.length > 2000) invalid('question 最多 2000 字符，仅作为备注，不自动解读文字')
       let data
-      if (type === 'meihua') {
+      if (type === 'meihua' || (type === 'xiaoliuren' && params.numbers !== undefined)) {
         const numbers = Array.isArray(params.numbers) ? params.numbers : String(params.numbers || '').split(',').map(value => /^\d+$/.test(value.trim()) ? Number(value) : NaN)
         if (numbers.length !== 3 || numbers.some(value => !Number.isSafeInteger(value) || value < 1)) invalid('numbers 须为三个正整数，例如 1,2,3')
         input.numbers = numbers
+      }
+      if (type === 'meihua') {
         input.question = question
-        const result = meihua.performDivination(numbers, wall)
-        result.note = question
-        // 一次性结果不生成可保存的历史记录标识。
-        delete result.id
-        const ben = result.cards.find(card => card.key === 'ben')
-        const hu = result.cards.find(card => card.key === 'hu')
-        const bian = result.cards.find(card => card.key === 'bian')
-        const tiUpper = ben.lines.some(line => line.roleLabel === '体' && line.sideName === ben.upperName)
-        const movingLine = ben.lines.length - ben.lines.findIndex(line => line.isChanging)
-        data = {
-          四柱: result.ganzhiText, 本卦: ben.name, 互卦: hu.name, 变卦: bian.name,
-          动爻: movingLine, 体卦: tiUpper ? ben.upperName : ben.lowerName,
-          用卦: tiUpper ? ben.lowerName : ben.upperName,
-        }
+        data = meihuaData(meihua.cast(input.numbers, input.instant))
+      } else if (type === 'xiaoliuren') {
+        input.question = question
+        const { lunar, castText, steps, palace } = xiaoliuren.cast(input.instant, { numbers: input.numbers ?? null })
+        data = { 农历: lunar, 起法: castText, 三步: steps, 落宫: palace }
       } else if (type === 'liuren') {
         let longitude = null
         if (params.longitude != null && params.longitude !== '') {

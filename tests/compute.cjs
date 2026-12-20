@@ -59,9 +59,14 @@ const base = process.env.TEST_URL || 'http://127.0.0.1:8766/'
           calendar: calc({ type: 'calendar', ...time }),
           liuren: calc({ type: 'liuren', ...time, longitude: 120.86, nobleMode: 'night', hourBranch: '子' }),
           normalizedLine: calc({ type: 'meihua', ...time, numbers: [1, 2, 9] }),
+          well: calc({ type: 'meihua', ...time, numbers: '86,61,38' }),
+          byTime: calc({ type: 'xiaoliuren', ...time }),
+          byNumbers: calc({ type: 'xiaoliuren', ...time, numbers: '1,2,3' }),
           fixedNoon: calc({ type: 'calendar', date: '2026-10-25' }),
           historical: calc({ type: 'meihua', datetime: '1988-05-01T01:30:00+08:00', numbers: [1, 2, 3] }),
           errors: [
+            { type: 'xiaoliuren', numbers: '' }, { type: 'xiaoliuren', numbers: [1, 0, 3] },
+            { type: 'xiaoliuren', random: 'true' }, { type: 'meihua', random: 'true' },
             { type: 'bad' }, { type: 'calendar', date: '2026-02-30' },
             { type: 'calendar', date: '2100-12-31', time: '23:00' },
             { type: 'calendar', date: '1899-12-31' }, { time: '24:00' },
@@ -77,6 +82,21 @@ const base = process.env.TEST_URL || 'http://127.0.0.1:8766/'
       assert.deepEqual(checks.normalizedLine.input.numbers, [1, 2, 9])
       assert.equal(checks.normalizedLine.data.动爻, 3)
       assert.equal(checks.normalizedLine.data.变卦, result.data.变卦)
+      assert.deepEqual(checks.well.data, {
+        四柱: '丙午 丁酉 己亥 甲子', 本卦: '水风井', 互卦: '火泽睽', 变卦: '水山蹇',
+        动爻: 2, 体卦: '坎', 用卦: '巽', 体互: '离', 用互: '兑', 体用关系: '体生用',
+        五行关系: {
+          本卦: '体卦坎水生用卦巽木', 体互: '体卦坎水克体互离火',
+          用互: '用互兑金生体卦坎水', 变卦: '变用艮土克体卦坎水',
+        },
+      })
+      assert.equal(checks.byTime.input.numbers, undefined)
+      assert.equal(checks.byTime.data.起法, '农历 八月十二 子时')
+      assert.deepEqual(checks.byTime.data.三步.map(step => step.palace), ['留连', '大安', '大安'])
+      assert.equal(checks.byTime.data.落宫.name, '大安')
+      assert.deepEqual(checks.byNumbers.input.numbers, [1, 2, 3])
+      assert.equal(checks.byNumbers.data.起法, '报数 1 · 2 · 3')
+      assert.equal(checks.byNumbers.data.落宫.name, '赤口')
       assert.equal(checks.liuren.ok, true)
       assert.equal(checks.liuren.data.贵人.模式, '夜贵')
       assert.equal(checks.liuren.data.三传.length, 3)
@@ -119,7 +139,7 @@ const base = process.env.TEST_URL || 'http://127.0.0.1:8766/'
       assert.equal(await page.locator('form, button, h1, summary').count(), 0, '只呈现 JSON')
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
       assert.deepEqual(errors, [])
-      console.log(`${timezoneId}: 三类计算、跨时区、当前时刻、时区跨日、夏令时、纯 JSON 及无存储写入通过`)
+      console.log(`${timezoneId}: 四类计算、跨时区、当前时刻、时区跨日、夏令时、纯 JSON 及无存储写入通过`)
       await context.close()
     }
   } finally { await browser.close() }

@@ -34,15 +34,39 @@ PBlossom 是一款开源排盘工具，支持梅花易数、大六壬、小六�
 
 ## AI 与 Agent 调用
 
-把下面这句话发给能访问外部链接、读取 JSON 的 AI。
+选一条发给能直接读取链接的 AI。每个链接一次返回计算结果和对应的读盘说明，无需再打开其他页面。
 
-### 梅花排盘提示词
+**梅花易数 · 随机取数**
 
 ```text
-请先读 https://pblossom.art/llms.txt ，用梅花易数随机取数起卦。
+请只打开一次这个链接，按盘中的体用和五行关系解读。
+https://pblossom.art/api/v1/calculate?type=meihua&random=true
 ```
 
-也可以直接报三个数，或改成「按现在的时间起一课大六壬」。问事内容留在对话里，接口只接收排盘参数。
+**大六壬 · 此刻起课**
+
+```text
+请读取这次课盘，结合四课、三传和课体解读。
+https://pblossom.art/api/v1/calculate?type=liuren
+```
+
+**小六壬 · 此刻起课**
+
+```text
+请读取这次课盘，说明三步如何推到最后的落宫。
+https://pblossom.art/api/v1/calculate?type=xiaoliuren
+```
+
+**万年历 · 此刻**
+
+```text
+请查当前北京时间的农历、四柱和前后两个节气。
+https://pblossom.art/api/v1/calculate?type=calendar
+```
+
+**自己报数**　把梅花链接里的 `random=true` 换成 `numbers=1,2,3`，数字按原顺序填写。小六壬报数则在链接末尾加 `&numbers=1,2,3`。问事内容直接写在聊天里。
+
+**复算同一盘**　随机链接每次打开都会重新取数，按时间起课的链接也会随时间变化。请保留首次结果里的 `replayUrl`，用它分享或复算。
 
 [AI 调用说明](https://pblossom.art/llms.txt) · [接口参数与示例](compute.md#官网-http-api) · [OpenAPI](https://pblossom.art/openapi.json) · [浏览器计算](compute.md#浏览器计算页)
 
