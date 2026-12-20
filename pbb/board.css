@@ -78,3 +78,8 @@ footer{border-top:1px solid var(--rule)}
  details[open] .detail,details[open] p{animation:enter .25s ease-out}
  @keyframes enter{from{opacity:0;transform:translateY(-5px)}}
 }
+.intro h1{font-size:clamp(38px,5.5vw,86px)}
+@media(max-width:660px){
+ .intro h1{font-size:clamp(28px,8.5vw,48px)}
+ .detail dl{font-variant-numeric:tabular-nums}
+}

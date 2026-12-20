@@ -17,12 +17,6 @@ function render(){
     return !row.hidden
   })
   document.querySelector('#empty').hidden = visible.length > 0
-  const leaders = rows.filter(row => expanded || row.dataset.top === 'true')
-  for(const row of visible){
-    const score = row.querySelector('.score').textContent
-    const rank = leaders.findIndex(el => el.querySelector('.score').textContent === score) + 1
-    row.querySelector('.rank').textContent = String(rank).padStart(2,'0')
-  }
   const url = new URL(location.href)
   if (showAll) url.searchParams.set('view','all')
   else url.searchParams.delete('view')
