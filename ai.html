@@ -135,17 +135,18 @@
     </a>
     <header class="intro">
       <h1>AI 排盘</h1>
-      <p>把提示复制给能打开外部链接的 AI 工具。</p>
+      <p>复制短提示发给 AI，后面加上你想问的事。</p>
     </header>
 
     <div class="options">
       <section class="panel copy-area" aria-labelledby="skill-link-title">
-        <h2 id="skill-link-title">用 Skill 排盘</h2>
-        <p class="description">默认用梅花。也可以在提示里点名大六壬、小六壬或万年历。</p>
-        <p class="prompt" id="short-prompt">请读 https://pblossom.art/SKILL.md 帮我起一卦。</p>
+        <h2 id="skill-link-title">一句话排盘</h2>
+        <p class="description">AI 会读取两份说明并调用接口。默认用梅花，也可以指定大六壬、小六壬或万年历。</p>
+        <p class="prompt" id="short-prompt">请读 API 文档 https://pblossom.art/llms.txt 和 Skill https://pblossom.art/SKILL.md ，调用接口为我起卦并解读。</p>
         <div class="actions">
           <button class="primary" type="button" data-copy="short">复制短提示</button>
-          <a href="./SKILL.md">查看原文件</a>
+          <a href="./llms.txt">API 文档</a>
+          <a href="./SKILL.md">Skill 原文</a>
         </div>
       </section>
 
