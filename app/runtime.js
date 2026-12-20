@@ -44,6 +44,145 @@
   }
   const escapeHtml = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 
+  const reviewKey = (record) => `${STORE_PREFIX}case-review:${record.type || 'meihua'}:${record.id}`
+  const reviewResult = { yes: '是', no: '否', unverified: '未核验' }
+
+  function openCaseReview(record) {
+    const key = reviewKey(record)
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
+    const dialog = document.createElement('dialog')
+    dialog.className = 'web-case-review'
+    dialog.setAttribute('aria-labelledby', 'case-review-title')
+    document.body.appendChild(dialog)
+    dialog.addEventListener('close', () => dialog.remove(), { once: true })
+    const title = (text) => `<h2 id="case-review-title">${text}</h2>`
+    const feedback = '<p class="case-review-status" role="status"></p>'
+    const message = (text) => { dialog.querySelector('[role=status]').textContent = text }
+    const choices = '<option value="">请选择</option><option value="yes">是</option><option value="no">否</option>'
+    const button = (label, type = 'button') => `<button class="web-dialog-btn" type="${type}">${label}</button>`
+    const formatTime = (time, timeZone) => new Intl.DateTimeFormat('zh-CN', {
+      timeZone, year: 'numeric', month: 'numeric', day: 'numeric',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'short',
+    }).format(time)
+
+    function render() {
+      const raw = localStorage.getItem(key)
+      const saved = JSON.parse(raw)
+      const due = saved && Date.now() >= saved.deadline
+      const outcome = saved && saved.outcome
+      const status = outcome === 'unverified' ? '未核验'
+        : outcome ? (outcome === saved.prediction ? '符合' : '不符') : due ? '待回填' : '未到期'
+      const details = saved ? [
+        ['原问题', saved.question], ['截止时间', formatTime(saved.deadline, saved.zone)],
+        ['判定标准', saved.criteria], ['事前判断', reviewResult[saved.prediction]], ['复核状态', status],
+      ] : []
+      const setup = `
+        <label>原问题 <input name="question" required maxlength="180"></label>
+        <label>截止时间（${escapeHtml(zone)}） <input name="deadline" type="datetime-local" required></label>
+        <label>怎么核对，怎样算是或否
+          <textarea name="criteria" required maxlength="400" rows="2" placeholder="例如检查指定抽屉。截止前在那里找到算是，查过仍没找到算否。"></textarea>
+        </label>
+        <label>事前判断 <select name="prediction" required>${choices}</select></label>
+        <label class="case-review-check"><input type="checkbox" required> 我确认现在还不知道结果。</label>
+        <p class="case-review-hint">保存后，原问题、截止时间、判定标准和事前判断将锁定。</p>`
+      const followUp = `
+        <label>实际结果 <select name="outcome" required>${choices}<option value="unverified">未核验</option></select></label>
+        <label>核对依据（可选） <textarea name="evidence" maxlength="400" rows="2" placeholder="例如查了哪里、查到什么、何时查的"></textarea></label>
+        <p class="case-review-hint">证据不足、没查过，或原问题已无法核对时，选「未核验」。</p>`
+      dialog.innerHTML = `${title('卦例复核')}
+        <p class="case-review-hint">复核保存在当前浏览器。</p>
+        ${saved ? `<dl>${details.map(([label, value]) => `<dt>${label}</dt><dd>${escapeHtml(value)}</dd>`).join('')}</dl>` : ''}
+        <form>
+          ${saved ? (due ? followUp : '<p class="case-review-hint">到截止时间后回来填写结果。</p>') : setup}
+          ${feedback}
+          <div class="web-dialog-actions">${button('关闭')}${!saved || due ? button(saved ? '保存回填' : '锁定判断', 'submit') : ''}</div>
+        </form>
+        ${saved ? `<div class="case-review-actions">
+          ${outcome ? '<button type="button" data-preview>预览复核摘要</button>' : ''}
+          <button type="button" data-delete>删除复核</button>
+        </div>` : ''}`
+      const form = dialog.querySelector('form')
+      form.querySelector('button').onclick = () => dialog.close()
+      if (due) {
+        form.elements.outcome.value = outcome || ''
+        form.elements.evidence.value = saved.evidence || ''
+      }
+      form.onsubmit = (event) => {
+        event.preventDefault()
+        const fields = new FormData(form)
+        const now = Date.now()
+        try {
+          if (localStorage.getItem(key) !== raw) {
+            render()
+            message('复核已在另一个页面更新，请重新查看。')
+            return
+          }
+          let next
+          if (saved) {
+            if (!due || now < saved.deadline) return
+            next = { ...saved, outcome: fields.get('outcome'), evidence: fields.get('evidence').trim(), checkedAt: now }
+          } else {
+            const question = fields.get('question').trim()
+            const criteria = fields.get('criteria').trim()
+            const deadlineText = fields.get('deadline')
+            const date = new Date(deadlineText)
+            const deadline = date.getTime()
+            if (!question || !criteria) { message('请填写原问题和判定标准。'); return }
+            if (!(deadline > now)) { message('请选择未来的截止时间。'); return }
+            if (new Date(deadline - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16) !== deadlineText) {
+              message('当前时区没有这个时刻，请另选时间。')
+              return
+            }
+            next = { question, criteria, deadline, zone, prediction: fields.get('prediction'), lockedAt: now,
+              algorithmVersion: window.PBlossomCore.algorithmVersion }
+          }
+          localStorage.setItem(key, JSON.stringify(next))
+          render()
+          message(saved ? '回填已保存。' : '判断已锁定。')
+        } catch (err) { message('浏览器无法保存复核，请检查存储空间或隐私设置。') }
+      }
+      if (!saved) return
+      dialog.querySelector('[data-delete]').onclick = () => {
+        if (!window.confirm('删除这条复核？对应的卦会留在往昔。')) return
+        try {
+          localStorage.removeItem(key)
+          dialog.close()
+        } catch (err) { message('浏览器无法删除复核。') }
+      }
+      if (!outcome) return
+      dialog.querySelector('[data-preview]').onclick = () => {
+        dialog.innerHTML = `${title('复核摘要')}
+          <p class="case-review-hint">复制前可以修改或删减内容。是否发送由你决定，维护者的联系方式见 FAQ。</p>
+          <label>分享内容 <textarea rows="8"></textarea></label>
+          ${feedback}
+          <div class="web-dialog-actions">${button('返回')}${button('复制摘要')}</div>`
+        const textarea = dialog.querySelector('textarea')
+        textarea.value = [
+          `PBlossom 卦例复核 · 算法 ${saved.algorithmVersion}`,
+          ...details.map(([label, value]) => `${label}：${value}`),
+          `锁定时间：${formatTime(saved.lockedAt, saved.zone)}`,
+          `实际结果：${reviewResult[outcome]}`,
+          `回填时间：${formatTime(saved.checkedAt, saved.zone)}`,
+        ].join('\n')
+        const [back, copy] = dialog.querySelectorAll('button')
+        back.onclick = render
+        copy.onclick = () => {
+          if (!textarea.value.trim()) { message('摘要为空。'); return }
+          wx.setClipboardData({
+            data: textarea.value, success: () => message('摘要已复制。'),
+            fail: () => { textarea.select(); message('复制失败，可以手动复制。') },
+          })
+        }
+      }
+    }
+    try { render() } catch (err) {
+      dialog.remove()
+      toast('浏览器无法读取复核记录')
+      return
+    }
+    dialog.showModal()
+  }
+
   let toastEl = null
   let toastTimer = null
   function toast(title, duration, loading) {
@@ -630,10 +769,12 @@
     page.openResultMenu = () => {
       // 「复制给 AI」交给结果页右上角的 Ask AI 按钮，菜单里不再重复（Xik 2026-12-12）
       // 复制 PBC 放在复制文字上面（Xik 2026-12-12）
-      const actions = page.getCurrentCastRecord() ? [['复制 PBC', () => page.copyCastCode()]] : []
+      const record = page.getCurrentCastRecord()
+      const actions = record ? [['复制 PBC', () => page.copyCastCode()]] : []
       actions.push(['复制文字', () => page.copyResult()])
       actions.push([host ? '保存记录' : '下载记录', () => downloadCurrentResult()])
       actions.push(['导出图片', () => page.exportResultImage()])
+      if (record && !host) actions.push(['卦例复核', () => openCaseReview(record)])
       // 分享链接：手机上交给系统分享面板（微信、信息、备忘录……），对方打开就是这一卦；
       // 电脑上没有分享面板，复制链接（Xik 2026-12-11：原来叫「复制链接」）
       actions.push(['分享链接', () => {
@@ -647,6 +788,17 @@
         itemList: actions.map((a) => a[0]),
         success: ({ tapIndex }) => { const a = actions[tapIndex]; if (a) a[1]() },
       })
+    }
+
+    if (!host) {
+      const deleteRecord = page._onDeleteComplete
+      page._onDeleteComplete = (id) => {
+        const record = page.findHistoryRecord(id)
+        deleteRecord.call(page, id)
+        if (record) {
+          try { localStorage.removeItem(reviewKey(record)) } catch (err) {}
+        }
+      }
     }
 
     // 小程序打不开外部网页，只能复制链接；网页版点“关于”卡片直接在新标签页打开 GitHub 仓库

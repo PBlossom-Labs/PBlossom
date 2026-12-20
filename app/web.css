@@ -277,6 +277,43 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 .web-dialog-actions { display: flex; gap: 10px; margin-top: 20px; }
 .web-dialog-btn { flex: 1; height: 46px; border: 0; border-radius: 999px; font: inherit; font-size: 16px; background: rgba(var(--accent-rgb, 118, 118, 128), 0.1); color: var(--ink); cursor: pointer; }
 .web-dialog-ok { font-weight: 700; }
+.web-case-review {
+  box-sizing: border-box;
+  width: min(470px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px;
+  border: 0;
+  border-radius: 24px;
+  background: Canvas;
+  color: CanvasText;
+  font: inherit;
+  overscroll-behavior: contain;
+}
+.web-case-review::backdrop { background: rgba(0, 0, 0, 0.42); }
+.web-case-review h2 { font-size: 20px; margin: 0 0 8px; }
+.case-review-hint, .case-review-status { font-size: 14px; margin: 8px 0; }
+.case-review-status:empty { margin: 0; }
+.web-case-review label { display: grid; gap: 4px; margin: 12px 0; }
+.web-case-review input:not([type=checkbox]), .web-case-review textarea, .web-case-review select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  border: 1px solid color-mix(in srgb, CanvasText 27%, Canvas);
+  border-radius: 8px;
+  background: Field;
+  color: FieldText;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 16px;
+}
+.web-case-review textarea { resize: vertical; }
+.web-case-review .case-review-check { display: flex; gap: 8px; align-items: center; }
+.web-case-review dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; margin: 14px 0; }
+.web-case-review dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.web-case-review .web-dialog-btn { color: CanvasText; }
+.case-review-actions { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 8px; }
+.case-review-actions button { border: 0; background: none; color: LinkText; font: inherit; padding: 10px 2px; cursor: pointer; }
 /* 拖入文件时的提示 */
 .web-drop { position: fixed; inset: 0; z-index: 110; display: flex; align-items: center; justify-content: center; pointer-events: none;
   transition: background-color 0.2s var(--fade, ease); font-family: "PBlossomSerif", "Songti SC", serif; }
