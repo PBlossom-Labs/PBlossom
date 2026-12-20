@@ -33,7 +33,7 @@ const HISTORY_CHUNK = 500
 const HISTORY_PAGE = 100
 // 往昔列表要显示的卦名、时间存进记录里（view），进往昔直接读，不再逐条重算；算法改了卦名就加 1，让旧缓存重算一次
 const HISTORY_VIEW_VERSION = 1
-const APP_VERSION = '3.3.2'
+const APP_VERSION = '3.6'
 
 const NAV_TABS = [
   { key: 'calc', label: '今朝' },
@@ -7344,5 +7344,5 @@ function load(id) {
   defs[id](module, module.exports, (spec) => { let p = norm(dirname(id) + spec); if (!/\.(js|wxs)$/.test(p)) p += '.js'; return load(p) })
   return module.exports
 }
-window.__mp = { require: load, versions: Object.freeze({"app":"3.3.2","algorithm":"0.1.0","pbcProtocol":1}) }
+window.__mp = { require: load, versions: Object.freeze({"app":"3.6","algorithm":"0.1.0","pbcProtocol":1}) }
 })()

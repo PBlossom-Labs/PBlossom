@@ -6,7 +6,7 @@
 <p align="center"><em>Ancient Wisdom, Modern Elegance</em></p>
 
 <p align="center">
-  <a href="#版本"><img src="https://img.shields.io/badge/Version-3.5-8A2BE2?style=flat-square" alt="Version 3.5"/></a>
+  <a href="#版本"><img src="https://img.shields.io/badge/Version-3.6-8A2BE2?style=flat-square" alt="Version 3.6"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-228B22?style=flat-square" alt="MIT License"/></a>
 </p>
 
@@ -207,7 +207,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## 版本
 
-项目版本 **3.5** · [网页构建 3.3.2](versions.json) · [历史发布包](https://github.com/WJSGZZ/PBlossom/releases)
+[PBlossom 3.6](versions.json) · [历史发布包](https://github.com/WJSGZZ/PBlossom/releases)
 
 网页版使用 0.1.0 版算法，提供梅花易数和大六壬的阶段评分（0–5 分）与候选时段。公开的 Core 0.2.0 提供基础排盘。节气表覆盖 1898–2201 年，精确到分钟。大六壬支持按经度和均时差校正真太阳时。
 
