@@ -34,7 +34,13 @@ PBlossom 是一款开源排盘工具，支持梅花易数、大六壬、小六�
 
 ## AI 与 Agent 调用
 
-把这句话发给能读网页并继续访问接口的 AI，后面加上你想问的事。
+**只排盘**　让 AI 直接按接口说明取盘。
+
+```text
+请按 https://pblossom.art/llms.txt 起一卦，只列盘面，不解读。
+```
+
+**排盘并解读**　把问题接在这句话后面。
 
 ```text
 请按 https://pblossom.art/SKILL.md 的说明起卦并解读。
@@ -42,14 +48,14 @@ PBlossom 是一款开源排盘工具，支持梅花易数、大六壬、小六�
 
 起卦默认用梅花易数。也可以直接说「用大六壬起课」「用小六壬，报数 1、2、3」或「查今天的节气」。
 
-AI 会从[总说明](SKILL.md)选取对应的方法并调用接口。也可以打开任一份 Skill，复制原文给 AI。
+**已有盘面**　把原盘或复算链接发给 AI，指定「解读这盘，不要重起」。可以从[总说明](SKILL.md)选择下方对应的 Skill，也可以直接复制正文。
 
 [梅花易数](skills/meihua/SKILL.md) · [大六壬](skills/liuren/SKILL.md) · [小六壬](skills/xiaoliuren/SKILL.md) · [万年历](skills/calendar/SKILL.md)
 
 <details>
 <summary>AI 只能读取你发的链接？复制下面的直连提示。</summary>
 
-每个链接一次返回计算结果和读盘说明。
+每条链接一次返回盘面和核对要点。只排盘时，把提示换成「读取链接，只列盘面，不解读」。
 
 **梅花易数 · 随机取数**
 

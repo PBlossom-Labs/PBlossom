@@ -1,12 +1,10 @@
 ---
 name: calendar
-description: 使用 PBlossom 查询北京时间对应的农历、四柱和前后节气。
+description: 用户需要理解万年历结果时，说明北京时间、农历、四柱与节气的含义。
 ---
 
-# 万年历
+# 万年历字段解释
 
-用 GET 读取以下地址。默认查当前时刻，指定时间时追加 datetime，采用带时区的 ISO 8601 格式，正号写成 %2B。只给日期且需要时柱时请先确认时刻。不传报数、经度或问事原文。
+沿用已查到的结果。需要新查询时按 [API 说明](https://pblossom.art/llms.txt) 取数。只查日期或节气时直接给所问结果。
 
-https://pblossom.art/api/v1/calculate?type=calendar
-
-核对 ok、type 和 input.calculation。失败时说明错误，无法访问时请用户贴回 JSON。按用户需要报告 data 中的农历、四柱或前后节气，标明北京时间。不要额外起卦或推断吉凶。附 replayUrl 供复核。
+按 input.calculation 的北京时间解释。四柱按年、月、日、时排列，节气的前后以查询时刻为参照。比较不同时区时先核对 input.instant 是否相同。没有确切时刻时，不自行补时柱。不要引申吉凶。

@@ -11,7 +11,7 @@
     "/api/v1/skill": {
       "get": {
         "operationId": "getSkill",
-        "summary": "读取排盘总说明和各方法的 Skill 链接，不触发计算",
+        "summary": "读取解读目录。仅排盘时无需调用",
         "responses": {
           "200":{"description":"PBlossom 总说明","content":{"text/markdown":{"schema":{"type":"string"}}}}
         }
@@ -59,7 +59,7 @@
             "longitude":{"type":"number"},
             "overrides":{"type":"object"}
           }},
-          "guide":{"type":"string","description":"与本次计算相对应的读盘说明"},
+          "guide":{"type":"string","description":"盘面字段和复算要点，不要求生成解读"},
           "data":{"oneOf":[
             {"title":"梅花易数","type":"object",
               "required":["四柱","本卦","互卦","变卦","动爻","体卦","用卦","体互","用互","体用关系","五行关系"],

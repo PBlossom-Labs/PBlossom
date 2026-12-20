@@ -1,16 +1,12 @@
 ---
 name: xiaoliuren
-description: 用户明确选择小六壬时，用 PBlossom 按时间或三个报数起课，解释三步和落宫。
+description: 用户希望解读小六壬结果时，结合实际起法、三步与落宫说明传统取象。
 ---
 
-# 小六壬
+# 小六壬解读
 
-有原盘或 replayUrl 就沿用。新起课时用 GET 读取以下地址，问事留在对话中。
+沿用已有课盘。没有盘面且用户要求新起课时，先按 [API 说明](https://pblossom.art/llms.txt) 取盘。只排盘时列盘即止。
 
-https://pblossom.art/api/v1/calculate?type=xiaoliuren
+核对 data.起法。按时起课对应农历月、日、时，报数起课对应实际三数。按 data.三步 中 label 与 palace 的原顺序说明如何到达最终落宫。
 
-默认按当前北京时间起课，省略 numbers。指定时间用带时区的 ISO 8601 参数 datetime，正号写成 %2B。明确报数时追加 &numbers=a,b,c，按原顺序填写三个正整数，缺数先问清。不要传 random。
-
-核对 ok、type、input.calculation 和 data.起法。失败时说明错误，无法访问时请用户贴回 JSON。
-
-按 data.三步 的原顺序列出每步的 label 和 palace，说明最后落到哪一宫。按时起课用农历月、日、时，报数起课用实际三数。结合 data.落宫 与用户问题解释，说明传统取象的局限，不套用大六壬的四课三传。附 replayUrl。
+以 data.落宫.name 为主，结合用户问题解释相关取象。区分起课步骤与现实推断，不把三步直接当作三个未来事件，不借用大六壬的四课三传。

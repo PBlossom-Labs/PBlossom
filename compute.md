@@ -4,9 +4,9 @@
 
 ## 获取排盘说明
 
-[总说明](https://pblossom.art/SKILL.md) 列出各方法的 Skill 和调用顺序。程序通过 [GET /api/v1/skill](https://pblossom.art/api/v1/skill) 获取同一份 Markdown，按用户请求选读对应的 Skill，再调用计算接口。获取说明不会触发排盘。
+只排盘时直接使用 [API 说明](https://pblossom.art/llms.txt)，无需读取 Skill。需要分析时，[总说明](https://pblossom.art/SKILL.md) 和 [GET /api/v1/skill](https://pblossom.art/api/v1/skill) 提供相同的解读目录。已有盘面可直接解读，无需重新取盘。
 
-用户未指定起卦方法时，Skill 主动选择梅花易数。为兼容已有客户端，计算接口省略 `type` 仍返回万年历。
+用户未指定起卦方法时，按 API 说明选择梅花易数。为兼容已有客户端，计算接口省略 `type` 仍返回万年历。
 
 ## 官网 HTTP API
 
@@ -25,7 +25,7 @@
 
 大六壬的 `longitude` 为十进制度数，范围 −180 到 180，东经为正，传入时启用真太阳时校正。需要手动指定月将或占时时，分别用 `monthGeneral` 和 `hourBranch`，值为一个地支。需要指定昼贵或夜贵时，用 `nobleMode=day` 或 `nobleMode=night`。这些参数都可省略，由排盘规则自动处理。
 
-成功时返回 HTTP 200，JSON 包含 `ok: true`、`type`、`algorithmVersion`、`input`、`data`、`guide` 和 `replayUrl`。`guide` 是与此次计算对应的简短读盘说明，AI 可直接使用这一次响应。若卦码能完整复现盘面，还会返回 `pbc`（卦码）和 `webUrl`（网页版链接）。
+成功时返回 HTTP 200，JSON 包含 `ok: true`、`type`、`algorithmVersion`、`input`、`data`、`guide` 和 `replayUrl`。`guide` 是与此次计算对应的字段核对说明，AI 可直接使用这一次响应。若卦码能完整复现盘面，还会返回 `pbc`（卦码）和 `webUrl`（网页版链接）。
 
 梅花示例的 `data` 中，`互卦` 为「风火家人」，同时返回 `体互` 为「巽」、`用互` 为「离」。
 
