@@ -63,6 +63,8 @@ PBlossom 把《梅花易数》、大六壬、小六壬等古籍里的起卦与�
 
 能打开外部链接并读取响应的 AI 工具，可以通过 HTTP GET 请求官网排盘 API。接口直接返回 JSON。
 
+省略时间参数，就按请求时的北京时间计算。可以直接打开 [大六壬（此刻）](https://pblossom.art/api/v1/calculate?type=liuren) 或 [小六壬（此刻）](https://pblossom.art/api/v1/calculate?type=xiaoliuren)。
+
 ### 梅花排盘提示词
 
 把下面这段复制给能读取链接的 AI 工具。可以自己报数，也可以让 AI 代取。想先看看接口返回什么，可以打开 [梅花示例](https://pblossom.art/api/v1/calculate?type=meihua&numbers=1%2C2%2C3&datetime=2026-10-25T06%3A30%3A00Z)。
@@ -72,12 +74,11 @@ PBlossom 把《梅花易数》、大六壬、小六壬等古籍里的起卦与�
 
 1. 取数（numbers）。我报了三个正整数，就按原顺序使用。我没报数或请你代取时，你可以从 1 到 120 一次取三个整数，允许重复。有随机工具就用工具，否则选定三数并注明「AI 代取」。选定后原样使用，同一件事不看盘重抽。如果我只报了一部分，请问我是补齐三数，还是由你重新取一组。
 
-2. 定时间（datetime）。我指定了时间，就用该时间和明确的时区。我说「现在」或没指定时间时，读取工具能确认的当前 UTC 时间，保留末尾的 Z。只有指定的当地时间缺时区，或工具无法确认当前时间时，才请我补充。固定示例仅在我明确说「试跑示例」时使用。
+2. 定时间（datetime）。我说「现在」或没指定时间时，省略 datetime，由 API 按请求时的北京时间起卦。我指定了时间时，再传带时区的完整时间。如果指定的钟面时间缺少时区，请先确认。
 
-3. 调用接口。用 GET 打开 https://pblossom.art/api/v1/calculate，查询参数只传 type=meihua、numbers 和 datetime。numbers 是三个正整数，以英文逗号分隔，如 1,2,3。datetime 用带时区的完整时间，如 2026-10-25T06:30:00Z 或 2026-10-25T14:30:00+08:00。拼接网址时编码参数值，其中偏移里的 + 要写成 %2B，逗号可以写成 %2C。问事原文和备注留在聊天里。
-试跑示例的完整地址是 https://pblossom.art/api/v1/calculate?type=meihua&numbers=1%2C2%2C3&datetime=2026-10-25T06%3A30%3A00Z
+3. 调用接口。用 GET 打开 https://pblossom.art/api/v1/calculate，传 type=meihua、numbers 和按需填写的 datetime。numbers 是三个用英文逗号分隔的正整数。拼接网址时编码参数值，时区偏移里的 + 写成 %2B，逗号可以写成 %2C。问事原文和备注留在聊天里。
 
-4. 回报结果。拿到 ok: true 后，先列出实际使用的三数、取数来源、起卦时间与时区，再照 JSON 列出四柱、本卦、动爻、变卦、体卦、用卦、互卦、体互和用互，附上本次请求链接。若我说明了问什么，再结合问事解读，互卦部分分别看体互、用互各自与体卦的关系。若返回 ok: false，就告诉我 error.message；若打不开链接或读不到 JSON，就给我你构造的链接，请我打开并贴回结果。
+4. 回报结果。拿到 ok: true 后，先列出实际使用的三数、取数来源和 input.calculation 里的北京时间。再照 JSON 列出四柱、本卦、动爻、变卦、体卦、用卦、互卦、体互和用互。给我可以复算这一卦的链接，把 datetime 设为返回的 input.instant。若我说明了问什么，再结合问事解读，互卦部分分别看体互、用互各自与体卦的关系。若返回 ok: false，就告诉我 error.message；若打不开链接或读不到 JSON，就给我你构造的链接，请我打开并贴回结果。
 ```
 
 [排盘接口说明](compute.md#官网-http-api)包含四种排盘的参数和示例。[浏览器计算页说明](compute.md#浏览器计算页)适用于能运行 JavaScript 的客户端。
