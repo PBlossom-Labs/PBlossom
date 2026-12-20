@@ -11203,5 +11203,5 @@ function load(id) {
   defs[id](module, module.exports, (spec) => { let p = norm(dirname(id) + spec); if (!/\.(js|wxs)$/.test(p)) p += '.js'; return load(p) })
   return module.exports
 }
-window.__mp = { require: load }
+window.__mp = { require: load, versions: Object.freeze({"app":"3.3.2","algorithm":"0.1.0","pbcProtocol":1}) }
 })()

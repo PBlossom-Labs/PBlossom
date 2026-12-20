@@ -14,6 +14,16 @@ import { webJs, webWxml, checkAllUsed } from './web-wording.mjs'
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const MP = path.resolve(process.argv[2] || path.join(WEB, '..', 'miniprogram'))
 const OUT = path.join(WEB, 'mp')
+const algorithmPath = path.join(MP, '..', 'src/pblossom/data/algorithm-version.json')
+const { version: algorithm } = JSON.parse(fs.readFileSync(algorithmPath, 'utf8'))
+const appSource = fs.readFileSync(path.join(MP, 'pages/common/page-factory.js'), 'utf8')
+const pbcSource = fs.readFileSync(path.join(MP, 'utils/cast-code.js'), 'utf8')
+const app = appSource.match(/^const APP_VERSION = ['"]([^'"]+)['"]/m)?.[1]
+const pbcProtocol = Number(pbcSource.match(/^const VERSION = (\d+)\b/m)?.[1])
+if (!/^\d+\.\d+\.\d+$/.test(algorithm) || !app || !Number.isInteger(pbcProtocol)) {
+  throw new Error('PB 的应用、算法或卦码版本无效')
+}
+const versions = { app, algorithm, pbcProtocol }
 fs.mkdirSync(OUT, { recursive: true })
 fs.mkdirSync(path.join(WEB, 'assets', 'fonts'), { recursive: true })
 
@@ -51,10 +61,11 @@ function load(id) {
   defs[id](module, module.exports, (spec) => { let p = norm(dirname(id) + spec); if (!/\\.(js|wxs)$/.test(p)) p += '.js'; return load(p) })
   return module.exports
 }
-window.__mp = { require: load }
+window.__mp = { require: load, versions: Object.freeze(${JSON.stringify(versions)}) }
 })()
 `
 fs.writeFileSync(path.join(OUT, 'bundle.js'), bundle)
+fs.writeFileSync(path.join(WEB, 'versions.json'), JSON.stringify(versions, null, 2) + '\n')
 
 // ── 字体 ─────────────────────────────────────────────────────────────────────
 

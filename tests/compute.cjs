@@ -25,6 +25,8 @@ const base = process.env.TEST_URL || 'http://127.0.0.1:8766/'
       await page.waitForSelector('html[data-state="ready"]')
       const result = await page.evaluate(() => window.pblossomResult)
       assert.equal(result.ok, true)
+      assert.match(result.algorithmVersion, /^\d+\.\d+\.\d+$/)
+      assert.equal(result.algorithmVersion, await page.evaluate(() => window.__mp.versions.algorithm))
       assert.equal(result.input.calculation.date + ' ' + result.input.calculation.time, '2026-09-21 23:30:00')
       assert.deepEqual(result.data.四柱.split(' ').slice(2), ['己亥', '甲子'])
       assert.equal(result.data.本卦, '天泽履')
@@ -42,6 +44,7 @@ const base = process.env.TEST_URL || 'http://127.0.0.1:8766/'
         return {
           calendar: calc({ type: 'calendar', ...time }),
           liuren: calc({ type: 'liuren', ...time, longitude: 120.86, nobleMode: 'night', hourBranch: '子' }),
+          normalizedLine: calc({ type: 'meihua', ...time, numbers: [1, 2, 9] }),
           fixedNoon: calc({ type: 'calendar', date: '2026-10-25' }),
           historical: calc({ type: 'meihua', datetime: '1988-05-01T01:30:00+08:00', numbers: [1, 2, 3] }),
           errors: [
@@ -57,6 +60,9 @@ const base = process.env.TEST_URL || 'http://127.0.0.1:8766/'
         }
       })
       assert.deepEqual(checks.calendar.data.四柱.split(' '), expectedPillars)
+      assert.deepEqual(checks.normalizedLine.input.numbers, [1, 2, 9])
+      assert.equal(checks.normalizedLine.data.动爻, 3)
+      assert.equal(checks.normalizedLine.data.变卦, result.data.变卦)
       assert.equal(checks.liuren.ok, true)
       assert.equal(checks.liuren.data.贵人.模式, '夜贵')
       assert.equal(checks.liuren.data.三传.length, 3)

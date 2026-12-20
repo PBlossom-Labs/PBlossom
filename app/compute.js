@@ -115,9 +115,10 @@
         const hu = result.cards.find(card => card.key === 'hu')
         const bian = result.cards.find(card => card.key === 'bian')
         const tiUpper = ben.lines.some(line => line.roleLabel === '体' && line.sideName === ben.upperName)
+        const movingLine = ben.lines.length - ben.lines.findIndex(line => line.isChanging)
         data = {
           四柱: result.ganzhiText, 本卦: ben.name, 互卦: hu.name, 变卦: bian.name,
-          动爻: result.inputNums[2], 体卦: tiUpper ? ben.upperName : ben.lowerName,
+          动爻: movingLine, 体卦: tiUpper ? ben.upperName : ben.lowerName,
           用卦: tiUpper ? ben.lowerName : ben.upperName,
         }
       } else if (type === 'liuren') {
@@ -163,7 +164,7 @@
       delete input.timeSource
       if (!input.question) delete input.question
       if (input.overrides && !Object.keys(input.overrides).length) delete input.overrides
-      return { ok: true, type, input, data }
+      return { ok: true, type, input, data, algorithmVersion: window.__mp.versions.algorithm }
     } catch (error) {
       return { ok: false, type, error: { code: 'INVALID_INPUT', message: error.message } }
     }
