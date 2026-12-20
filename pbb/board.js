@@ -30,3 +30,27 @@ all.onclick = () => {showAll=true;search.value='';render()}
 search.oninput = render
 window.addEventListener('hashchange',render)
 render()
+
+const finder = document.querySelector('.find')
+const lookup = document.querySelector('#lookup')
+function showSearch(open){
+  lookup.hidden = !open
+  finder.setAttribute('aria-expanded',String(open))
+  if (!open && search.value) {
+    search.value = ''
+    render()
+  }
+}
+showSearch(!!search.value)
+finder.onclick = () => {
+  showSearch(lookup.hidden)
+  if (!lookup.hidden) search.focus()
+}
+search.onkeydown = event => {
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    showSearch(false)
+    finder.focus()
+  }
+}
+for (const tab of [best,all]) tab.addEventListener('click',()=>showSearch(false))
