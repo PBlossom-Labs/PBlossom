@@ -120,11 +120,11 @@ ${preview}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f2">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191a18">
 <title>${title} · PBlossom Bench</title><meta name="description" content="${intro}">
-<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=12">
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=13">
 <link rel="stylesheet" href="../assets/type.css?v=1">
 <script defer src="board.js?v=11"></script></head>
 <body>
-<div class="mast"><header><a class="brand" href="../${en?'en.html':''}#pbb"><img src="../assets/logo.svg" width="34" height="34" alt="">PBlossom</a>
+<div class="mast"><header><a class="brand" href="../${en?'en.html':''}#pbb"><img src="../assets/logo.svg" width="34" height="34" alt="${tr('返回 PBlossom 介绍页','Back to PBlossom')}"></a>
 <nav><a class="lang" href="${en?'./':'en.html'}">${tr('EN','中文')}</a><a href="https://pblossom.art/">${tr('打开应用','Open app')}${arrow}</a></nav></header>
 <div class="heading">
 <section class="intro"><div><div class="kicker">PBlossom Bench &ensp; / &ensp; v${version}</div><h1>${title}</h1><p>${tr("梅花易数","Meihua Yishu")}</p></div>${ribbon()}</section>

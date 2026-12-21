@@ -10,7 +10,8 @@ header,footer,nav,a,.intro,.controls,.note{display:flex;align-items:center;justi
 header,footer{margin:auto;width:90%;height:92px;font-size:14px}
 nav{gap:clamp(18px,3vw,44px)}
 a{gap:8px}
-.brand{font:26px 'Times New Roman',serif;letter-spacing:-.045em;gap:14px}
+header .brand{display:grid;place-items:center;width:44px;height:44px;margin-inline-start:-5px}
+header .brand img{display:block}
 .external{width:15px;transition:transform .25s}
 a:hover .external{transform:translate(2px,-2px)}
 main,.heading{width:min(86%,1130px);margin:0 auto}
@@ -48,8 +49,6 @@ footer{border-top:1px solid var(--rule);color:var(--muted)}
 @media(max-width:650px){
  header{height:68px}
  header,footer,nav{font-size:13px}
- .brand{font-size:21px;gap:7px}
- .brand img{width:27px;height:27px}
  nav{gap:10px}
  a{min-height:44px;gap:5px}
  .lang{min-width:44px;justify-content:center}
@@ -60,7 +59,6 @@ footer{border-top:1px solid var(--rule);color:var(--muted)}
 }
 @media(max-width:350px){
  nav{gap:3px}
- .brand{gap:4px;font-size:19px}
  button{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none}}
@@ -99,7 +97,6 @@ footer{border-top:1px solid var(--rule);color:var(--muted)}
 @media(max-width:650px){
  main,.heading{width:86%}
  header{height:clamp(54px,7svh,68px);width:90%}
- .brand{font-size:0;gap:0}
  .brand img{width:31px;height:31px}
  .intro{display:flex;flex-direction:column-reverse;align-items:stretch;padding:0 0 12px}
  h1,:lang(en) h1{font-size:clamp(30px,8.6vw,42px);margin:0}
