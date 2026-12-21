@@ -15,13 +15,17 @@ window.installTurns = function(content, stops, paint, settle){
   paint(null)
  }
  function jump(top){
+  if(frame?destination===top:Math.abs(scrollY-top)<1)return
   const from=position??scrollY, opacity=Number(getComputedStyle(content).opacity)
   cancelAnimationFrame(frame)
   destination=top
   const begin=performance.now(),dir=Math.sign(top-from)
+  const duration=Math.abs(top-from)>innerHeight*1.25?720:540
+  const initialShift=parseFloat(getComputedStyle(content).translate.split(' ')[1])||0
+  paint(top,0,true)
   let swapped=false
   function tick(now){
-   const t=reduced.matches?1:Math.min(1,(now-begin)/540)
+   const t=reduced.matches?1:Math.min(1,Math.max(0,now-begin)/duration)
    position=from+(top-from)*(.5-.5*Math.cos(Math.PI*t))
    const before=t<.4
    if(!before&&!swapped){
@@ -29,10 +33,12 @@ window.installTurns = function(content, stops, paint, settle){
     window.scrollTo({top,behavior:'instant'})
     settle(top)
    }
-   const alpha=before?opacity*(1-t/.4):1-((1-t)/.6)**2
+   const fade=before?t/.4:(t-.4)/.6
+   const alpha=before?opacity*(1-fade*fade):1-(1-fade)**3
+   const shift=before?initialShift*(1-fade)-dir*16*fade*fade:dir*22*(1-alpha)
    content.style.opacity=alpha
-   content.style.translate='0 '+(dir*(before?-1:1)*(1-alpha)*13)+'px'
-   paint(position,from,top)
+   content.style.translate='0 '+shift+'px'
+   paint(top,t)
    if(t<1)frame=requestAnimationFrame(tick)
    else cancel()
   }

@@ -7,21 +7,38 @@ dark.addEventListener('change',wake)
 $('.code').textContent=code
 const canvas=$('canvas'),g=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const state={u:0,v:0,x:0,dx:0,y:0,dy:0},target={u:0,x:0,y:0},parts=[...document.querySelectorAll('.story > section, #end')],labels=parts.map((_,i)=>i&&i<parts.length-1?String(i).padStart(2,'0')+' / '+String(parts.length-2).padStart(2,'0'):'')
-let returnProgress=null,turnPosition=null,paused=false,chapter=0,phase=0,prev=-1,scale=1,raf=0,last=0
-const clamp=t=>Math.min(1,Math.max(0,t)),mix=(a,b,t)=>a+(b-a)*t,smooth=t=>t*t*(3-2*t)
+let transition=null,paused=false,chapter=0,phase=0,prev=-1,scale=1,raf=0,last=0
+const clamp=t=>Math.min(1,Math.max(0,t)),smooth=t=>t*t*(3-2*t)
 const rows=Array.from({length:165},(_,i)=>{
 const j=Math.floor(i*4/165),q=i/164,k=i-Math.ceil(j*41.25),f=k/(Math.ceil((j+1)*41.25)-Math.ceil(j*41.25)-1)-.5
 const bit='0123456789ABCDEFGHJKMNPQRSTVWXYZ'.indexOf(code[Math.floor(i/5)])&(16>>(i%5))
 const band=Math.floor(i*6/165),lo=Math.ceil(band*165/6),hi=Math.ceil((band+1)*165/6)
 return {j,q,f,i,bit,band,strand:(i-lo)/(hi-lo-1)-.5}})
+const shapes=[0,1,5,2,3,4,6,7]
+const singleShapes=shapes.map(id=>[[id,1]])
+function rowShape(row){
+ const idx=Math.floor(chapter)
+ const source=transition?.source[row.i]??singleShapes[idx]
+ const target=transition?.target??shapes[idx+1]
+ const progress=transition?.progress??chapter-idx
+ const t=smooth(clamp((progress-.055-row.q*.13)/.79))
+ if(!t||target==null)return source
+ if(t===1)return [[target,1]]
+ const result=source.map(([id,w])=>[id,w*(1-t)]).filter(([,w])=>w>.0001)
+ const match=result.find(([id])=>id===target)
+ if(match)match[1]+=t
+ else result.push([target,t])
+ return result
+}
 function draw(){
 g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,canvas.width,canvas.height)
 g.setTransform(scale,0,0,scale,canvas.width/2+scale*22*state.x,canvas.height/2+scale*19*state.y)
-const order=[0,1,5,2,3,4,6,7,0],idx=Math.floor(chapter),a=order[idx],b=order[Math.min(order.length-1,idx+1)],thin=canvas.clientWidth<510
+const thin=canvas.clientWidth<510
 g.globalAlpha=1;const wind=sin(phase)*.44+state.x*.61
 let X,Y
 for(const {i,j,q,f,bit,band,strand} of rows){
- const t=smooth(clamp((chapter-idx-.07-q*.135)/.72))
+ const layers=rowShape(rows[i])
+ const blend=fn=>layers.reduce((sum,[id,w])=>sum+w*fn(id),0)
  const off=j-1.5,r=band*.66+wind,angle=r+.7,phi=phase+band*.6
  const ink=j===2
  const height=(bit?1:.42)*(106+73*sin(PI*q)**2),wave=sin(q*PI*2+wind)*86
@@ -63,37 +80,42 @@ for(const {i,j,q,f,bit,band,strand} of rows){
  function width(n){return n===5?1.14:n===0?.91:n===1?1.18:n===2?bit?1.6:.78:n===3?.74:.86}
 
  function weight(n){return n===7?+(i%(thin?8:6)===0): n===6?+(i%(thin?5:4)===0):n===5?+((i-82)%(thin?8:6)===0):n===2||n===1?1:n===0?+(i%(thin?4:2)===0):n===3?i%(thin?5:3)===0?1:0: i%(thin?3:2)===0?1:0}
- const alpha=mix(weight(a),weight(b),t)
+ const alpha=blend(weight)
  if(!alpha)continue
  g.globalAlpha=alpha
- g.lineWidth=mix(width(a),width(b),t)*(thin?1.7:1.23)
+ g.lineWidth=blend(width)*(thin?1.7:1.23)
  function tint(n){return n===7?+(i===72||i===80): n===6?+(j===1):n===5?+(i===82):n===0?+(band===3):n===1?+(i<3||i>161):n===2?+(i<15||i>=135):n===3?+(Math.abs(i-82)<6):+ink}
- const c=mix(tint(a),tint(b),t)
+ const c=blend(tint)
  g.strokeStyle=dark.matches
    ? c===1?'#ef8969':c===0?'#f1eee6':`rgb(${241-2*c},${238-101*c},${230-125*c})`
    : c===1?'#bb4a2a':c===0?'#24251f':`rgb(${36+151*c},${37+37*c},${31+11*c})`
  g.beginPath()
- const count=a===5||b===5&&t>0?144:a===1&&t===0?2:a===2&&t===0?16:72
+ const single=layers.length===1?layers[0][0]:null
+ const count=single===1?2:single===2?16:layers.some(([id])=>id===5)?144:72
+ const opening=layers.find(([id])=>id===0)?.[1]??0
  for(let k=0;k<=count;k++){
   const s=k/count
-  const gap=a===0?(1-t)*.081*((band===0||band===2)?1:band===3?state.u:0):0
+  const gap=opening?opening*.081*((band===0||band===2)?1:band===3?state.u:0):0
   if(gap&&k===count/2){vertex(.5-gap,false);vertex(.5+gap,true)}
   else vertex(s+Math.sign(s-.5)*(1-2*Math.abs(s-.5))*gap,k===0)
  }
  function vertex(s,move){
-  point(a,s)
-  if(t>0){let x=X,y=Y;point(b,s);X=mix(x,X,t);Y=mix(y,Y,t)}
+  if(single!=null)point(single,s)
+  else{
+   let px=0,py=0
+   for(const [id,w] of layers){point(id,s);px+=w*X;py+=w*Y}
+   X=px;Y=py
+  }
   if(move)g.moveTo(X,Y);else g.lineTo(X,Y)
  }
  g.stroke()
 }
 }
 function sync(){
- let y=turnPosition??window.scrollY
+ let y=window.scrollY
  chapter=0
  for(let i=1;i<parts.length;i++)chapter+=clamp((y-parts[i-1].offsetTop)/(parts[i].offsetTop-parts[i-1].offsetTop))
- if(returnProgress!=null)chapter=parts.length-1+returnProgress
- const n=Math.round(chapter)%parts.length
+ const n=Math.round(chapter)
  if(reduce.matches)chapter=n
  if(n!==prev){
  prev=n;$('.language').hash=n>0?parts[n].id:'';$("#swap").hidden=n!==0;canvas.style.cursor=n===0?"pointer":"default";$('#legend').hidden=!labels[n];$('#legend').textContent=labels[n]
@@ -869,9 +891,13 @@ function pageStops(){
  }
  return [...new Set([...result,end])]
 }
-const turns=installTurns($('.story'),pageStops,(y,from,to)=>{
- turnPosition=y
- returnProgress=to===0&&from>=parts.at(-1).offsetTop-1?1-y/from:null
+const turns=installTurns($('.story'),pageStops,(to,progress,starting)=>{
+ if(to==null)transition=null
+ else if(starting){
+  // Freeze the current mix, so a second click can redirect a moving shape.
+  const index=parts.findLastIndex(p=>p.offsetTop<=to+2)
+  transition={source:rows.map(rowShape),target:shapes[index],progress}
+ }else transition.progress=progress
  sync()
 },top=>{
  const section=parts.filter(p=>p.offsetTop<=top+2).at(-1)
