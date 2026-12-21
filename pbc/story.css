@@ -1,0 +1,35 @@
+@font-face{font-family:Story;src:url(story-sc.woff2) format('woff2');font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
+:root{color-scheme:light dark;--paper:#faf9f5;--ink:#24241f;--red:#b44026;--rule:#d9d6cb;--book:Newsreader,Story,'Songti SC',serif}
+@media(prefers-color-scheme:dark){:root{--paper:#191a18;--ink:#eeeae1;--red:#ef8969;--rule:#50514b}}
+body{margin:0;background:var(--paper);color:var(--ink)}
+header,footer,nav,a{display:flex;align-items:center}
+header,footer{justify-content:space-between;width:88%;max-width:1420px;margin:auto;min-height:90px;font-size:14px}
+footer{border-top:1px solid var(--rule)}
+nav{gap:28px}
+a{gap:8px;min-height:44px;text-decoration:none;color:inherit}
+a:hover,figcaption,.cover i{color:var(--red)}
+.external{width:15px;fill:none;stroke:currentColor;stroke-width:1.35;overflow:hidden}
+.external g{transition:transform .42s cubic-bezier(.22,.7,.2,1)}
+a:hover g{transform:translate(14px,-14px)}
+article{margin:clamp(42px,8svh,96px) auto 10svh;width:min(86%,620px);font:400 clamp(17px,1.42vw,20px)/2.06 var(--book);letter-spacing:.035em;line-break:strict}
+article:lang(en){font-size:clamp(21px,1.75vw,25px);line-height:1.58;letter-spacing:0}
+.cover{text-align:center}
+.cover i{font:italic 26px/1 Newsreader,serif;letter-spacing:-.035em}
+h1,h2{font-weight:400;text-wrap:balance}
+h1{font-size:clamp(29px,9vw,69px);line-height:1.28;letter-spacing:.045em;margin:24px 0 0}
+h1:lang(en){letter-spacing:-.045em;font-size:clamp(38px,9vw,76px);line-height:1.04}
+#thread{display:block;position:relative;left:50%;transform:translateX(-50%);width:min(98vw,960px);margin:clamp(30px,5vw,56px) 0 clamp(35px,6vw,72px);fill:none;stroke:currentColor;stroke-width:.88}
+#thread path{vector-effect:non-scaling-stroke}
+#thread path:nth-child(17){stroke:var(--red);stroke-width:1.6}
+h2{font-size:1.48em;line-height:1.4;margin:2.4em 0 .8em;letter-spacing:.045em}
+h2:lang(en){letter-spacing:-.02em}
+p{margin:0 0 1.1em;text-wrap:pretty}
+figure{margin:2em auto;text-align:center;border-block:1px solid var(--rule);padding:1.35em 0 .7em}
+code{font-size:clamp(11px,3.7vw,19px);letter-spacing:.02em}
+figcaption a{font:14px var(--text);justify-content:center}
+@media(max-width:600px){
+ header,footer{font-size:13px;min-height:72px}
+ #thread{stroke-width:.55}
+ #thread path:nth-child(17){stroke-width:1}
+}
+@media(prefers-reduced-motion:reduce){.external g{transition:none}}
