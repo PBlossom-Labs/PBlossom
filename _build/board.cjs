@@ -121,7 +121,7 @@ ${preview}
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191a18">
 <title>${title} · PBlossom Bench</title><meta name="description" content="${intro}">
 <link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=9">
-<script defer src="turn.js"></script><script defer src="board.js?v=9"></script></head>
+<script defer src="turn.js?v=2"></script><script defer src="board.js?v=9"></script></head>
 <body>
 <div class="mast"><header><a class="brand" href="../${en?'en.html':''}#pbb"><img src="../assets/logo.svg" width="34" height="34" alt="">PBlossom</a>
 <nav><a class="lang" href="${en?'./':'en.html'}">${tr('EN','中文')}</a><a href="https://pblossom.art/">${tr('打开应用','Open app')}${arrow}</a></nav></header>

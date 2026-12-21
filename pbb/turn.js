@@ -1,5 +1,7 @@
 // One gesture selects one stop. Only swap the text while it is transparent.
 window.installTurns = function(content, stops, paint, settle){
+ // Native snap would scroll the viewport when the gesture translates the text.
+ document.documentElement.style.scrollSnapType="none"
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let frame=0, position=null, destination, startY, startX, travel=0
  const enabled=()=>!document.querySelector('dialog[open],header.expanded') &&
