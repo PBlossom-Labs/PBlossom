@@ -571,5 +571,23 @@
       "realCases": "pending",
       "officialCohort": false
     }
+  },
+  "webScores": {
+    "questionsPerPaper": 20,
+    "papers": 3,
+    "final": {
+      "off": 52.9,
+      "on": 70.1,
+      "m4": 78.1
+    },
+    "incomplete": {
+      "normal": {
+        "score": 52.1,
+        "answered": 40,
+        "missing": [
+          "C"
+        ]
+      }
+    }
   }
 }

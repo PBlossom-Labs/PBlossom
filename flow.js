@@ -784,7 +784,7 @@ languageLink.addEventListener('click',async event=>{
     labelContents()
     document.title=doc.title
     $('meta[name=description]').content=doc.querySelector('meta[name=description]').content
-    for(const selector of ['header','footer','.hero>a','.part h2','.part p','#pbb caption','.part a','#swap','#decode','#copy','#run']){
+    for(const selector of ['header','footer','.hero>a','.part h2','.part p','#pbb table','.part a','#swap','#decode','#copy','#run']){
       const translated=doc.querySelectorAll(selector)
       document.querySelectorAll(selector).forEach((el,i)=>{
         const src=translated[i]

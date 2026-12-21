@@ -5,7 +5,7 @@ const all = document.querySelector('#all')
 const lang = document.querySelector('.lang')
 const other = lang.getAttribute('href')
 const params = new URLSearchParams(location.search)
-let showAll = params.get('view') === 'all'
+let showAll = params.get('view') !== 'best'
 search.value = params.get('q') || ''
 function render(){
   const query = search.value.trim().toLowerCase()
@@ -18,7 +18,7 @@ function render(){
   })
   document.querySelector('#empty').hidden = visible.length > 0
   const url = new URL(location.href)
-  if (showAll) url.searchParams.set('view','all')
+  if (!showAll) url.searchParams.set('view','best')
   else url.searchParams.delete('view')
   if (query) url.searchParams.set('q',search.value)
   else url.searchParams.delete('q')

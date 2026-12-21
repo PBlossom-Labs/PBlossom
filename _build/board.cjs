@@ -1,22 +1,64 @@
 // Refresh with node _build/board.cjs <public report.json> after updating model metadata and methodology.
 const fs=require('node:fs'),assert=require('node:assert/strict')
 process.chdir(__dirname+'/..')
-const data=JSON.parse(fs.readFileSync(process.argv[2]||'pbb/scores.json'))
+// Append completed web runs with --web <merge-directory> [<merge-directory> ...].
+const args=process.argv.slice(2),read=file=>JSON.parse(fs.readFileSync(file))
+const current=read('pbb/scores.json')
+const data=args.length&&args[0]!=='--web'?read(args.shift()):current
+const {processScores:s,version,analysis}=data
+if(version===current.version)data.webScores??=current.webScores
+if(args.length){
+ assert(args.shift()==='--web'&&args.length&&version==='0.5')
+ const web=data.webScores??={questionsPerPaper:20,papers:3,final:{}}
+ assert.equal(web.questionsPerPaper*web.papers,s.questionsPerModel)
+ for(const dir of args){
+  const report=read(dir+'/summary.json'),rows=read(dir+'/rows.json')
+  assert(report.final&&report.retry===0&&report.tasks===report.paired&&report.disputes===report.ruled)
+  for(const [key,score] of Object.entries(report.final)){
+   if(key.startsWith('single/'))continue
+   const group=rows.filter(r=>r.system===key)
+   assert(group.length>0 && group.length<=s.questionsPerModel && group.length%web.questionsPerPaper===0)
+   assert.equal(new Set(group.map(r=>r.id)).size,group.length)
+   assert(group.every(r=>/^5[ABC](0[1-9]|1[0-9]|20)$/.test(r.id)&&Number.isFinite(r.final)&&!r.info.pending&&!r.info.secondMissing))
+   assert(Math.abs(group.reduce((n,r)=>n+r.final,0)/group.length-score)<=0.050001)
+   if(group.length===s.questionsPerModel){
+    delete web.incomplete?.[key]
+    web.final[key]=score
+   }else{
+    assert(!(key in web.final))
+    const missing=[...'ABC'].filter(letter=>!group.some(r=>r.id[1]===letter))
+    assert.equal(group.length+missing.length*web.questionsPerPaper,s.questionsPerModel)
+    web.incomplete??={}
+    web.incomplete[key]={score,answered:group.length,missing}
+   }
+  }
+ }
+}
 const meta={
  astra:['OpenAI','Astra 6.3','gpt-6.3-astra'],
  sol:['OpenAI','Sol 6.2','gpt-6.2-sol'],
  terra:['OpenAI','Terra 6.1','gpt-6.1-terra'],
- flash:['DeepSeek','DeepSeek Flash','deepseek-flash']
+ flash:['DeepSeek','DeepSeek Flash','deepseek-flash'],
+ on:['DeepSeek','DeepSeek 深度思考开','deepseek-on','DeepSeek Thinking on'],
+ off:['DeepSeek','DeepSeek 深度思考关','deepseek-off','DeepSeek Thinking off'],
+ m4:['MiniMax','MiniMax M4 High','minimax-m4-high'],
+ normal:['豆包','豆包 快速','doubao-normal','Doubao Fast','Doubao'],
+ expert:['豆包','豆包 专家','doubao-expert','Doubao Expert','Doubao']
 }
-const {processScores:s,version,analysis}=data
 const seen=new Set()
-const models=Object.entries(s.final).sort((a,b)=>b[1]-a[1]).map(([key,score])=>{
- const [brand,name,id]=meta[key],auto=data.automated[key],top=!seen.has(brand)
+const web=data.webScores?.final||{}
+const models=Object.entries({...s.final,...web}).sort((a,b)=>b[1]-a[1]).map(([key,score])=>{
+ const [brand,name,id,nameEn=name,brandEn=brand]=meta[key],top=!seen.has(brand)
  seen.add(brand)
- assert(auto.complete&&auto.graded===s.questionsPerModel&&score>=0&&score<=100)
- const stat=analysis.scores[key]
- assert.equal(stat.mean.toFixed(1),score.toFixed(1))
- return {brand,name,id,top,score:score.toFixed(1)}
+ assert(Number.isFinite(score)&&score>=0&&score<=100)
+ if(key in web){
+  assert(!(key in s.final))
+ }else{
+  const auto=data.automated[key]
+  assert(auto.complete&&auto.graded===s.questionsPerModel)
+  assert.equal(analysis.scores[key].mean.toFixed(1),score.toFixed(1))
+ }
+ return {brand,name,id,nameEn,brandEn,top,web:key in web,score:score.toFixed(1)}
 })
 const leaders=models.filter(m=>m.top)
 fs.writeFileSync('pbb/scores.json',JSON.stringify(data,null,2)+'\n')
@@ -32,7 +74,8 @@ function ribbon(){
 for (const en of [false,true]){
  const tr=(zh,eng)=>en?eng:zh,home=en?'en.html':'index.html',lang=tr('zh-CN','en')
  const file=fs.readFileSync(home,'utf8')
- const preview=leaders.slice(0,4).map(m=>`  <tr><th scope="row">${m.brand}<small>${m.name.replace(m.brand+' ','')}</small></th><td>${m.score}</td></tr>`).join('\n')
+ const local=m=>({...m,brand:tr(m.brand,m.brandEn),name:tr(m.name,m.nameEn),search:[m.name,m.nameEn,m.brand,m.brandEn,m.id].join(" ")})
+ const preview=leaders.slice(0,3).map(local).map(m=>`  <tr><th scope="row">${m.brand}<small>${m.name.replace(m.brand+' ','')}</small></th><td>${m.score}</td></tr>`).join('\n')
  const title=tr('模型榜单','Leaderboard')
  const caption=tr('每家最高分 · 满分 100','Best per provider · Out of 100')
  const intro=tr(s.questionsPerModel+' 道梅花易数题，看不同 AI 如何解读同一张盘。','Compare how AI models interpret the same '+s.questionsPerModel+' Meihua charts.')
@@ -47,11 +90,14 @@ ${preview}
 <a class="link" href="./pbb/${en?'en.html':''}">${tr('查看榜单','View leaderboard')}${file.match(/<svg class="external".*?<\/svg>/)[0]}</a>
 </article></section>`
  fs.writeFileSync(home,file.replace(/<section id="pbb"[\s\S]*?<\/section>/,section))
- const rows=models.map(m=>`<li class="model"${m.top?'':' hidden'} data-top="${m.top}" data-search="${m.name} ${m.brand} ${m.id}">
-<span class="name">${m.name}<small>${m.brand}</small></span>
+ const rows=models.map(local).map(m=>`<li class="model" data-top="${m.top}" data-search="${m.search}">
+<span class="name">${m.name}<small>${m.brand} · ${m.web?tr('网页合卷','Web · 20 per paper'):tr('单题','One at a time')}</small></span>
 <span class="trace" aria-hidden="true"><i style="width:${m.score}%"></i></span>
 <span class="score">${m.score}</span></li>`).join('\n')
- const tierNote=analysis.tiers.length===1?tr('本组模型同档。','All models share one tier. '):''
+  const partial=Object.entries(data.webScores?.incomplete||{}).map(([k,r])=>{
+  const [,name,,eng=name]=meta[k]
+  return '<p>'+tr(name+' · 已答 '+r.answered+' 题，均分 '+r.score.toFixed(1)+'。缺 '+r.missing.join('、')+' 卷，未参与排名。',eng+' · '+r.score.toFixed(1)+' across '+r.answered+' answers. Missing '+r.missing.join(', ')+', excluded from ranking.')+'</p>'
+ }).join('')
  const report='https://github.com/WJSGZZ/pbbench/blob/main/reports/v0.5.md'
  const html=`<!doctype html>
 <html lang="${lang}"><head>
@@ -61,7 +107,7 @@ ${preview}
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191a18">
 <title>${title} · PBlossom Bench</title><meta name="description" content="${intro}">
 <link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=4">
-<script defer src="board.js?v=3"></script></head>
+<script defer src="board.js?v=4"></script></head>
 <body>
 <header><a class="brand" href="../${en?'en.html':''}#pbb"><img src="../assets/logo.svg" width="34" height="34" alt="">PBlossom</a>
 <nav><a class="lang" href="${en?'./':'en.html'}">${tr('EN','中文')}</a><a href="https://pblossom.art/">${tr('打开应用','Open app')}${arrow}</a></nav></header>
@@ -69,12 +115,12 @@ ${preview}
 <section class="intro"><div><div class="kicker">PBlossom Bench &ensp; / &ensp; v${version}</div><h1>${title}</h1>
 <p>${tr('梅花易数 · 初步结果 · 满分 100','Meihua · Preliminary scores (out of 100)')}</p></div>${ribbon()}</section>
 <section id="board" aria-label="${title}">
-<div class="controls"><div role="group" aria-label="${tr('显示范围','View')}"><button id="best" aria-pressed="true">${tr('每家最高分','Best per provider')}</button><button id="all" aria-pressed="false">${tr('全部模型','All models')}</button></div>
+<div class="controls"><div role="group" aria-label="${tr('显示范围','View')}"><button id="best" aria-pressed="false">${tr('每家最高分','Best per provider')}</button><button id="all" aria-pressed="true">${tr('全部模型','All models')}</button></div>
 <button class="find" aria-controls="lookup" aria-expanded="false" aria-label="${tr('搜索模型','Search models')}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg></button></div>
 <div id="lookup" hidden><input type="search" autocomplete="off" placeholder="${tr('搜索模型或厂商','Find a model or provider')}" aria-label="${tr('搜索模型或厂商','Find a model or provider')}"></div>
 <ul aria-label="${tr('模型得分，满分 100','Model scores out of 100')}">${rows}</ul>
 <p id="empty" role="status" hidden>${tr('没有找到相关模型。','No matching models.')}</p>
-<div class="note" id="method"><p>${tr(tierNote+'两位 AI 盲评，每款 '+s.questionsPerModel+' 题。分数衡量解读与 PBB 标准的一致程度，不代表预测准确率。',tierNote+'Two AI judges scored '+s.questionsPerModel+' answers per model against the PBB rubric. Scores do not measure predictive accuracy.')}</p>
+<div class="note" id="method">${partial}<p>${tr('两位 AI 独立盲评，入榜每组 '+s.questionsPerModel+' 题。网页合卷每卷 20 题，单题逐道作答。作答方式可能影响得分。分数衡量解读与 PBB 标准的一致程度，不代表预测准确率。','Two AI judges blind-scored '+s.questionsPerModel+' answers per model. Taking 20 questions together on the web may yield different results than answering one at a time. Scores measure agreement with the PBB rubric, not predictive accuracy.')}</p>
 <a href="${report}">${tr('完整报告','Full report')}${arrow}</a></div>
 </section>
 </main><footer><a href="../${en?'en.html':''}#pbb">${tr('返回介绍页','Back to PBlossom')}</a><a href="scores.json" download>${tr('下载数据','Download data')}${arrow}</a></footer>
