@@ -129,8 +129,20 @@ footer{border-top:1px solid var(--rule);color:var(--muted)}
 }
 .ribbon{width:48%;height:auto;stroke:var(--ink);stroke-width:1.15;stroke-linecap:round}
 .ribbon path:nth-child(14){stroke:var(--red);stroke-width:2.25}
-.intro h1{margin:0;white-space:nowrap}
+.intro h1{margin:6px 0 10px;white-space:nowrap}
 @media(max-width:650px){
  .ribbon{width:100%;margin:4px 0 20px;stroke-width:1.6}
  .intro h1{font-size:clamp(30px,8.6vw,42px)}
+}
+.kicker{color:var(--red);font-size:14px}
+.intro p{color:var(--muted);font-size:14px}
+@media(max-width:650px){
+ .intro>div{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:4px 8px}
+ .intro h1{margin:0}
+ .kicker{grid-column:2;grid-row:1;text-align:right;font-size:11px}
+ .intro p{grid-column:1/-1;font-size:13px}
+}
+@media(max-width:365px){
+ .kicker{font-size:10px;letter-spacing:0}
+ .intro h1:lang(en){font-size:26px}
 }
