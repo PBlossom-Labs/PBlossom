@@ -121,9 +121,9 @@ footer{border-top:1px solid var(--rule);color:var(--muted)}
  .intro{padding:1svh 0}
 }
 @font-face{
- font-family:'PB Song';
- src:url('meihua.woff2') format('woff2');
- unicode-range:U+6885,U+82B1,U+6613,U+6570;
+ font-family:'PB Song Display';
+ src:url('../assets/fonts/pb-song-display.woff2') format('woff2');
+ unicode-range:U+6885,U+82B1,U+516B,U+5B57;
  font-display:swap
 }
 .ribbon{width:48%;height:auto;stroke:var(--ink);stroke-width:1.15;stroke-linecap:round}
@@ -160,3 +160,9 @@ footer{border-top:1px solid var(--rule);color:var(--muted)}
  .mast:has(#lookup:not([hidden])) :is(.ribbon,h1,.kicker){display:none}
 }
 @media(prefers-reduced-motion:reduce){.tracks button::before{transition:none}}
+.tracks button:lang(zh-CN){
+ font:400 19px/1.2 'PB Song Display','Songti SC','Noto Serif CJK SC',serif;
+ letter-spacing:.08em
+}
+.tracks button:lang(zh-CN)::before{margin-bottom:5px}
+@media(max-width:650px){.tracks button:lang(zh-CN){font-size:18px}}

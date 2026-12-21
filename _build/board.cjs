@@ -108,7 +108,7 @@ for (const en of [false,true]){
  const preview=leaders.slice(0,3).map(local).map(m=>`  <tr><th scope="row">${m.fullName}<small>${m.brand}</small></th><td>${m.score}</td></tr>`).join('\n')
  const title=tr('模型榜单','Leaderboard')
  const caption=tr('综合分 · 每家最高分','Overall · Best per provider')
- const intro=tr('梅花易数与八字各 60 题，比较不同 AI 的解读。','Compare AI interpretations across 60 Meihua and 60 BaZi cases.')
+ const intro=tr('梅花与八字各 60 题，比较不同 AI 的解读。','Compare AI interpretations across 60 Meihua and 60 BaZi cases.')
  const section=`<section id="pbb" class="part">
 <article>
 <div class="eyebrow">06</div>
@@ -120,7 +120,7 @@ ${preview}
 <a class="link" href="./pbb/${en?'en.html':''}">${tr('查看榜单','View leaderboard')}${file.match(/<svg class="external".*?<\/svg>/)[0]}</a>
 </article></section>`
  fs.writeFileSync(home,file.replace(/<section id="pbb"[\s\S]*?<\/section>/,section))
- const labels={combined:tr('综合得分','Overall'),meihua:tr('梅花易数','Meihua'),bazi:tr('八字','BaZi')}
+ const labels={combined:tr('综合得分','Overall'),meihua:tr('梅花','Meihua'),bazi:tr('八字','BaZi')}
  const tabs=Object.keys(labels).map(key=>`<button data-track="${key}" aria-controls="list-${key}" aria-pressed="${key==='combined'}">${labels[key]}</button>`).join('')
  const list=models=>models.map(local).map(m=>`<li class="model" data-model="${m.id}" data-top="${m.top}" data-search="${m.search}">
 <span class="rank">${String(models.findIndex(x=>x.score===m.score)+1).padStart(2,"0")}</span>
@@ -140,7 +140,7 @@ ${preview}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f2">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191a18">
 <title>${title} · PB</title><meta name="description" content="${intro}">
-<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=18">
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=19">
 <link rel="stylesheet" href="../assets/type.css?v=3">
 <script defer src="board.js?v=14"></script></head>
 <body>
@@ -158,7 +158,7 @@ ${preview}
 ${lists}
 <p id="empty" role="status" hidden>${tr('没有找到相关模型。','No matching models.')}</p>
 </div>
-<div class="note" id="method">${partial}<p>${tr('梅花易数与八字各 60 题，各占综合分的 50%。仅计入完成相应测试的模型。分数反映解读与评分标准的一致程度，不能衡量预测准确率。','Overall scores average two 60-question tests, Meihua and BaZi. Each ranking includes only completed tests. Scores measure agreement with the rubric, not predictive accuracy.')}</p>
+<div class="note" id="method">${partial}<p>${tr('梅花与八字各 60 题，各占综合分的 50%。仅计入完成相应测试的模型。分数反映解读与评分标准的一致程度，不能衡量预测准确率。','Overall scores average two 60-question tests, Meihua and BaZi. Each ranking includes only completed tests. Scores measure agreement with the rubric, not predictive accuracy.')}</p>
 <a href="${report}">${tr('测试方法与报告','Methods and results')}${arrow}</a></div>
 </section>
 </main><footer><a href="../${en?'en.html':''}#pbb">${tr('返回介绍页','Back to PBlossom')}</a><a href="scores.json" download>${tr('下载数据','Download data')}${arrow}</a></footer>
