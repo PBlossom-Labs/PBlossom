@@ -34,17 +34,35 @@ function render(){
   history.replaceState(null,'',url)
   lang.href = other + url.search + location.hash
 }
-// Each stroke passes through the exact score, with a short return on the right.
-const nib = document.createElementNS('http://www.w3.org/2000/svg','svg')
-nib.setAttribute('viewBox','-95 -20 113 40')
-nib.setAttribute('preserveAspectRatio','none')
-for (let j=0;j<5;j++){
-  const path=document.createElementNS(nib.namespaceURI,'path')
-  const h=5+j*5
-  path.setAttribute('d',`M-95 0 C-41 0 -8 -${h} 0 0 C5 ${h*.78} 11 0 18 0`)
-  nib.append(path)
+// Use the animated width in CSS pixels, including fractional scores.
+const svgNS = 'http://www.w3.org/2000/svg'
+const traceObserver = new ResizeObserver(entries => {
+  for (const {target, contentRect} of entries) {
+    const w = contentRect.width
+    if (!w) continue
+    const scale = Math.min(1, w / 95)
+    const x = offset => w + offset * scale
+    const strokes = target.firstElementChild.children
+    for (let j = 0; j < strokes.length; j++) {
+      const h = (j + 1) * 5
+      // The first three points are collinear: zero slope and curvature at lift-off.
+      // Mirrored handles carry the tangent across each join, including the dot.
+      const start = j === strokes.length - 1 ? `M0 20 H${x(-95)}` : `M${x(-95)} 20`
+      strokes[j].setAttribute('d', [
+        start,
+        `C${x(-77)} 20 ${x(-59)} 20 ${x(-43)} ${20 - .18*h}`,
+        `S${x(-8)} ${20 - h} ${w} 20`,
+        `C${x(5)} ${20 + .625*h} ${x(11)} 20 ${x(18)} 20`
+      ].join(' '))
+    }
+  }
+})
+for (const line of document.querySelectorAll('.trace i')) {
+  const svg = document.createElementNS(svgNS,'svg')
+  for (let j = 0; j < 5; j++) svg.append(document.createElementNS(svgNS,'path'))
+  line.append(svg)
+  traceObserver.observe(line)
 }
-for (const line of document.querySelectorAll('.trace i')) line.append(nib.cloneNode(true))
 
 function scoreLines(){
   return [...document.querySelectorAll('.results ul:not([hidden]) .model:not([hidden]) .trace i')]
