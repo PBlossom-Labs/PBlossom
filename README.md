@@ -156,10 +156,10 @@
 
 | 方法 | 直接请求 |
 | --- | --- |
-| 梅花易数 | [随机取数](https://pblossom.art/api/v1/calculate?type=meihua&random=true) · [报数示例](https://pblossom.art/api/v1/calculate?type=meihua&numbers=1,2,3) |
-| 大六壬 | [此刻起课](https://pblossom.art/api/v1/calculate?type=liuren) |
-| 小六壬 | [此刻起课](https://pblossom.art/api/v1/calculate?type=xiaoliuren) · [报数示例](https://pblossom.art/api/v1/calculate?type=xiaoliuren&numbers=1,2,3) |
-| 万年历 | [查询此刻](https://pblossom.art/api/v1/calculate?type=calendar) |
+| 梅花易数 | [随机取数](https://api.pblossom.art/v1/calculate?type=meihua&random=true) · [报数示例](https://api.pblossom.art/v1/calculate?type=meihua&numbers=1,2,3) |
+| 大六壬 | [此刻起课](https://api.pblossom.art/v1/calculate?type=liuren) |
+| 小六壬 | [此刻起课](https://api.pblossom.art/v1/calculate?type=xiaoliuren) · [报数示例](https://api.pblossom.art/v1/calculate?type=xiaoliuren&numbers=1,2,3) |
+| 万年历 | [查询此刻](https://api.pblossom.art/v1/calculate?type=calendar) |
 
 自己报数时，把示例中的 `1,2,3` 换成你按顺序报出的三个数。问题写在对话里，网址只放排盘参数。
 

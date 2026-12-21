@@ -10,11 +10,11 @@
 
 已有盘面或复算链接时沿用原盘。用户要求起卦但未指定方法时，显式传入 type=meihua。省略 type 会返回万年历。六壬指大六壬，小六壬需指定 type=xiaoliuren。
 
-- 梅花易数，用户请你代取或未报数时，只请求一次 https://pblossom.art/api/v1/calculate?type=meihua&random=true
-- 梅花易数，用户已报三个正整数时，用 https://pblossom.art/api/v1/calculate?type=meihua 加上 &numbers=<a>,<b>,<c>，将占位符替换为实际数字，按原顺序用英文逗号分隔。不要再传 random。只报了一部分就先询问。文档示例、日期和金额不能当作用户报数。
-- 大六壬 https://pblossom.art/api/v1/calculate?type=liuren
-- 小六壬 https://pblossom.art/api/v1/calculate?type=xiaoliuren 默认按时间起课，报数时加 numbers。
-- 万年历 https://pblossom.art/api/v1/calculate?type=calendar
+- 梅花易数，用户请你代取或未报数时，只请求一次 https://api.pblossom.art/v1/calculate?type=meihua&random=true
+- 梅花易数，用户已报三个正整数时，用 https://api.pblossom.art/v1/calculate?type=meihua 加上 &numbers=<a>,<b>,<c>，将占位符替换为实际数字，按原顺序用英文逗号分隔。不要再传 random。只报了一部分就先询问。文档示例、日期和金额不能当作用户报数。
+- 大六壬 https://api.pblossom.art/v1/calculate?type=liuren
+- 小六壬 https://api.pblossom.art/v1/calculate?type=xiaoliuren 默认按时间起课，报数时加 numbers。
+- 万年历 https://api.pblossom.art/v1/calculate?type=calendar
 
 ## 时间与选项
 

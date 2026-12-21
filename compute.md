@@ -10,16 +10,16 @@
 
 ## 官网 HTTP API
 
-`GET https://pblossom.art/api/v1/calculate`
+`GET https://api.pblossom.art/v1/calculate`
 
 对话中，用户要求起卦但未指定方法时，AI 应显式传入 `type=meihua`。为兼容已有客户端，接口省略 `type` 时返回万年历。
 
 | 计算类型 | 请求示例 | 该类型的参数 |
 | --- | --- | --- |
-| 梅花 | [梅花 1、2、3](https://pblossom.art/api/v1/calculate?type=meihua&numbers=1%2C2%2C3&datetime=2026-10-25T06%3A30%3A00Z) | `type=meihua`，传 `numbers` 或 `random=true`，二选一 |
-| 大六壬 | [大六壬（此刻）](https://pblossom.art/api/v1/calculate?type=liuren) | `type=liuren`，可选 `longitude`、`monthGeneral`、`hourBranch`、`nobleMode` |
-| 小六壬 | [小六壬（此刻）](https://pblossom.art/api/v1/calculate?type=xiaoliuren) | `type=xiaoliuren`，可选 `numbers`，省略报数时按时间起课 |
-| 万年历 | [万年历（此刻）](https://pblossom.art/api/v1/calculate?type=calendar) | `type=calendar`，省略 `type` 也会查万年历 |
+| 梅花 | [梅花 1、2、3](https://api.pblossom.art/v1/calculate?type=meihua&numbers=1%2C2%2C3&datetime=2026-10-25T06%3A30%3A00Z) | `type=meihua`，传 `numbers` 或 `random=true`，二选一 |
+| 大六壬 | [大六壬（此刻）](https://api.pblossom.art/v1/calculate?type=liuren) | `type=liuren`，可选 `longitude`、`monthGeneral`、`hourBranch`、`nobleMode` |
+| 小六壬 | [小六壬（此刻）](https://api.pblossom.art/v1/calculate?type=xiaoliuren) | `type=xiaoliuren`，可选 `numbers`，省略报数时按时间起课 |
+| 万年历 | [万年历（此刻）](https://api.pblossom.art/v1/calculate?type=calendar) | `type=calendar`，省略 `type` 也会查万年历 |
 
 ### 时间与报数
 
@@ -27,7 +27,7 @@
 
 报数时，用英文逗号分隔三个正的安全整数，按原顺序传入 `numbers`。
 
-梅花随机起卦使用 [random=true](https://pblossom.art/api/v1/calculate?type=meihua&random=true)，每次请求都会重新取三个 1–120 的整数，允许重复。请保留第一次成功的结果。`input.numberSource` 标明数字来自服务端随机取数（`random`）或请求参数（`supplied`）。
+梅花随机起卦使用 [random=true](https://api.pblossom.art/v1/calculate?type=meihua&random=true)，每次请求都会重新取三个 1–120 的整数，允许重复。请保留第一次成功的结果。`input.numberSource` 标明数字来自服务端随机取数（`random`）或请求参数（`supplied`）。
 
 ### 大六壬选项
 
