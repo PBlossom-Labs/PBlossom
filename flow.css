@@ -183,7 +183,7 @@ html[lang=en] #decoded small{letter-spacing:.02em}
  header:not(.has-menu){flex-wrap:wrap}
 }
 @media(max-width:800px) and (orientation:portrait){
- :root{--head:clamp(54px,8svh,72px);--art:min(39svh,90vw)}
+ :root{--head:clamp(54px,8svh,72px);--art:min(39svh,90vw,max(31svh,calc(100svh - 490px)))}
  html{scroll-snap-type:y mandatory}
  .hero,.part,footer{scroll-snap-align:start;scroll-snap-stop:always}
  footer{scroll-snap-align:end;height:80px}
@@ -223,7 +223,7 @@ html[lang=en] #decoded small{letter-spacing:.02em}
  header nav{transition:opacity .2s,transform .24s,visibility .2s}
 }
 @media(max-width:800px) and (orientation:portrait) and (max-height:620px){
- :root{--art:27svh}
+ :root{--art:clamp(20svh,100svh - 425px,27svh)}
  .dev nav{margin-top:0}
  .dev pre{margin:6px 0}
 }
@@ -276,4 +276,22 @@ html[lang=en] #decoded small{letter-spacing:.02em}
   .part p, .title em, pre { color:#d2cfc6 }
   figcaption, #legend, #decoded small, #pbb caption, #pbb th small { color:#b7b5ab }
   .actions button, .actions a, #run { border-color:#706e66 }
+}
+
+#pbb th{line-height:1.35;letter-spacing:-.015em}
+#pbb th small{display:block;margin:2px 0 0;font-size:12px;letter-spacing:0}
+#pbb td{font:400 26px/1.1 Baskerville,'Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums}
+#pbb th,#pbb td{padding-block:8px}
+@media(max-width:800px) and (orientation:portrait){
+ #pbb th,#pbb td{padding-block:5px}
+ #pbb td{font-size:23px}
+ #pbb{padding-bottom:12px}
+ #pbb p{margin-block:8px 12px}
+}
+@media(max-width:800px) and (orientation:portrait) and (max-height:680px){
+ #pbb th,#pbb td{padding-block:3px}
+ #pbb p{margin-block:5px}
+ #pbb th small{font-size:11px;margin-top:0}
+ #pbb .link{min-height:44px}
+ #pbb caption{padding-bottom:3px}
 }

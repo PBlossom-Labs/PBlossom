@@ -76,11 +76,8 @@ const leaders=models.filter(m=>m.top)
 fs.writeFileSync('pbb/scores.json',JSON.stringify(data,null,2)+'\n')
 const arrow='<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg>'
 function ribbon(){
- const lines=Array.from({length:24},(_,i)=>{
-  const t=i/23
-  return '<path d="M0 '+(88+110*t)+' C170 '+(338-360*t)+' 250 '+(-140+300*t)+' 406 '+(110+70*t)+' S590 '+(282-300*t)+' 720 '+(108+32*t)+'"/>'
- })
- return '<svg class="ribbon" aria-hidden="true" viewBox="0 0 720 280">'+lines.join('')+'</svg>'
+ return '<svg class="ribbon" aria-hidden="true" viewBox="0 0 684 395">'+Array.from({length:4},(_,i)=>
+  '<g>'+Array.from({length:7},(_,j)=>'<path d="M0 '+(36+i*101+j*3)+'h684"/>').join('')+'</g>').join('')+'</svg>'
 }
 for (const en of [false,true]){
  const tr=(zh,eng)=>en?eng:zh,home=en?'en.html':'index.html',lang=tr('zh-CN','en')
@@ -91,7 +88,7 @@ for (const en of [false,true]){
   const search=[...new Set([fullName,m.name,m.nameEn,m.brand,m.brandEn,m.id])].join(' ')
   return {...m,brand:tr(m.brand,m.brandEn),name,fullName,search}
  }
- const preview=leaders.slice(0,3).map(local).map(m=>`  <tr><th scope="row">${m.brand}<small>${m.name.replace(m.brand+' ','')}</small></th><td>${m.score}</td></tr>`).join('\n')
+ const preview=leaders.slice(0,3).map(local).map(m=>`  <tr><th scope="row">${m.fullName}<small>${m.brand}</small></th><td>${m.score}</td></tr>`).join('\n')
  const title=tr('模型榜单','Leaderboard')
  const caption=tr('每家最高分 · 满分 100','Best per provider · Out of 100')
  const intro=tr(s.questionsPerModel+' 道梅花易数题，看不同 AI 如何解读同一张盘。','Compare how AI models interpret the same '+s.questionsPerModel+' Meihua charts.')
@@ -123,20 +120,22 @@ ${preview}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f2">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191a18">
 <title>${title} · PBlossom Bench</title><meta name="description" content="${intro}">
-<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=7">
-<script defer src="board.js?v=7"></script></head>
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=8">
+<script defer src="board.js?v=8"></script></head>
 <body>
-<header><a class="brand" href="../${en?'en.html':''}#pbb"><img src="../assets/logo.svg" width="34" height="34" alt="">PBlossom</a>
+<div class="mast"><header><a class="brand" href="../${en?'en.html':''}#pbb"><img src="../assets/logo.svg" width="34" height="34" alt="">PBlossom</a>
 <nav><a class="lang" href="${en?'./':'en.html'}">${tr('EN','中文')}</a><a href="https://pblossom.art/">${tr('打开应用','Open app')}${arrow}</a></nav></header>
-<main>
+<div class="heading">
 <section class="intro"><div><div class="kicker">PBlossom Bench &ensp; / &ensp; v${version}</div><h1>${title}</h1>
 <p>${tr('梅花易数 · 初步结果 · 满分 100','Meihua · Preliminary scores (out of 100)')}</p></div>${ribbon()}</section>
-<section id="board" aria-label="${title}">
+
 <div class="controls"><div role="group" aria-label="${tr('显示范围','View')}"><button id="best" aria-pressed="false">${tr('每家最高分','Best per provider')}</button><button id="all" aria-pressed="true">${tr('全部模型','All models')}</button></div>
 <button class="find" aria-controls="lookup" aria-expanded="false" aria-label="${tr('搜索模型','Search models')}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg></button></div>
 <div id="lookup" hidden><input type="search" autocomplete="off" placeholder="${tr('搜索模型或厂商','Find a model or provider')}" aria-label="${tr('搜索模型或厂商','Find a model or provider')}"></div>
+</div></div>
+<main><section id="board" aria-label="${title}">
 <div class="results">
-<ul tabindex="0" aria-label="${tr('模型得分，满分 100','Model scores out of 100')}">${rows}</ul>
+<ul aria-label="${tr('模型得分，满分 100','Model scores out of 100')}">${rows}</ul>
 <p id="empty" role="status" hidden>${tr('没有找到相关模型。','No matching models.')}</p>
 </div>
 <div class="pager">
