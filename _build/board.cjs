@@ -49,8 +49,8 @@ const meta={
  on:['DeepSeek','DeepSeek 深度思考','deepseek-on','DeepSeek DeepThink'],
  off:['DeepSeek','DeepSeek 普通','deepseek-off','DeepSeek Standard'],
  m4:['MiniMax','MiniMax M4 High','minimax-m4-high'],
- normal:['豆包','豆包 快速','doubao-normal','Doubao Fast','Doubao'],
- expert:['豆包','豆包 专家','doubao-expert','Doubao Expert','Doubao']
+ normal:['字节跳动','豆包 快速','doubao-normal','Doubao Fast','ByteDance'],
+ expert:['字节跳动','豆包 专家','doubao-expert','Doubao Expert','ByteDance']
 }
 for(const [key,entry] of Object.entries({...data.webScores?.incomplete,...data.apiScores?.incomplete})){
  assert(!Object.hasOwn(data.webScores?.final||{},key)&&!Object.hasOwn(data.apiScores?.final||{},key))
@@ -103,7 +103,7 @@ ${preview}
 </article></section>`
  fs.writeFileSync(home,file.replace(/<section id="pbb"[\s\S]*?<\/section>/,section))
  const rows=models.map(local).map(m=>`<li class="model" data-top="${m.top}" data-search="${m.search}">
-<span class="name">${m.name.startsWith(m.brand)?m.name:m.brand+" "+m.name}</span>
+<span class="name">${m.name.replace(m.brand+' ','')}<small>${m.brand}</small></span>
 <span class="trace" aria-hidden="true"><i style="width:${m.score}%"></i></span>
 <span class="score">${m.score}</span></li>`).join('\n')
   const partial=Object.entries({...data.webScores?.incomplete,...data.apiScores?.incomplete}).map(([k,r])=>{
@@ -118,7 +118,7 @@ ${preview}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f2">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191a18">
 <title>${title} · PBlossom Bench</title><meta name="description" content="${intro}">
-<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=5">
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=6">
 <script defer src="board.js?v=4"></script></head>
 <body>
 <header><a class="brand" href="../${en?'en.html':''}#pbb"><img src="../assets/logo.svg" width="34" height="34" alt="">PBlossom</a>

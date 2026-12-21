@@ -33,6 +33,7 @@ ul{margin:0;padding:0;list-style:none}
 .model{display:grid;grid-template-columns:minmax(210px,34%) 1fr 16%;align-items:center;padding:24px 0}
 .model+.model{border-top:1px solid var(--rule)}
 .name{font-size:clamp(17px,1.8vw,23px);letter-spacing:-.03em}
+.name small{display:block;margin-top:3px;color:var(--muted);font-size:13px;line-height:1.4;letter-spacing:.015em}
 .trace{height:1px;background:var(--rule)}
 .trace i{position:relative;display:block;height:1px;background:var(--ink)}
 .trace i:after{content:'';position:absolute;right:-3px;top:-3px;background:var(--red);border-radius:50%;width:7px;height:7px}
