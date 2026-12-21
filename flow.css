@@ -308,3 +308,6 @@ html[lang=en] #decoded small{letter-spacing:.02em}
  .closing>a{font-size:min(21vw,124px)}
  .closing nav{justify-content:center}
 }
+
+html[data-page="home"]{scrollbar-width:none}
+html[data-page="home"]::-webkit-scrollbar{display:none}
