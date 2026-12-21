@@ -5,10 +5,10 @@
     "version": "1.2.0",
     "description": "只传计算参数。问事内容、个人信息和备注留在对话中。"
   },
-  "servers": [{"url":"https://pblossom.art"}],
-  "externalDocs": {"url":"https://pblossom.art/llms.txt"},
+  "servers": [{"url":"https://api.pblossom.art"}],
+  "externalDocs": {"url":"https://api.pblossom.art/llms.txt"},
   "paths": {
-    "/api/v1/skill": {
+    "/v1/skill": {
       "get": {
         "operationId": "getSkill",
         "summary": "读取易学助手角色提示词。直接排盘时无需调用",
@@ -17,7 +17,7 @@
         }
       }
     },
-    "/api/v1/calculate": {
+    "/v1/calculate": {
       "get": {
         "operationId": "calculate",
         "summary": "按北京时间排盘或查询历法",

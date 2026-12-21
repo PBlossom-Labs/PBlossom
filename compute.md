@@ -6,7 +6,7 @@
 
 - **服务器计算**　向 [HTTP API](#官网-http-api) 发送 GET 请求，直接读取 JSON。适合命令行、应用和能访问链接的 AI 工具。
 - **浏览器计算**　打开[计算页](#浏览器计算页)，等待 JavaScript 执行完毕，或在页面内调用函数。
-- **对话排盘**　复制[对话提示词](README.md#和-pblossom-对话)。支持加载文件的工具可读取[角色说明](https://pblossom.art/SKILL.md) 或 [GET /api/v1/skill](https://pblossom.art/api/v1/skill)。已有盘面直接沿用，需要解读时再加载对应方法的 Skill。
+- **对话排盘**　复制[对话提示词](README.md#和-pblossom-对话)。支持加载文件的工具可读取[角色说明](https://pblossom.art/SKILL.md) 或 [GET /v1/skill](https://api.pblossom.art/v1/skill)。已有盘面直接沿用，需要解读时再加载对应方法的 Skill。
 
 ## 官网 HTTP API
 
