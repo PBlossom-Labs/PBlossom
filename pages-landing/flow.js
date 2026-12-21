@@ -166,7 +166,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
-// PBC（PBCode，卦码）：一卦的永久、唯一标识。规范与样例见 https://github.com/WJSGZZ/pbcode（SPEC.zh.md）。
+// PBC（PBCode，卦码）：一卦的永久、唯一标识。规范与样例见 https://github.com/PBlossom-Labs/pbcode（SPEC.zh.md）。
 // 只记“这一卦是什么”（起卦参数），不记“怎么解”；问事、标签、反馈（原名应验）是可选附注。
 // 本文件里的字段号、方法号、标签位一经发布永不改含义，只能往后加。
 
