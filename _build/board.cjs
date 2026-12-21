@@ -29,7 +29,7 @@ if(args.length){
     const missing=[...'ABC'].filter(letter=>!group.some(r=>r.id[1]===letter))
     assert.equal(group.length+missing.length*web.questionsPerPaper,s.questionsPerModel)
     web.incomplete??={}
-    web.incomplete[key]={score,answered:group.length,missing}
+    web.incomplete[key]={answered:group.length,missing}
    }
   }
  }
@@ -44,6 +44,10 @@ const meta={
  m4:['MiniMax','MiniMax M4 High','minimax-m4-high'],
  normal:['豆包','豆包 快速','doubao-normal','Doubao Fast','Doubao'],
  expert:['豆包','豆包 专家','doubao-expert','Doubao Expert','Doubao']
+}
+for(const [key,entry] of Object.entries(data.webScores?.incomplete||{})){
+ assert(!(key in data.webScores.final))
+ delete entry.score
 }
 const seen=new Set()
 const web=data.webScores?.final||{}
@@ -96,7 +100,7 @@ ${preview}
 <span class="score">${m.score}</span></li>`).join('\n')
   const partial=Object.entries(data.webScores?.incomplete||{}).map(([k,r])=>{
   const [,name,,eng=name]=meta[k]
-  return '<p>'+tr(name+' · 已答 '+r.answered+' 题，均分 '+r.score.toFixed(1)+'。缺 '+r.missing.join('、')+' 卷，未参与排名。',eng+' · '+r.score.toFixed(1)+' across '+r.answered+' answers. Missing '+r.missing.join(', ')+', excluded from ranking.')+'</p>'
+  return '<p>'+tr(name+' · 已答 '+r.answered+' 题。缺 '+r.missing.join('、')+' 卷，未参与排名。',eng+' · '+r.answered+' answers. Missing '+r.missing.join(', ')+', excluded from ranking.')+'</p>'
  }).join('')
  const report='https://github.com/WJSGZZ/pbbench/blob/main/reports/v0.5.md'
  const html=`<!doctype html>
