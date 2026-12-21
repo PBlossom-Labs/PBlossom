@@ -314,4 +314,3 @@ html[data-page="home"]::-webkit-scrollbar{display:none}
 
 .wordmark{display:block;width:4em;max-width:100%;height:auto}
 .hero h1,.closing>a{display:inline-flex;align-items:center;min-height:1.05em;max-width:100%}
-@media(prefers-color-scheme:dark){.wordmark{filter:invert(1) brightness(1.09)}}
