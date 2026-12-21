@@ -5,7 +5,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f2">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191a18">
 <title>模型榜单 · PBlossom Bench</title><meta name="description" content="60 道梅花易数题，看不同 AI 如何解读同一张盘。">
-<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=4">
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=5">
 <script defer src="board.js?v=4"></script></head>
 <body>
 <header><a class="brand" href="../#pbb"><img src="../assets/logo.svg" width="34" height="34" alt="">PBlossom</a>
@@ -18,44 +18,44 @@
 <button class="find" aria-controls="lookup" aria-expanded="false" aria-label="搜索模型"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg></button></div>
 <div id="lookup" hidden><input type="search" autocomplete="off" placeholder="搜索模型或厂商" aria-label="搜索模型或厂商"></div>
 <ul aria-label="模型得分，满分 100"><li class="model" data-top="true" data-search="Astra 6.3 Astra 6.3 OpenAI OpenAI gpt-6.3-astra">
-<span class="name">Astra 6.3<small>OpenAI · 单题</small></span>
+<span class="name">OpenAI Astra 6.3</span>
 <span class="trace" aria-hidden="true"><i style="width:86.9%"></i></span>
 <span class="score">86.9</span></li>
 <li class="model" data-top="false" data-search="Sol 6.2 Sol 6.2 OpenAI OpenAI gpt-6.2-sol">
-<span class="name">Sol 6.2<small>OpenAI · 单题</small></span>
+<span class="name">OpenAI Sol 6.2</span>
 <span class="trace" aria-hidden="true"><i style="width:83.4%"></i></span>
 <span class="score">83.4</span></li>
 <li class="model" data-top="false" data-search="Terra 6.1 Terra 6.1 OpenAI OpenAI gpt-6.1-terra">
-<span class="name">Terra 6.1<small>OpenAI · 单题</small></span>
+<span class="name">OpenAI Terra 6.1</span>
 <span class="trace" aria-hidden="true"><i style="width:78.6%"></i></span>
 <span class="score">78.6</span></li>
 <li class="model" data-top="true" data-search="DeepSeek Flash DeepSeek Flash DeepSeek DeepSeek deepseek-flash">
-<span class="name">DeepSeek Flash<small>DeepSeek · 单题</small></span>
+<span class="name">DeepSeek Flash</span>
 <span class="trace" aria-hidden="true"><i style="width:78.1%"></i></span>
 <span class="score">78.1</span></li>
 <li class="model" data-top="true" data-search="MiniMax M4 High MiniMax M4 High MiniMax MiniMax minimax-m4-high">
-<span class="name">MiniMax M4 High<small>MiniMax · 网页合卷</small></span>
+<span class="name">MiniMax M4 High</span>
 <span class="trace" aria-hidden="true"><i style="width:78.1%"></i></span>
 <span class="score">78.1</span></li>
 <li class="model" data-top="false" data-search="DeepSeek 深度思考开 DeepSeek Thinking on DeepSeek DeepSeek deepseek-on">
-<span class="name">DeepSeek 深度思考开<small>DeepSeek · 网页合卷</small></span>
+<span class="name">DeepSeek 深度思考开</span>
 <span class="trace" aria-hidden="true"><i style="width:70.1%"></i></span>
 <span class="score">70.1</span></li>
 <li class="model" data-top="true" data-search="豆包 专家 Doubao Expert 豆包 Doubao doubao-expert">
-<span class="name">豆包 专家<small>豆包 · 网页合卷</small></span>
+<span class="name">豆包 专家</span>
 <span class="trace" aria-hidden="true"><i style="width:64.3%"></i></span>
 <span class="score">64.3</span></li>
 <li class="model" data-top="false" data-search="豆包 快速 Doubao Fast 豆包 Doubao doubao-normal">
-<span class="name">豆包 快速<small>豆包 · 网页合卷</small></span>
+<span class="name">豆包 快速</span>
 <span class="trace" aria-hidden="true"><i style="width:54.6%"></i></span>
 <span class="score">54.6</span></li>
 <li class="model" data-top="false" data-search="DeepSeek 深度思考关 DeepSeek Thinking off DeepSeek DeepSeek deepseek-off">
-<span class="name">DeepSeek 深度思考关<small>DeepSeek · 网页合卷</small></span>
+<span class="name">DeepSeek 深度思考关</span>
 <span class="trace" aria-hidden="true"><i style="width:52.9%"></i></span>
 <span class="score">52.9</span></li></ul>
 <p id="empty" role="status" hidden>没有找到相关模型。</p>
-<div class="note" id="method"><p>两位 AI 独立盲评，入榜每组 60 题。网页合卷每卷 20 题，单题逐道作答。作答方式可能影响得分。分数衡量解读与 PBB 标准的一致程度，不代表预测准确率。</p>
-<a href="https://github.com/WJSGZZ/pbbench/blob/main/reports/v0.5.md">完整报告<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></div>
+<div class="note" id="method"><p>每组 60 题，由两位 AI 独立盲评。分数衡量解读与 PBB 标准的一致程度，不代表预测准确率。不同作答方式可能影响得分。</p>
+<a href="https://github.com/WJSGZZ/pbbench/blob/main/reports/v0.5.md">测试方法与报告<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></div>
 </section>
 </main><footer><a href="../#pbb">返回介绍页</a><a href="scores.json" download>下载数据<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></footer>
 </body></html>

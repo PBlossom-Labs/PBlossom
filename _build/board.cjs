@@ -62,7 +62,7 @@ const models=Object.entries({...s.final,...web}).sort((a,b)=>b[1]-a[1]).map(([ke
   assert(auto.complete&&auto.graded===s.questionsPerModel)
   assert.equal(analysis.scores[key].mean.toFixed(1),score.toFixed(1))
  }
- return {brand,name,id,nameEn,brandEn,top,web:key in web,score:score.toFixed(1)}
+ return {brand,name,id,nameEn,brandEn,top,score:score.toFixed(1)}
 })
 const leaders=models.filter(m=>m.top)
 fs.writeFileSync('pbb/scores.json',JSON.stringify(data,null,2)+'\n')
@@ -95,7 +95,7 @@ ${preview}
 </article></section>`
  fs.writeFileSync(home,file.replace(/<section id="pbb"[\s\S]*?<\/section>/,section))
  const rows=models.map(local).map(m=>`<li class="model" data-top="${m.top}" data-search="${m.search}">
-<span class="name">${m.name}<small>${m.brand} · ${m.web?tr('网页合卷','Web · 20 per paper'):tr('单题','One at a time')}</small></span>
+<span class="name">${m.name.startsWith(m.brand)?m.name:m.brand+" "+m.name}</span>
 <span class="trace" aria-hidden="true"><i style="width:${m.score}%"></i></span>
 <span class="score">${m.score}</span></li>`).join('\n')
   const partial=Object.entries(data.webScores?.incomplete||{}).map(([k,r])=>{
@@ -110,7 +110,7 @@ ${preview}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f2">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191a18">
 <title>${title} · PBlossom Bench</title><meta name="description" content="${intro}">
-<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=4">
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=5">
 <script defer src="board.js?v=4"></script></head>
 <body>
 <header><a class="brand" href="../${en?'en.html':''}#pbb"><img src="../assets/logo.svg" width="34" height="34" alt="">PBlossom</a>
@@ -124,8 +124,8 @@ ${preview}
 <div id="lookup" hidden><input type="search" autocomplete="off" placeholder="${tr('搜索模型或厂商','Find a model or provider')}" aria-label="${tr('搜索模型或厂商','Find a model or provider')}"></div>
 <ul aria-label="${tr('模型得分，满分 100','Model scores out of 100')}">${rows}</ul>
 <p id="empty" role="status" hidden>${tr('没有找到相关模型。','No matching models.')}</p>
-<div class="note" id="method">${partial}<p>${tr('两位 AI 独立盲评，入榜每组 '+s.questionsPerModel+' 题。网页合卷每卷 20 题，单题逐道作答。作答方式可能影响得分。分数衡量解读与 PBB 标准的一致程度，不代表预测准确率。','Two AI judges blind-scored '+s.questionsPerModel+' answers per model. Taking 20 questions together on the web may yield different results than answering one at a time. Scores measure agreement with the PBB rubric, not predictive accuracy.')}</p>
-<a href="${report}">${tr('完整报告','Full report')}${arrow}</a></div>
+<div class="note" id="method">${partial}<p>${tr('每组 '+s.questionsPerModel+' 题，由两位 AI 独立盲评。分数衡量解读与 PBB 标准的一致程度，不代表预测准确率。不同作答方式可能影响得分。','Two AI judges independently scored '+s.questionsPerModel+' answers per model against the PBB rubric. Scores do not measure predictive accuracy. Test format may affect scores.')}</p>
+<a href="${report}">${tr('测试方法与报告','Methods and results')}${arrow}</a></div>
 </section>
 </main><footer><a href="../${en?'en.html':''}#pbb">${tr('返回介绍页','Back to PBlossom')}</a><a href="scores.json" download>${tr('下载数据','Download data')}${arrow}</a></footer>
 </body></html>\n`
