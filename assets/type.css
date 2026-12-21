@@ -54,7 +54,7 @@ body, header, footer, #pbb h2 small, .actions, .link, .language {
 
 @font-face {
   font-family: 'PB Initials';
-  src: url('fonts/pb-initials.woff2') format('woff2');
+  src: url('fonts/pb-initials.woff2?v=2') format('woff2');
   font-display: swap;
 }
 .initials {
@@ -63,5 +63,5 @@ body, header, footer, #pbb h2 small, .actions, .link, .language {
   letter-spacing: 0;
   margin-right: .09em;
 }
-.cover .initials { font-size: 36px; line-height: 1 }
-.intro .kicker .initials { font-size: 1.65em; line-height: 1 }
+.cover .initials { font-size: clamp(36px,5vw,54px); line-height: 1 }
+.intro .kicker .initials { font-size: 1.85em; line-height: 1 }

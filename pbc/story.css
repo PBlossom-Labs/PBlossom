@@ -7,14 +7,13 @@ header,footer{justify-content:space-between;width:88%;max-width:1420px;margin:au
 footer{border-top:1px solid var(--rule)}
 nav{gap:28px}
 a{gap:8px;min-height:44px;text-decoration:none;color:inherit}
-a:hover,figcaption,.cover i{color:var(--red)}
+a:hover,figcaption,.cover .initials{color:var(--red)}
 .external{width:15px;fill:none;stroke:currentColor;stroke-width:1.35;overflow:hidden}
 .external g{transition:transform .42s cubic-bezier(.22,.7,.2,1)}
 a:hover g{transform:translate(14px,-14px)}
 article{margin:clamp(42px,8svh,96px) auto 10svh;width:min(86%,620px);font:400 clamp(17px,1.42vw,20px)/2.06 var(--book);letter-spacing:.035em;line-break:strict}
 article:lang(en){font-size:clamp(21px,1.75vw,25px);line-height:1.58;letter-spacing:0}
 .cover{text-align:center}
-.cover i{font:italic 26px/1 Newsreader,serif;letter-spacing:-.035em}
 h1,h2{font-weight:400;text-wrap:balance}
 h1{font-size:clamp(29px,9vw,69px);line-height:1.28;letter-spacing:.045em;margin:24px 0 0}
 h1:lang(en){letter-spacing:-.045em;font-size:clamp(38px,9vw,76px);line-height:1.04}

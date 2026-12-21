@@ -319,10 +319,7 @@ html[data-page="home"]::-webkit-scrollbar{display:none}
 .wordmark{display:block;width:4em;max-width:100%;height:auto}
 .hero h1,.closing>a{display:inline-flex;align-items:center;min-height:1.05em;max-width:100%}
 
-/* Keep the expansion on the same baseline without adding a row on phones. */
-.part h2 .long-name{font:italic clamp(17px,1.65vw,27px)/1 Newsreader,serif;letter-spacing:-.02em;color:var(--muted,inherit);margin-left:.16em}
 @media(max-width:650px){
- .part h2 .long-name{font-size:clamp(15px,4.5vw,21px)}
  #pbb h2 small{font-size:11px}
  #pbc .actions{column-gap:clamp(8px,3.4vw,18px)}
  #pbc .actions a{white-space:nowrap}
