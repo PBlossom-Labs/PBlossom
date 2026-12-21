@@ -1,0 +1,53 @@
+@font-face {
+  font-family: Newsreader;
+  src: url('fonts/newsreader-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url('fonts/newsreader-latin-400-italic.woff2') format('woff2');
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url('fonts/manrope-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PB Song';
+  src: url('fonts/headings-sc.woff2') format('woff2');
+  unicode-range: U+5386,U+6CD5,U+6392,U+76D8,U+6A21,U+578B,U+699C,U+5355;
+  font-display: swap;
+}
+:root {
+  --display: Newsreader, 'PB Song', Baskerville, 'Songti SC', serif;
+  --text: Manrope, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+body, header, footer, #pbb h2 small, .actions, .link, .language {
+  font-family: var(--text);
+  font-kerning: normal;
+}
+.hero h1, .part h2, .part h2.zh, .intro h1, .title em, a.brand, .score, #pbb td {
+  font-family: var(--display);
+  font-weight: 400;
+}
+.hero h1 { letter-spacing: -.033em }
+#legend { font-family: var(--display) }
+.title em { letter-spacing: -.014em }
+.part h2, .intro h1 { letter-spacing: -.04em }
+.part h2.zh, :lang(zh-CN) .intro h1 { letter-spacing: .055em }
+.part p:lang(zh-CN), .note p:lang(zh-CN) { letter-spacing: .026em }
+.name, #pbb th { letter-spacing: -.018em }
+.name small, #pbb th small, .kicker { letter-spacing: .025em }
+.score, #pbb td {
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.035em;
+  padding-top: .12em;
+}
+.rank, .eyebrow, #pbb h2 small {
+  font-family: var(--text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .075em;
+}
+.code, pre, code { font-family: 'SFMono-Regular', Menlo, Consolas, monospace }

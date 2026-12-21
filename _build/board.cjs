@@ -121,6 +121,7 @@ ${preview}
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191a18">
 <title>${title} · PBlossom Bench</title><meta name="description" content="${intro}">
 <link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=10">
+<link rel="stylesheet" href="../assets/type.css?v=1">
 <script defer src="board.js?v=10"></script></head>
 <body>
 <div class="mast"><header><a class="brand" href="../${en?'en.html':''}#pbb"><img src="../assets/logo.svg" width="34" height="34" alt="">PBlossom</a>
