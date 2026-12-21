@@ -132,6 +132,37 @@ function fit(){
 
 // The hero and the static closing signature share one master drawing.
 let writeSignature = () => {}
+// Sample one centre strand per stroke once. A tight bend takes more time
+// per unit of ink. Smooth the turn cost so the pen brakes before the bend.
+function strokeTiming(path, backwards, liftIn, liftOut){
+ const length = path.getTotalLength()
+ const count = Math.max(24,Math.ceil(length/8))
+ const points = Array.from({length:count+1},(_,i)=>
+   path.getPointAtLength(length*(backwards ? 1-i/count : i/count)))
+ const weights = points.slice(1,-1).map((p,i)=>{
+   const a=points[i], b=points[i+2]
+   const angle=Math.atan2(b.y-p.y,b.x-p.x)-Math.atan2(p.y-a.y,p.x-a.x)
+   return Math.min(1,Math.abs(Math.sin(angle/2))*4)
+ })
+ const clock = [0]
+ for(let i=0;i<count;i++){
+   const u=(i+.5)/count
+   let bend=0
+   for(let j=-3;j<=3;j++) bend+=(4-Math.abs(j))*(weights[i+j]||0)/16
+   const lift=(liftIn ? (1-u)**8 : 0)+(liftOut ? u**8 : 0)
+   clock.push(clock[i]+1+2.4*bend+2.8*lift)
+ }
+ return progress=>{
+   const t=progress*clock[count]
+   let low=0,high=count
+   while(high-low>1){
+     const mid=(low+high)>>1
+     if(clock[mid]<=t) low=mid
+     else high=mid
+   }
+   return (low+(t-clock[low])/(clock[high]-clock[low]))/count
+ }
+}
 async function prepareSignature(){
  const image = $('.hero .wordmark')
  const response = await fetch(image.src)
@@ -163,10 +194,12 @@ async function prepareSignature(){
  }
  strokes.push(tail)
  const reverse = new Set([0,2,10])
+ const lifts = new Set([0,1,3,4,11])
  const seconds = [.82,.43,.53,.23,.45,.36,.33,.34,.36,1.04,.33]
  let start = 0
  const pens = strokes.map((group,i)=>{
    const pen = {group, start, duration:seconds[i], direction:reverse.has(i)?-1:1, last:-1}
+   pen.timing = strokeTiming(group[3],reverse.has(i),lifts.has(i),lifts.has(i+1))
    start += seconds[i]
    for(const path of group){
      path.setAttribute('pathLength','1')
@@ -185,8 +218,7 @@ async function prepareSignature(){
      const progress = clamp((t-pen.start)/pen.duration)
      if(progress===pen.last) continue
      pen.last = progress
-     // Ease the pen lifts, keep the connected lowercase letters moving.
-     const ink = progress*.72 + smooth(progress)*.28
+     const ink = pen.timing(progress)
      for(const path of pen.group){
        path.style.visibility = progress ? 'visible':'hidden'
        path.style.strokeDashoffset = pen.direction*(1-ink)
