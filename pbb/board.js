@@ -63,7 +63,7 @@ const footer=document.querySelector('footer')
 const pager=document.querySelector('.pager')
 const prev=document.querySelector('#prev'),next=document.querySelector('#next')
 const count=pager.querySelector('output')
-const phone=matchMedia('(max-width:650px) and (min-height:540px)')
+const pageLayout=matchMedia("(min-height:540px)")
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const root=document.documentElement
 const initialPage=Number(location.hash.match(/^#page-(\d+)$/)?.[1]||1)-1
@@ -83,13 +83,15 @@ function updatePage(){
 function go(index,animate=true){
  if(!offsets.length)return
  const top=offsets[Math.max(0,Math.min(index,offsets.length-1))]
- window.scrollTo({top,behavior:animate&&!reduced.matches?'smooth':'instant'})
+ if(animate)return turns.jump(top)
+ window.scrollTo({top,behavior:"instant"})
  updatePage()
 }
 function refreshPages(keep=false){
+ turns.cancel()
  const anchor=keep?starts[page]:null
  const active=rows.filter(row=>!row.hidden)
- const paged=phone.matches && lookup.hidden && active.length>0
+ const paged=pageLayout.matches && lookup.hidden && active.length>0
  root.classList.toggle('paged',paged)
  offsets=[]
  if(!paged){
@@ -132,10 +134,13 @@ prev.onclick=()=>go(page-1)
 next.onclick=()=>go(page+1)
 document.querySelector('#methods').onclick=()=>dialog.showModal()
 dialog.addEventListener('click',e=>{if(e.clientY<dialog.getBoundingClientRect().top)dialog.close()})
+let turnY=null
+const turns=installTurns(list,()=>offsets,y=>{turnY=y;if(pathsReady)requestDraw()},updatePage)
+let pathsReady=false
 lookup.hidden=!search.value
 finder.setAttribute("aria-expanded",String(!lookup.hidden))
 render()
-if(phone.matches)go(initialPage,false)
+if(pageLayout.matches)go(initialPage,false)
 window.addEventListener('resize',()=>refreshPages(true))
 document.fonts.ready.then(()=>refreshPages(true))
 
@@ -146,7 +151,7 @@ function draw(){
  frame=0
  x+=(tx-x)*.12
  y+=(ty-y)*.12
- const phase=reduced.matches?0:Math.sin(scrollY/Math.max(innerHeight,1)*2.6)*1.2+x*.7
+ const phase=reduced.matches?0:Math.sin((turnY??scrollY)/Math.max(innerHeight,1)*2.6)*1.2+x*.7
  paths.forEach((path,i)=>{
   const band=Math.floor(i/7)-1.5,f=i%7/6-.5
   let d=''
@@ -169,4 +174,5 @@ window.addEventListener('pointermove',e=>{
  requestDraw()
 })
 document.documentElement.addEventListener('pointerleave',()=>{tx=ty=0;requestDraw()})
+pathsReady=true
 draw()

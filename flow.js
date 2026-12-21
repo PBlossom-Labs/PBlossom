@@ -7,7 +7,7 @@ dark.addEventListener('change',wake)
 $('.code').textContent=code
 const canvas=$('canvas'),g=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const state={u:0,v:0,x:0,dx:0,y:0,dy:0},target={u:0,x:0,y:0},parts=[...document.querySelectorAll('section')],labels=parts.map((_,i)=>i?String(i).padStart(2,'0')+' / '+String(parts.length-1).padStart(2,'0'):'')
-let paused=false,chapter=0,phase=0,prev=-1,scale=1,raf=0,last=0
+let turnPosition=null,paused=false,chapter=0,phase=0,prev=-1,scale=1,raf=0,last=0
 const clamp=t=>Math.min(1,Math.max(0,t)),mix=(a,b,t)=>a+(b-a)*t,smooth=t=>t*t*(3-2*t)
 const rows=Array.from({length:165},(_,i)=>{
 const j=Math.floor(i*4/165),q=i/164,k=i-Math.ceil(j*41.25),f=k/(Math.ceil((j+1)*41.25)-Math.ceil(j*41.25)-1)-.5
@@ -85,7 +85,7 @@ for(const {i,j,q,f,bit,band,strand} of rows){
 }
 }
 function sync(){
- let y=window.scrollY
+ let y=turnPosition??window.scrollY
  chapter=0
  for(let i=1;i<parts.length;i++)chapter+=clamp((y-parts[i-1].offsetTop)/(parts[i].offsetTop-parts[i-1].offsetTop))
  const n=Math.round(chapter)
@@ -851,3 +851,28 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('scroll',()=>{
   if(bar.classList.contains('expanded'))toggleContents(false)
 },{passive:true})
+
+function pageStops(){
+ const end=document.documentElement.scrollHeight-innerHeight
+ const result=[]
+ for(const part of parts){
+  const top=Math.min(end,part.offsetTop)
+  result.push(top)
+  // Keep the end of expanded content reachable on short screens.
+  const extra=part.offsetHeight-innerHeight
+  if(extra>16)result.push(Math.min(end,top+extra))
+ }
+ return [...result,end]
+}
+const turns=installTurns($('.story'),pageStops,y=>{turnPosition=y;sync()},top=>{
+ const section=parts.filter(p=>p.offsetTop<=top+2).at(-1)
+ history.replaceState(null,'',location.pathname+location.search+(section&&section!==parts[0]?'#'+section.id:''))
+})
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="#"]')
+ if(!link||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+ const section=link.hash?document.getElementById(link.hash.slice(1)):parts[0]
+ if(!parts.includes(section))return
+ event.preventDefault()
+ turns.jump(section.offsetTop)
+})
