@@ -122,7 +122,7 @@ ${preview}
  fs.writeFileSync(home,file.replace(/<section id="pbb"[\s\S]*?<\/section>/,section))
  const labels={combined:tr('综合得分','Overall'),meihua:tr('梅花易数','Meihua'),bazi:tr('八字','BaZi')}
  const tabs=Object.keys(labels).map(key=>`<button data-track="${key}" aria-controls="list-${key}" aria-pressed="${key==='combined'}">${labels[key]}</button>`).join('')
- const list=models=>models.map(local).map(m=>`<li class="model" data-top="${m.top}" data-search="${m.search}">
+ const list=models=>models.map(local).map(m=>`<li class="model" data-model="${m.id}" data-top="${m.top}" data-search="${m.search}">
 <span class="rank">${String(models.findIndex(x=>x.score===m.score)+1).padStart(2,"0")}</span>
 <span class="name">${m.fullName}<small>${m.brand}</small></span>
 <span class="trace" aria-hidden="true"><i style="width:${m.score}%"></i></span>
@@ -140,9 +140,9 @@ ${preview}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f2">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191a18">
 <title>${title} · PBlossom Bench</title><meta name="description" content="${intro}">
-<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=15">
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=16">
 <link rel="stylesheet" href="../assets/type.css?v=1">
-<script defer src="board.js?v=12"></script></head>
+<script defer src="board.js?v=13"></script></head>
 <body>
 <div class="mast"><header><a class="brand" href="../${en?'en.html':''}#pbb"><img src="../assets/logo.svg" width="34" height="34" alt="${tr('返回 PBlossom 介绍页','Back to PBlossom')}"></a>
 <nav><a class="lang" href="${en?'./':'en.html'}">${tr('EN','中文')}</a><a href="https://pblossom.art/">${tr('打开应用','Open app')}${arrow}</a></nav></header>

@@ -34,11 +34,38 @@ function render(){
   history.replaceState(null,'',url)
   lang.href = other + url.search + location.hash
 }
+// Each stroke passes through the exact score, with a short return on the right.
+const nib = document.createElementNS('http://www.w3.org/2000/svg','svg')
+nib.setAttribute('viewBox','-95 -20 113 40')
+nib.setAttribute('preserveAspectRatio','none')
+for (let j=0;j<5;j++){
+  const path=document.createElementNS(nib.namespaceURI,'path')
+  const h=5+j*5
+  path.setAttribute('d',`M-95 0 C-41 0 -8 -${h} 0 0 C5 ${h*.78} 11 0 18 0`)
+  nib.append(path)
+}
+for (const line of document.querySelectorAll('.trace i')) line.append(nib.cloneNode(true))
+
+function scoreLines(){
+  return [...document.querySelectorAll('.results ul:not([hidden]) .model:not([hidden]) .trace i')]
+}
 for (const tab of tracks) tab.onclick = () => {
   if (track===tab.dataset.track) return
+  // Sample the visible width so reversing a switch continues from the current frame.
+  const previous = new Map(scoreLines().map(line=>[
+    line.closest('.model').dataset.model,
+    100*line.getBoundingClientRect().width/line.parentElement.getBoundingClientRect().width
+  ]))
   track=tab.dataset.track
   render()
-  if (!reduced.matches) document.getElementById('list-'+track).animate(
+  if (reduced.matches) return
+  for (const line of scoreLines()){
+    const from=previous.get(line.closest('.model').dataset.model)
+    line.getAnimations().forEach(animation=>animation.cancel())
+    if (Number.isFinite(from)) line.animate([{width:from+'%'},{width:line.style.width}],
+      {duration:520,easing:'cubic-bezier(.22,.7,.2,1)'})
+  }
+  document.getElementById('list-'+track).animate(
     [{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],
     {duration:280,easing:'ease-out'})
 }
