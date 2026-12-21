@@ -1,35 +1,41 @@
 // Refresh with node _build/board.cjs <public report.json> after updating model metadata and methodology.
 const fs=require('node:fs'),assert=require('node:assert/strict')
 process.chdir(__dirname+'/..')
-// Append completed web runs with --web <merge-directory> [<merge-directory> ...].
+// Import three-paper runs with --api or --web <merge-directory> [<merge-directory> ...].
 const args=process.argv.slice(2),read=file=>JSON.parse(fs.readFileSync(file))
 const current=read('pbb/scores.json')
-const data=args.length&&args[0]!=='--web'?read(args.shift()):current
+const data=args.length&&!args[0].startsWith('--')?read(args.shift()):current
 const {processScores:s,version,analysis}=data
-if(version===current.version)data.webScores??=current.webScores
+if(version===current.version){
+ data.webScores??=current.webScores
+ if(current.apiScores)data.apiScores??=current.apiScores
+}
 if(args.length){
- assert(args.shift()==='--web'&&args.length&&version==='0.5')
- const web=data.webScores??={questionsPerPaper:20,papers:3,final:{}}
- assert.equal(web.questionsPerPaper*web.papers,s.questionsPerModel)
+ const mode=args.shift()
+ assert(['--web','--api'].includes(mode)&&args.length&&version==='0.5')
+ const cohort=data[mode==='--api'?'apiScores':'webScores']??={questionsPerPaper:20,papers:3,final:{}}
+ assert.equal(cohort.questionsPerPaper*cohort.papers,s.questionsPerModel)
  for(const dir of args){
   const report=read(dir+'/summary.json'),rows=read(dir+'/rows.json')
   assert(report.final&&report.retry===0&&report.tasks===report.paired&&report.disputes===report.ruled)
   for(const [key,score] of Object.entries(report.final)){
    if(key.startsWith('single/'))continue
+   if(mode==='--api')assert(report.tasks===s.questionsPerModel)
    const group=rows.filter(r=>r.system===key)
-   assert(group.length>0 && group.length<=s.questionsPerModel && group.length%web.questionsPerPaper===0)
+   assert(group.length>0 && group.length<=s.questionsPerModel && group.length%cohort.questionsPerPaper===0)
    assert.equal(new Set(group.map(r=>r.id)).size,group.length)
    assert(group.every(r=>/^5[ABC](0[1-9]|1[0-9]|20)$/.test(r.id)&&Number.isFinite(r.final)&&!r.info.pending&&!r.info.secondMissing))
    assert(Math.abs(group.reduce((n,r)=>n+r.final,0)/group.length-score)<=0.050001)
+   if(mode==='--api')assert.equal(group.length,s.questionsPerModel)
    if(group.length===s.questionsPerModel){
-    delete web.incomplete?.[key]
-    web.final[key]=score
+    delete cohort.incomplete?.[key]
+    cohort.final[key]=score
    }else{
-    assert(!(key in web.final))
+    assert(!(key in cohort.final))
     const missing=[...'ABC'].filter(letter=>!group.some(r=>r.id[1]===letter))
-    assert.equal(group.length+missing.length*web.questionsPerPaper,s.questionsPerModel)
-    web.incomplete??={}
-    web.incomplete[key]={answered:group.length,missing}
+    assert.equal(group.length+missing.length*cohort.questionsPerPaper,s.questionsPerModel)
+    cohort.incomplete??={}
+    cohort.incomplete[key]={answered:group.length,missing}
    }
   }
  }
@@ -38,6 +44,7 @@ const meta={
  astra:['OpenAI','Astra 6.3','gpt-6.3-astra'],
  sol:['OpenAI','Sol 6.2','gpt-6.2-sol'],
  terra:['OpenAI','Terra 6.1','gpt-6.1-terra'],
+ pro:['DeepSeek','DeepSeek V4-Pro-0813','deepseek-v4-pro'],
  flash:['DeepSeek','DeepSeek V4.1-Flash-1214','deepseek-flash'],
  on:['DeepSeek','DeepSeek 深度思考','deepseek-on','DeepSeek DeepThink'],
  off:['DeepSeek','DeepSeek 普通','deepseek-off','DeepSeek Standard'],
@@ -45,17 +52,18 @@ const meta={
  normal:['豆包','豆包 快速','doubao-normal','Doubao Fast','Doubao'],
  expert:['豆包','豆包 专家','doubao-expert','Doubao Expert','Doubao']
 }
-for(const [key,entry] of Object.entries(data.webScores?.incomplete||{})){
- assert(!(key in data.webScores.final))
+for(const [key,entry] of Object.entries({...data.webScores?.incomplete,...data.apiScores?.incomplete})){
+ assert(!Object.hasOwn(data.webScores?.final||{},key)&&!Object.hasOwn(data.apiScores?.final||{},key))
  delete entry.score
 }
 const seen=new Set()
-const web=data.webScores?.final||{}
-const models=Object.entries({...s.final,...web}).sort((a,b)=>b[1]-a[1]).map(([key,score])=>{
+const web=data.webScores?.final||{},api=data.apiScores?.final||{}
+for(const key of Object.keys(api))assert(!(key in web)&&!(key in s.final))
+const models=Object.entries({...s.final,...web,...api}).sort((a,b)=>b[1]-a[1]).map(([key,score])=>{
  const [brand,name,id,nameEn=name,brandEn=brand]=meta[key],top=!seen.has(brand)
  seen.add(brand)
  assert(Number.isFinite(score)&&score>=0&&score<=100)
- if(key in web){
+ if(key in web||key in api){
   assert(!(key in s.final))
  }else{
   const auto=data.automated[key]
@@ -98,7 +106,7 @@ ${preview}
 <span class="name">${m.name.startsWith(m.brand)?m.name:m.brand+" "+m.name}</span>
 <span class="trace" aria-hidden="true"><i style="width:${m.score}%"></i></span>
 <span class="score">${m.score}</span></li>`).join('\n')
-  const partial=Object.entries(data.webScores?.incomplete||{}).map(([k,r])=>{
+  const partial=Object.entries({...data.webScores?.incomplete,...data.apiScores?.incomplete}).map(([k,r])=>{
   const [,name,,eng=name]=meta[k]
   return '<p>'+tr(name+' · 已答 '+r.answered+' 题。缺 '+r.missing.join('、')+' 卷，未参与排名。',eng+' · '+r.answered+' answers. Missing '+r.missing.join(', ')+', excluded from ranking.')+'</p>'
  }).join('')

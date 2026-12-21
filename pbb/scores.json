@@ -583,5 +583,12 @@
       "expert": 64.3
     },
     "incomplete": {}
+  },
+  "apiScores": {
+    "questionsPerPaper": 20,
+    "papers": 3,
+    "final": {
+      "pro": 70.9
+    }
   }
 }
