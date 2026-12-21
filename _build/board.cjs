@@ -132,7 +132,7 @@ ${preview}
   const [,name,,eng=name]=meta[k]
   return '<p>'+tr(name+' · 已答 '+r.answered+' 题。缺 '+r.missing.join('、')+' 卷，未参与排名。',eng+' · '+r.answered+' answers. Missing '+r.missing.join(', ')+', excluded from ranking.')+'</p>'
  }).join('')
- const report='https://github.com/WJSGZZ/pbbench/blob/main/reports/combined.md'
+ const report='https://github.com/PBlossom-Labs/pbbench/blob/main/reports/combined.md'
  const html=`<!doctype html>
 <html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
