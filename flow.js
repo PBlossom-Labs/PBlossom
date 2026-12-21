@@ -129,6 +129,78 @@ function fit(){
  canvas.width=Math.round(canvas.clientWidth*d);canvas.height=Math.round(canvas.clientHeight*d)
  scale=Math.min(canvas.width/820,canvas.height/730);sync()
 }
+
+// The hero and the static closing signature share one master drawing.
+let writeSignature = () => {}
+async function prepareSignature(){
+ const image = $('.hero .wordmark')
+ const response = await fetch(image.src)
+ if(!response.ok) return
+ const doc = new DOMParser().parseFromString(await response.text(),'image/svg+xml')
+ const drawing = doc.querySelector('g.script')
+ if(!drawing || drawing.querySelectorAll('path').length !== 70) return
+ const svg = document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.setAttribute('viewBox',doc.documentElement.getAttribute('viewBox'))
+ svg.setAttribute('role','img')
+ svg.setAttribute('aria-label',image.alt)
+ svg.classList.add('wordmark')
+ svg.append(document.importNode(drawing,true))
+
+ // Each pen stroke has seven strands. Follow the P into the B, then leave
+ // the last part of the B's flourish for the returning tail of the m.
+ const paths = [...svg.querySelectorAll('path')]
+ const strokes = []
+ for(let i=0;i<paths.length;i+=7) strokes.push(paths.slice(i,i+7))
+ const tail = []
+ for(const path of strokes[3]){
+   const [stem,returning] = path.getAttribute('d').split('148 154')
+   if(!returning) return
+   const end = path.cloneNode()
+   end.setAttribute('d','M148 154'+returning)
+   path.setAttribute('d',stem+'148 154')
+   path.after(end)
+   tail.push(end)
+ }
+ strokes.push(tail)
+ const reverse = new Set([0,2,10])
+ const seconds = [.82,.43,.53,.23,.45,.36,.33,.34,.36,1.04,.33]
+ let start = 0
+ const pens = strokes.map((group,i)=>{
+   const pen = {group, start, duration:seconds[i], direction:reverse.has(i)?-1:1, last:-1}
+   start += seconds[i]
+   for(const path of group){
+     path.setAttribute('pathLength','1')
+     path.style.strokeDasharray='1 1'
+   }
+   return pen
+ })
+ const hold = 3.6, fade = .65, cycle = start+hold+fade
+ let time = paused ? start : 0, visible = true
+ const observer = new IntersectionObserver(([entry])=>{visible=entry.isIntersecting})
+ writeSignature = dt=>{
+   if(!visible && !reduce.matches) return
+   if(!paused && !reduce.matches) time = (time+dt)%cycle
+   const t = reduce.matches ? start : time
+   for(const pen of pens){
+     const progress = clamp((t-pen.start)/pen.duration)
+     if(progress===pen.last) continue
+     pen.last = progress
+     // Ease the pen lifts, keep the connected lowercase letters moving.
+     const ink = progress*.72 + smooth(progress)*.28
+     for(const path of pen.group){
+       path.style.visibility = progress ? 'visible':'hidden'
+       path.style.strokeDashoffset = pen.direction*(1-ink)
+     }
+   }
+   const opacity = String(1-smooth(clamp((t-start-hold)/fade)))
+   if(svg.style.opacity!==opacity) svg.style.opacity=opacity
+ }
+ writeSignature(0)
+ image.replaceWith(svg)
+ observer.observe(svg)
+}
+prepareSignature().catch(()=>{/* Leave the original image in place if SVG loading fails. */})
+
 function frame(now){
  raf=0;let dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now
  let moving=false
@@ -138,6 +210,7 @@ function frame(now){
  if(reduce.matches||Math.abs(state[k]-target[k])+Math.abs(state[v])<.0001){state[k]=target[k];state[v]=0}else moving=true
  }
  if(!reduce.matches)phase+=paused?0:dt*.46
+ writeSignature(dt)
  draw()
  if(!reduce.matches&&(moving||!paused))raf=requestAnimationFrame(frame)
 }

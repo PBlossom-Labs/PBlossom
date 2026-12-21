@@ -327,3 +327,15 @@ html[data-page="home"]::-webkit-scrollbar{display:none}
  #pbc .actions{column-gap:clamp(8px,3.4vw,18px)}
  #pbc .actions a{white-space:nowrap}
 }
+.hero svg.wordmark{aspect-ratio:908/305;overflow:hidden}
+.hero .wordmark .ink{stroke:#24231f}
+.hero .wordmark .initial{stroke:#da7756}
+@media(prefers-color-scheme:dark){
+ .hero .wordmark .ink{stroke:#efeee7}
+ .hero .wordmark .initial{stroke:#ed8969}
+}
+@media(max-width:480px){.hero .wordmark .script{stroke-width:1.4}}
+@media(prefers-reduced-motion:no-preference){
+ .hero img.wordmark{animation:signature-fallback 1s step-end}
+ @keyframes signature-fallback{from{opacity:0}to{opacity:1}}
+}
