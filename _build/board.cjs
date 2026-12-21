@@ -86,7 +86,12 @@ function ribbon(){
 for (const en of [false,true]){
  const tr=(zh,eng)=>en?eng:zh,home=en?'en.html':'index.html',lang=tr('zh-CN','en')
  const file=fs.readFileSync(home,'utf8')
- const local=m=>({...m,brand:tr(m.brand,m.brandEn),name:tr(m.name,m.nameEn),search:[m.name,m.nameEn,m.brand,m.brandEn,m.id].join(" ")})
+ const local=m=>{
+  const name=tr(m.name,m.nameEn)
+  const fullName=m.id.startsWith('gpt-') ? name.replace(/^(\w+) ([\d.]+)$/, 'GPT-$2 $1') : name
+  const search=[...new Set([fullName,m.name,m.nameEn,m.brand,m.brandEn,m.id])].join(' ')
+  return {...m,brand:tr(m.brand,m.brandEn),name,fullName,search}
+ }
  const preview=leaders.slice(0,3).map(local).map(m=>`  <tr><th scope="row">${m.brand}<small>${m.name.replace(m.brand+' ','')}</small></th><td>${m.score}</td></tr>`).join('\n')
  const title=tr('模型榜单','Leaderboard')
  const caption=tr('每家最高分 · 满分 100','Best per provider · Out of 100')
@@ -103,7 +108,7 @@ ${preview}
 </article></section>`
  fs.writeFileSync(home,file.replace(/<section id="pbb"[\s\S]*?<\/section>/,section))
  const rows=models.map(local).map(m=>`<li class="model" data-top="${m.top}" data-search="${m.search}">
-<span class="name">${m.name.replace(m.brand+' ','')}<small>${m.brand}</small></span>
+<span class="name">${m.fullName}<small>${m.brand}</small></span>
 <span class="trace" aria-hidden="true"><i style="width:${m.score}%"></i></span>
 <span class="score">${m.score}</span></li>`).join('\n')
   const partial=Object.entries({...data.webScores?.incomplete,...data.apiScores?.incomplete}).map(([k,r])=>{
