@@ -120,8 +120,8 @@ ${preview}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f2">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191a18">
 <title>${title} · PBlossom Bench</title><meta name="description" content="${intro}">
-<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=9">
-<script defer src="turn.js?v=2"></script><script defer src="board.js?v=9"></script></head>
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=10">
+<script defer src="board.js?v=10"></script></head>
 <body>
 <div class="mast"><header><a class="brand" href="../${en?'en.html':''}#pbb"><img src="../assets/logo.svg" width="34" height="34" alt="">PBlossom</a>
 <nav><a class="lang" href="${en?'./':'en.html'}">${tr('EN','中文')}</a><a href="https://pblossom.art/">${tr('打开应用','Open app')}${arrow}</a></nav></header>
@@ -138,17 +138,10 @@ ${preview}
 <ul aria-label="${tr('模型得分，满分 100','Model scores out of 100')}">${rows}</ul>
 <p id="empty" role="status" hidden>${tr('没有找到相关模型。','No matching models.')}</p>
 </div>
-<div class="pager">
-<button id="methods" aria-haspopup="dialog">${tr('评分说明','Scoring')}</button>
-<div><button id="prev" aria-label="${tr('上一页','Previous page')}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11l7-7 7 7M10 4v13"/></svg></button>
-<output aria-live="polite"></output>
-<button id="next" aria-label="${tr('下一页','Next page')}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9l7 7 7-7M10 16V3"/></svg></button></div>
-</div>
 <div class="note" id="method">${partial}<p>${tr('每组 '+s.questionsPerModel+' 题，由两位 AI 独立盲评。分数衡量解读与 PBB 标准的一致程度，不代表预测准确率。不同作答方式可能影响得分。','Two AI judges independently scored '+s.questionsPerModel+' answers per model against the PBB rubric. Scores do not measure predictive accuracy. Test format may affect scores.')}</p>
 <a href="${report}">${tr('测试方法与报告','Methods and results')}${arrow}</a></div>
 </section>
 </main><footer><a href="../${en?'en.html':''}#pbb">${tr('返回介绍页','Back to PBlossom')}</a><a href="scores.json" download>${tr('下载数据','Download data')}${arrow}</a></footer>
-<dialog aria-labelledby="detailsTitle"><div class="dialog-head"><h2 id="detailsTitle">${tr('评分说明','Scoring')}</h2><form method="dialog"><button aria-label="${tr('关闭','Close')}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M4 16L16 4"/></svg></button></form></div></dialog>
 </body></html>\n`
  fs.writeFileSync('pbb/'+home,html)
 }
