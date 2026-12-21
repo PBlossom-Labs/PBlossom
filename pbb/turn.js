@@ -32,7 +32,7 @@ window.installTurns = function(content, stops, paint, settle){
    const alpha=before?opacity*(1-t/.4):1-((1-t)/.6)**2
    content.style.opacity=alpha
    content.style.translate='0 '+(dir*(before?-1:1)*(1-alpha)*13)+'px'
-   paint(position)
+   paint(position,from,top)
    if(t<1)frame=requestAnimationFrame(tick)
    else cancel()
   }

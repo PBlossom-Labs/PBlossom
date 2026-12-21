@@ -6,8 +6,8 @@ dark.addEventListener('change',wake)
 
 $('.code').textContent=code
 const canvas=$('canvas'),g=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
-const state={u:0,v:0,x:0,dx:0,y:0,dy:0},target={u:0,x:0,y:0},parts=[...document.querySelectorAll('section')],labels=parts.map((_,i)=>i?String(i).padStart(2,'0')+' / '+String(parts.length-1).padStart(2,'0'):'')
-let turnPosition=null,paused=false,chapter=0,phase=0,prev=-1,scale=1,raf=0,last=0
+const state={u:0,v:0,x:0,dx:0,y:0,dy:0},target={u:0,x:0,y:0},parts=[...document.querySelectorAll('.story > section, #end')],labels=parts.map((_,i)=>i&&i<parts.length-1?String(i).padStart(2,'0')+' / '+String(parts.length-2).padStart(2,'0'):'')
+let returnProgress=null,turnPosition=null,paused=false,chapter=0,phase=0,prev=-1,scale=1,raf=0,last=0
 const clamp=t=>Math.min(1,Math.max(0,t)),mix=(a,b,t)=>a+(b-a)*t,smooth=t=>t*t*(3-2*t)
 const rows=Array.from({length:165},(_,i)=>{
 const j=Math.floor(i*4/165),q=i/164,k=i-Math.ceil(j*41.25),f=k/(Math.ceil((j+1)*41.25)-Math.ceil(j*41.25)-1)-.5
@@ -17,7 +17,7 @@ return {j,q,f,i,bit,band,strand:(i-lo)/(hi-lo-1)-.5}})
 function draw(){
 g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,canvas.width,canvas.height)
 g.setTransform(scale,0,0,scale,canvas.width/2+scale*22*state.x,canvas.height/2+scale*19*state.y)
-const order=[0,1,5,2,3,4,6],idx=Math.floor(chapter),a=order[idx],b=order[Math.min(order.length-1,idx+1)],thin=canvas.clientWidth<510
+const order=[0,1,5,2,3,4,6,7,0],idx=Math.floor(chapter),a=order[idx],b=order[Math.min(order.length-1,idx+1)],thin=canvas.clientWidth<510
 g.globalAlpha=1;const wind=sin(phase)*.44+state.x*.61
 let X,Y
 for(const {i,j,q,f,bit,band,strand} of rows){
@@ -35,6 +35,10 @@ for(const {i,j,q,f,bit,band,strand} of rows){
   }else if(n===1){
    const z=i*2*PI/165-PI/2,rad=137+26*cos(z*2+wind)+s*(120+36*sin(z*3-wind)+(i%5===0?20:0))
    X=rad*cos(z);Y=rad*sin(z)
+  }else if(n===7){
+   const z=2*PI*s+wind*.24,u=q-.5
+   const radius=210+u*113+32*sin(z*2+u*4+wind)+18*cos(z*3-wind)
+   X=radius*cos(z);Y=radius*sin(z)
   }else if(n===6){
    // Four strands fan out from a common baseline.
    const span=sin(PI*s),bend=sin(2*PI*s+wind*.8)
@@ -58,12 +62,12 @@ for(const {i,j,q,f,bit,band,strand} of rows){
  }
  function width(n){return n===5?1.14:n===0?.91:n===1?1.18:n===2?bit?1.6:.78:n===3?.74:.86}
 
- function weight(n){return n===6?+(i%(thin?5:4)===0):n===5?+((i-82)%(thin?8:6)===0):n===2||n===1?1:n===0?+(i%(thin?4:2)===0):n===3?i%(thin?5:3)===0?1:0: i%(thin?3:2)===0?1:0}
+ function weight(n){return n===7?+(i%(thin?8:6)===0): n===6?+(i%(thin?5:4)===0):n===5?+((i-82)%(thin?8:6)===0):n===2||n===1?1:n===0?+(i%(thin?4:2)===0):n===3?i%(thin?5:3)===0?1:0: i%(thin?3:2)===0?1:0}
  const alpha=mix(weight(a),weight(b),t)
  if(!alpha)continue
  g.globalAlpha=alpha
  g.lineWidth=mix(width(a),width(b),t)*(thin?1.7:1.23)
- function tint(n){return n===6?+(j===1):n===5?+(i===82):n===0?+(band===3):n===1?+(i<3||i>161):n===2?+(i<15||i>=135):n===3?+(Math.abs(i-82)<6):+ink}
+ function tint(n){return n===7?+(i===72||i===80): n===6?+(j===1):n===5?+(i===82):n===0?+(band===3):n===1?+(i<3||i>161):n===2?+(i<15||i>=135):n===3?+(Math.abs(i-82)<6):+ink}
  const c=mix(tint(a),tint(b),t)
  g.strokeStyle=dark.matches
    ? c===1?'#ef8969':c===0?'#f1eee6':`rgb(${241-2*c},${238-101*c},${230-125*c})`
@@ -88,10 +92,11 @@ function sync(){
  let y=turnPosition??window.scrollY
  chapter=0
  for(let i=1;i<parts.length;i++)chapter+=clamp((y-parts[i-1].offsetTop)/(parts[i].offsetTop-parts[i-1].offsetTop))
- const n=Math.round(chapter)
+ if(returnProgress!=null)chapter=parts.length-1+returnProgress
+ const n=Math.round(chapter)%parts.length
  if(reduce.matches)chapter=n
  if(n!==prev){
- prev=n;$('.language').hash=n>0?parts[n].id:'';$("#swap").hidden=n!==0;canvas.style.cursor=n===0?"pointer":"default";$('#legend').hidden=n===0;$('#legend').textContent=labels[n]
+ prev=n;$('.language').hash=n>0?parts[n].id:'';$("#swap").hidden=n!==0;canvas.style.cursor=n===0?"pointer":"default";$('#legend').hidden=!labels[n];$('#legend').textContent=labels[n]
  document.querySelectorAll('header nav a').forEach((e,i)=>{if(e.hash==='#'+parts[n].id)e.setAttribute('aria-current','location');else e.removeAttribute('aria-current')})
 
  }
@@ -862,9 +867,13 @@ function pageStops(){
   const extra=part.offsetHeight-innerHeight
   if(extra>16)result.push(Math.min(end,top+extra))
  }
- return [...result,end]
+ return [...new Set([...result,end])]
 }
-const turns=installTurns($('.story'),pageStops,y=>{turnPosition=y;sync()},top=>{
+const turns=installTurns($('.story'),pageStops,(y,from,to)=>{
+ turnPosition=y
+ returnProgress=to===0&&from>=parts.at(-1).offsetTop-1?1-y/from:null
+ sync()
+},top=>{
  const section=parts.filter(p=>p.offsetTop<=top+2).at(-1)
  history.replaceState(null,'',location.pathname+location.search+(section&&section!==parts[0]?'#'+section.id:''))
 })
