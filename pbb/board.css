@@ -32,16 +32,16 @@ ul{margin:0;padding:0;list-style:none}
 .name{font-size:clamp(17px,1.8vw,23px);letter-spacing:-.03em}
 .name small{display:block;margin-top:3px;color:var(--muted);font-size:13px;line-height:1.4;letter-spacing:.015em}
 .trace{position:relative;height:1px;background:var(--rule);min-width:0}
-.trace svg{position:absolute;left:100%;translate:-84.070796% 0;top:-20px;width:min(118.94737%,113px);height:40px;stroke:var(--ink);stroke-width:.8;pointer-events:none;transform-origin:84.070796% 50%}
+.trace svg{position:absolute;left:100%;translate:-84.070796% 0;top:-19.5px;width:min(118.94737%,113px);height:40px;stroke:var(--ink);stroke-width:.8;pointer-events:none;transform-origin:84.070796% 50%}
 .trace path:last-child{stroke:var(--red);stroke-width:1.15}
-.trace i:has(svg){background:linear-gradient(to right,var(--muted) max(0px,100% - 95px),transparent max(0px,100% - 95px))}
+.trace i:has(svg){background:linear-gradient(to right,var(--red) max(0px,100% - 95px),transparent max(0px,100% - 95px))}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .trace svg{transition:transform .48s cubic-bezier(.22,.7,.2,1)}
  .model:hover .trace svg{transform:scaleY(1.25)}
- .model:hover .trace path:last-child{animation:ink-flow .76s ease-out}
- @keyframes ink-flow{from{stroke-dasharray:130;stroke-dashoffset:130}to{stroke-dasharray:130;stroke-dashoffset:0}}
+ .trace path:last-child{transition:stroke-width .48s ease}
+ .model:hover .trace path:last-child{stroke-width:1.45}
 }
-.trace i{position:relative;display:block;height:1px;background:color-mix(in srgb,var(--ink) 62%,var(--paper))}
+.trace i{position:relative;display:block;height:1px;background:var(--red)}
 .trace i:after{content:'';position:absolute;right:-2px;top:-2px;background:var(--red);border-radius:50%;width:5px;height:5px}
 .score{text-align:right;font-size:clamp(31px,3.5vw,46px);font-variant-numeric:lining-nums tabular-nums}
 #empty{padding:32px 0;color:var(--muted)}

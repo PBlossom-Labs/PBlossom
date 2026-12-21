@@ -112,7 +112,7 @@ for (const en of [false,true]){
  const section=`<section id="pbb" class="part">
 <article>
 <div class="eyebrow">06</div>
-<h2>PBB <small>v${version}</small></h2>
+<h2>PBB <span class="long-name">PBlossom Bench</span> <small>v${version}</small></h2>
 <p>${intro}</p>
 <table><caption>${caption}</caption>
 ${preview}
@@ -140,7 +140,7 @@ ${preview}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f2">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191a18">
 <title>${title} · PBlossom Bench</title><meta name="description" content="${intro}">
-<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=16">
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=17">
 <link rel="stylesheet" href="../assets/type.css?v=1">
 <script defer src="board.js?v=13"></script></head>
 <body>
