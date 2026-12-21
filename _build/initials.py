@@ -1,5 +1,6 @@
 """Build the PBCode and PBBench display lettering with fontTools and Brotli."""
 from pathlib import Path
+from fontTools.agl import toUnicode
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.t2CharStringPen import T2CharStringPen
@@ -68,38 +69,48 @@ letters = {
         M169 494 C203 535 245 608 252 655
         C264 753 169 772 169 552 Z'''),
 }
-font = FontBuilder(1000, isTTF=False)
-font.setupGlyphOrder(list(letters))
-font.setupCharacterMap({ord(c): c for c in letters if len(c) == 1})
-glyphs, metrics = {}, {}
-for name, (width, outline) in letters.items():
-    pen = T2CharStringPen(width, None)
-    parse_path(outline, TransformPen(pen, (1, 0, .177, 1, 0, 0)))
-    glyphs[name] = pen.getCharString()
-    metrics[name] = (width, 0)
-font.setupCFF('PB-Initials', {'FullName': 'PB Initials', 'FamilyName': 'PB Initials'}, glyphs, {})
-for name, glyph in glyphs.items():
-    bounds = glyph.calcBounds(None)
-    metrics[name] = (letters[name][0], round(bounds[0]) if bounds else 0)
-font.setupHorizontalMetrics(metrics)
-font.setupHorizontalHeader(ascent=850, descent=-150)
-font.setupNameTable(dict(familyName='PB Initials', styleName='Regular', fullName='PB Initials', psName='PB-Initials'))
-font.setupOS2(sTypoAscender=850, sTypoDescender=-150, usWinAscent=850, usWinDescent=150, sCapHeight=705)
-font.setupPost()
-# Optical spacing for the two names, including the paired capitals in PBBench.
-addOpenTypeFeaturesFromString(font.font, """
-feature kern {
-    pos P B -48;
-    pos B B -24;
-    pos B C -25;
-    pos C o -68;
-    pos B e -25;
-    pos o d -20;
-    pos d e -10;
-    pos e n -8;
-    pos n c -13;
-    pos c h -22;
-} kern;
-""")
-font.font.flavor = 'woff2'
-font.save(Path(__file__).resolve().parents[1] / 'assets/fonts/pb-initials.woff2')
+
+def build(letters, *, display=False, extra_kern=""):
+    family = "PB Display" if display else "PB Initials"
+    ps_name = "PBDisplay-Regular" if display else "PB-Initials"
+    descent = 230 if display else 150
+    font = FontBuilder(1000, isTTF=False)
+    font.setupGlyphOrder(list(letters))
+    font.setupCharacterMap({ord(toUnicode(c)):c for c in letters if c!=".notdef"})
+    glyphs, metrics = {}, {}
+    for name, (width, outline) in letters.items():
+        pen = T2CharStringPen(width, None)
+        parse_path(outline, TransformPen(pen, (1, 0, .177, 1, 0, 0)))
+        glyphs[name] = pen.getCharString()
+        metrics[name] = (width, 0)
+    font.setupCFF(ps_name, {'FullName': family, 'FamilyName': family}, glyphs, {})
+    for name, glyph in glyphs.items():
+        bounds = glyph.calcBounds(None)
+        metrics[name] = (letters[name][0], round(bounds[0]) if bounds else 0)
+    font.setupHorizontalMetrics(metrics)
+    font.setupHorizontalHeader(ascent=850, descent=-descent)
+    font.setupNameTable(dict(familyName=family, styleName='Regular', fullName=family, psName=ps_name))
+    font.setupOS2(sTypoAscender=850, sTypoDescender=-descent, usWinAscent=850, usWinDescent=descent, sCapHeight=705, sxHeight=460)
+    font.setupPost(italicAngle=-10 if display else 0)
+    # Optical spacing for the two names, including the paired capitals in PBBench.
+    addOpenTypeFeaturesFromString(font.font, """
+    feature kern {
+        pos P B -48;
+        pos B B -24;
+        pos B C -25;
+        pos C o -68;
+        pos B e -25;
+        pos o d -20;
+        pos d e -10;
+        pos e n -8;
+        pos n c -13;
+        pos c h -22;
+    """ + extra_kern + """
+    } kern;
+    """)
+    return font
+
+if __name__ == "__main__":
+    font = build(letters)
+    font.font.flavor = 'woff2'
+    font.save(Path(__file__).resolve().parents[1] / 'assets/fonts/pb-initials.woff2')
