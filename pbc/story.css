@@ -1,4 +1,4 @@
-@font-face{font-family:Story;src:url(story-sc.woff2?v=2) format('woff2');font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
+@font-face{font-family:Story;src:url(story-sc.woff2?v=4) format('woff2');font-display:swap;unicode-range:U+3000-9FFF,U+FF00-FFEF}
 :root{color-scheme:light dark;--paper:#faf9f5;--ink:#24241f;--red:#b44026;--rule:#d9d6cb;--book:Newsreader,Story,'Songti SC',serif}
 @media(prefers-color-scheme:dark){:root{--paper:#191a18;--ink:#eeeae1;--red:#ef8969;--rule:#50514b}}
 body{margin:0;background:var(--paper);color:var(--ink)}
@@ -32,4 +32,3 @@ figcaption a{font:14px var(--text);justify-content:center}
  #thread path:nth-child(17){stroke-width:1}
 }
 @media(prefers-reduced-motion:reduce){.external g{transition:none}}
-a.example{display:inline;color:var(--red);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
