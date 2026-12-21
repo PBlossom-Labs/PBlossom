@@ -38,9 +38,9 @@ const meta={
  astra:['OpenAI','Astra 6.3','gpt-6.3-astra'],
  sol:['OpenAI','Sol 6.2','gpt-6.2-sol'],
  terra:['OpenAI','Terra 6.1','gpt-6.1-terra'],
- flash:['DeepSeek','DeepSeek Flash','deepseek-flash'],
- on:['DeepSeek','DeepSeek 深度思考开','deepseek-on','DeepSeek Thinking on'],
- off:['DeepSeek','DeepSeek 深度思考关','deepseek-off','DeepSeek Thinking off'],
+ flash:['DeepSeek','DeepSeek V4.1-Flash-1214','deepseek-flash'],
+ on:['DeepSeek','DeepSeek 深度思考','deepseek-on','DeepSeek DeepThink'],
+ off:['DeepSeek','DeepSeek 普通','deepseek-off','DeepSeek Standard'],
  m4:['MiniMax','MiniMax M4 High','minimax-m4-high'],
  normal:['豆包','豆包 快速','doubao-normal','Doubao Fast','Doubao'],
  expert:['豆包','豆包 专家','doubao-expert','Doubao Expert','Doubao']
