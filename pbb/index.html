@@ -4,15 +4,15 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f2">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191a18">
-<title>模型榜单 · PBlossom Bench</title><meta name="description" content="60 道梅花易数题，看不同 AI 如何解读同一张盘。">
-<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=14">
+<title>模型榜单 · PBlossom Bench</title><meta name="description" content="梅花易数与八字各 60 题，比较不同 AI 的解读。">
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=15">
 <link rel="stylesheet" href="../assets/type.css?v=1">
-<script defer src="board.js?v=11"></script></head>
+<script defer src="board.js?v=12"></script></head>
 <body>
 <div class="mast"><header><a class="brand" href="../#pbb"><img src="../assets/logo.svg" width="34" height="34" alt="返回 PBlossom 介绍页"></a>
 <nav><a class="lang" href="en.html">EN</a><a href="https://pblossom.art/">打开应用<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></nav></header>
 <div class="heading">
-<section class="intro"><div><div class="kicker">PBlossom Bench / v0.5</div><h1>模型榜单</h1><p>梅花易数</p></div><svg class="ribbon" aria-hidden="true" viewBox="0 0 720 240"><g transform="translate(0 42) scale(1 .65)"><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/></g></svg></section>
+<section class="intro"><div><div class="kicker">PBlossom Bench / v0.5</div><h1>模型榜单</h1><div class="tracks" role="group" aria-label="评测项目"><button data-track="combined" aria-controls="list-combined" aria-pressed="true">综合得分</button><button data-track="meihua" aria-controls="list-meihua" aria-pressed="false">梅花易数</button><button data-track="bazi" aria-controls="list-bazi" aria-pressed="false">八字</button></div></div><svg class="ribbon" aria-hidden="true" viewBox="0 0 720 240"><g transform="translate(0 42) scale(1 .65)"><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/></g></svg></section>
 
 <div class="controls"><div role="group" aria-label="显示范围"><button id="best" aria-pressed="false">每家最高分</button><button id="all" aria-pressed="true">全部模型</button></div>
 <button class="find" aria-controls="lookup" aria-expanded="false" aria-label="搜索模型"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg></button></div>
@@ -20,7 +20,52 @@
 </div></div>
 <main><section id="board" aria-label="模型榜单">
 <div class="results">
-<ul aria-label="模型得分，满分 100"><li class="model" data-top="true" data-search="GPT-6.3 Astra Astra 6.3 OpenAI gpt-6.3-astra">
+<ul id="list-combined" aria-label="综合得分"><li class="model" data-top="true" data-search="GPT-6.3 Astra Astra 6.3 OpenAI gpt-6.3-astra">
+<span class="rank">01</span>
+<span class="name">GPT-6.3 Astra<small>OpenAI</small></span>
+<span class="trace" aria-hidden="true"><i style="width:92.45%"></i></span>
+<span class="score">92.45</span></li>
+<li class="model" data-top="false" data-search="GPT-6.2 Sol Sol 6.2 OpenAI gpt-6.2-sol">
+<span class="rank">02</span>
+<span class="name">GPT-6.2 Sol<small>OpenAI</small></span>
+<span class="trace" aria-hidden="true"><i style="width:89.65%"></i></span>
+<span class="score">89.65</span></li>
+<li class="model" data-top="true" data-search="DeepSeek V4.1-Flash-1214 DeepSeek deepseek-flash">
+<span class="rank">03</span>
+<span class="name">DeepSeek V4.1-Flash-1214<small>DeepSeek</small></span>
+<span class="trace" aria-hidden="true"><i style="width:83.80%"></i></span>
+<span class="score">83.80</span></li>
+<li class="model" data-top="false" data-search="GPT-6.1 Terra Terra 6.1 OpenAI gpt-6.1-terra">
+<span class="rank">04</span>
+<span class="name">GPT-6.1 Terra<small>OpenAI</small></span>
+<span class="trace" aria-hidden="true"><i style="width:82.35%"></i></span>
+<span class="score">82.35</span></li>
+<li class="model" data-top="false" data-search="DeepSeek 深度思考 DeepSeek DeepThink DeepSeek deepseek-on">
+<span class="rank">05</span>
+<span class="name">DeepSeek 深度思考<small>DeepSeek</small></span>
+<span class="trace" aria-hidden="true"><i style="width:78.10%"></i></span>
+<span class="score">78.10</span></li>
+<li class="model" data-top="false" data-search="DeepSeek V4-Pro-0813 DeepSeek deepseek-v4-pro">
+<span class="rank">06</span>
+<span class="name">DeepSeek V4-Pro-0813<small>DeepSeek</small></span>
+<span class="trace" aria-hidden="true"><i style="width:73.00%"></i></span>
+<span class="score">73.00</span></li>
+<li class="model" data-top="true" data-search="豆包 专家 Doubao Expert 字节跳动 ByteDance doubao-expert">
+<span class="rank">07</span>
+<span class="name">豆包 专家<small>字节跳动</small></span>
+<span class="trace" aria-hidden="true"><i style="width:70.15%"></i></span>
+<span class="score">70.15</span></li>
+<li class="model" data-top="false" data-search="DeepSeek 普通 DeepSeek Standard DeepSeek deepseek-off">
+<span class="rank">08</span>
+<span class="name">DeepSeek 普通<small>DeepSeek</small></span>
+<span class="trace" aria-hidden="true"><i style="width:53.55%"></i></span>
+<span class="score">53.55</span></li>
+<li class="model" data-top="false" data-search="豆包 快速 Doubao Fast 字节跳动 ByteDance doubao-normal">
+<span class="rank">09</span>
+<span class="name">豆包 快速<small>字节跳动</small></span>
+<span class="trace" aria-hidden="true"><i style="width:40.75%"></i></span>
+<span class="score">40.75</span></li></ul>
+<ul id="list-meihua" aria-label="梅花易数" hidden><li class="model" data-top="true" data-search="GPT-6.3 Astra Astra 6.3 OpenAI gpt-6.3-astra">
 <span class="rank">01</span>
 <span class="name">GPT-6.3 Astra<small>OpenAI</small></span>
 <span class="trace" aria-hidden="true"><i style="width:86.9%"></i></span>
@@ -70,10 +115,55 @@
 <span class="name">DeepSeek 普通<small>DeepSeek</small></span>
 <span class="trace" aria-hidden="true"><i style="width:52.9%"></i></span>
 <span class="score">52.9</span></li></ul>
+<ul id="list-bazi" aria-label="八字" hidden><li class="model" data-top="true" data-search="GPT-6.3 Astra Astra 6.3 OpenAI gpt-6.3-astra">
+<span class="rank">01</span>
+<span class="name">GPT-6.3 Astra<small>OpenAI</small></span>
+<span class="trace" aria-hidden="true"><i style="width:98.0%"></i></span>
+<span class="score">98.0</span></li>
+<li class="model" data-top="false" data-search="GPT-6.2 Sol Sol 6.2 OpenAI gpt-6.2-sol">
+<span class="rank">02</span>
+<span class="name">GPT-6.2 Sol<small>OpenAI</small></span>
+<span class="trace" aria-hidden="true"><i style="width:95.9%"></i></span>
+<span class="score">95.9</span></li>
+<li class="model" data-top="true" data-search="DeepSeek V4.1-Flash-1214 DeepSeek deepseek-flash">
+<span class="rank">03</span>
+<span class="name">DeepSeek V4.1-Flash-1214<small>DeepSeek</small></span>
+<span class="trace" aria-hidden="true"><i style="width:89.5%"></i></span>
+<span class="score">89.5</span></li>
+<li class="model" data-top="false" data-search="GPT-6.1 Terra Terra 6.1 OpenAI gpt-6.1-terra">
+<span class="rank">04</span>
+<span class="name">GPT-6.1 Terra<small>OpenAI</small></span>
+<span class="trace" aria-hidden="true"><i style="width:86.1%"></i></span>
+<span class="score">86.1</span></li>
+<li class="model" data-top="false" data-search="DeepSeek 深度思考 DeepSeek DeepThink DeepSeek deepseek-on">
+<span class="rank">04</span>
+<span class="name">DeepSeek 深度思考<small>DeepSeek</small></span>
+<span class="trace" aria-hidden="true"><i style="width:86.1%"></i></span>
+<span class="score">86.1</span></li>
+<li class="model" data-top="true" data-search="豆包 专家 Doubao Expert 字节跳动 ByteDance doubao-expert">
+<span class="rank">06</span>
+<span class="name">豆包 专家<small>字节跳动</small></span>
+<span class="trace" aria-hidden="true"><i style="width:76.0%"></i></span>
+<span class="score">76.0</span></li>
+<li class="model" data-top="false" data-search="DeepSeek V4-Pro-0813 DeepSeek deepseek-v4-pro">
+<span class="rank">07</span>
+<span class="name">DeepSeek V4-Pro-0813<small>DeepSeek</small></span>
+<span class="trace" aria-hidden="true"><i style="width:75.1%"></i></span>
+<span class="score">75.1</span></li>
+<li class="model" data-top="false" data-search="DeepSeek 普通 DeepSeek Standard DeepSeek deepseek-off">
+<span class="rank">08</span>
+<span class="name">DeepSeek 普通<small>DeepSeek</small></span>
+<span class="trace" aria-hidden="true"><i style="width:54.2%"></i></span>
+<span class="score">54.2</span></li>
+<li class="model" data-top="false" data-search="豆包 快速 Doubao Fast 字节跳动 ByteDance doubao-normal">
+<span class="rank">09</span>
+<span class="name">豆包 快速<small>字节跳动</small></span>
+<span class="trace" aria-hidden="true"><i style="width:26.9%"></i></span>
+<span class="score">26.9</span></li></ul>
 <p id="empty" role="status" hidden>没有找到相关模型。</p>
 </div>
-<div class="note" id="method"><p>初步结果，满分 100。每组 60 题，由两位 AI 独立盲评。分数衡量解读与 PBB 标准的一致程度，不代表预测准确率。不同作答方式可能影响得分。</p>
-<a href="https://github.com/WJSGZZ/pbbench/blob/main/reports/v0.5.md">测试方法与报告<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></div>
+<div class="note" id="method"><p>梅花易数与八字各 60 题，各占综合分的 50%。仅计入完成相应测试的模型。分数反映解读与评分标准的一致程度，不能衡量预测准确率。</p>
+<a href="https://github.com/WJSGZZ/pbbench/blob/main/reports/combined.md">测试方法与报告<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></div>
 </section>
 </main><footer><a href="../#pbb">返回介绍页</a><a href="scores.json" download>下载数据<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></footer>
 </body></html>

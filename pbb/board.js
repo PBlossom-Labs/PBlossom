@@ -1,13 +1,20 @@
-const rows = [...document.querySelectorAll('.model')]
+const tracks = [...document.querySelectorAll('[data-track]')]
 const search = document.querySelector('input')
 const best = document.querySelector('#best')
 const all = document.querySelector('#all')
 const lang = document.querySelector('.lang')
 const other = lang.getAttribute('href')
 const params = new URLSearchParams(location.search)
+let track = tracks.find(t=>t.dataset.track===params.get('track'))?.dataset.track || 'combined'
 let showAll = params.get('view') !== 'best'
 search.value = params.get('q') || ''
 function render(){
+  for (const tab of tracks) {
+    const active = tab.dataset.track === track
+    tab.setAttribute('aria-pressed', String(active))
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active
+  }
+  const rows = [...document.querySelectorAll('.results ul:not([hidden]) .model')]
   const query = search.value.trim().toLowerCase()
   const expanded = showAll || !!query
   best.setAttribute('aria-pressed', String(!expanded))
@@ -18,12 +25,22 @@ function render(){
   })
   document.querySelector('#empty').hidden = visible.length > 0
   const url = new URL(location.href)
+  if (track==='combined') url.searchParams.delete('track')
+  else url.searchParams.set('track',track)
   if (!showAll) url.searchParams.set('view','best')
   else url.searchParams.delete('view')
   if (query) url.searchParams.set('q',search.value)
   else url.searchParams.delete('q')
   history.replaceState(null,'',url)
   lang.href = other + url.search + location.hash
+}
+for (const tab of tracks) tab.onclick = () => {
+  if (track===tab.dataset.track) return
+  track=tab.dataset.track
+  render()
+  if (!reduced.matches) document.getElementById('list-'+track).animate(
+    [{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],
+    {duration:280,easing:'ease-out'})
 }
 best.onclick = () => {showAll=false;search.value='';render()}
 all.onclick = () => {showAll=true;search.value='';render()}

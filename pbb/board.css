@@ -127,17 +127,26 @@ footer{border-top:1px solid var(--rule);color:var(--muted)}
 .intro h1{font-size:clamp(36px,4vw,58px);line-height:1.15;white-space:nowrap}
 .intro h1:lang(zh-CN){font-family:'PB Song','Songti SC',serif;letter-spacing:.035em;margin-left:-.035em}
 .intro .kicker{color:var(--red);font-size:13px;line-height:1.4;letter-spacing:.03em}
-.intro p{color:var(--muted);font-size:14px;line-height:1.4}
-.intro p:lang(zh-CN){font-family:'PB Song','Songti SC',serif;letter-spacing:.13em;font-size:16px}
 @media(max-width:650px){
  .ribbon{width:100%;margin:4px 0 20px;stroke-width:1.6}
  .intro>div{grid-template-columns:auto 1fr;align-items:center;gap:6px 8px}
  .intro h1{font-size:clamp(30px,8.6vw,42px)}
  .intro .kicker{grid-column:2;grid-row:1;text-align:right;font-size:11px}
- .intro p{grid-column:1/-1;font-size:13px}
- .intro p:lang(zh-CN){font-size:14px}
 }
 @media(max-width:365px){
  .intro .kicker{letter-spacing:0}
  .intro h1:lang(en){font-size:26px}
 }
+
+.tracks{display:flex;align-items:center;gap:clamp(18px,3vw,30px);grid-column:1/-1}
+.tracks button{position:relative;border:0;min-height:44px;font-size:15px;letter-spacing:.025em}
+.tracks button::before{content:"";display:inline-block;width:5px;height:5px;background:var(--red);border-radius:50%;margin:0 7px 3px 0;transform:scale(0);transition:transform .25s}
+.tracks button[aria-pressed=true]::before{transform:scale(1)}
+@media(max-width:650px){
+ .tracks{gap:clamp(10px,4vw,22px)}
+ .tracks button{font-size:14px}
+ .intro{padding-bottom:0}
+ .mast:has(#lookup:not([hidden])) .intro{display:flex}
+ .mast:has(#lookup:not([hidden])) :is(.ribbon,h1,.kicker){display:none}
+}
+@media(prefers-reduced-motion:reduce){.tracks button::before{transition:none}}

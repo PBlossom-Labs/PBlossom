@@ -4,15 +4,15 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f2">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191a18">
-<title>Leaderboard · PBlossom Bench</title><meta name="description" content="Compare how AI models interpret the same 60 Meihua charts.">
-<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=14">
+<title>Leaderboard · PBlossom Bench</title><meta name="description" content="Compare AI interpretations across 60 Meihua and 60 BaZi cases.">
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=15">
 <link rel="stylesheet" href="../assets/type.css?v=1">
-<script defer src="board.js?v=11"></script></head>
+<script defer src="board.js?v=12"></script></head>
 <body>
 <div class="mast"><header><a class="brand" href="../en.html#pbb"><img src="../assets/logo.svg" width="34" height="34" alt="Back to PBlossom"></a>
 <nav><a class="lang" href="./">中文</a><a href="https://pblossom.art/">Open app<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></nav></header>
 <div class="heading">
-<section class="intro"><div><div class="kicker">PBlossom Bench / v0.5</div><h1>Leaderboard</h1><p>Meihua Yishu</p></div><svg class="ribbon" aria-hidden="true" viewBox="0 0 720 240"><g transform="translate(0 42) scale(1 .65)"><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/></g></svg></section>
+<section class="intro"><div><div class="kicker">PBlossom Bench / v0.5</div><h1>Leaderboard</h1><div class="tracks" role="group" aria-label="Benchmark"><button data-track="combined" aria-controls="list-combined" aria-pressed="true">Overall</button><button data-track="meihua" aria-controls="list-meihua" aria-pressed="false">Meihua</button><button data-track="bazi" aria-controls="list-bazi" aria-pressed="false">BaZi</button></div></div><svg class="ribbon" aria-hidden="true" viewBox="0 0 720 240"><g transform="translate(0 42) scale(1 .65)"><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/></g></svg></section>
 
 <div class="controls"><div role="group" aria-label="View"><button id="best" aria-pressed="false">Best per provider</button><button id="all" aria-pressed="true">All models</button></div>
 <button class="find" aria-controls="lookup" aria-expanded="false" aria-label="Search models"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg></button></div>
@@ -20,7 +20,52 @@
 </div></div>
 <main><section id="board" aria-label="Leaderboard">
 <div class="results">
-<ul aria-label="Model scores out of 100"><li class="model" data-top="true" data-search="GPT-6.3 Astra Astra 6.3 OpenAI gpt-6.3-astra">
+<ul id="list-combined" aria-label="Overall"><li class="model" data-top="true" data-search="GPT-6.3 Astra Astra 6.3 OpenAI gpt-6.3-astra">
+<span class="rank">01</span>
+<span class="name">GPT-6.3 Astra<small>OpenAI</small></span>
+<span class="trace" aria-hidden="true"><i style="width:92.45%"></i></span>
+<span class="score">92.45</span></li>
+<li class="model" data-top="false" data-search="GPT-6.2 Sol Sol 6.2 OpenAI gpt-6.2-sol">
+<span class="rank">02</span>
+<span class="name">GPT-6.2 Sol<small>OpenAI</small></span>
+<span class="trace" aria-hidden="true"><i style="width:89.65%"></i></span>
+<span class="score">89.65</span></li>
+<li class="model" data-top="true" data-search="DeepSeek V4.1-Flash-1214 DeepSeek deepseek-flash">
+<span class="rank">03</span>
+<span class="name">DeepSeek V4.1-Flash-1214<small>DeepSeek</small></span>
+<span class="trace" aria-hidden="true"><i style="width:83.80%"></i></span>
+<span class="score">83.80</span></li>
+<li class="model" data-top="false" data-search="GPT-6.1 Terra Terra 6.1 OpenAI gpt-6.1-terra">
+<span class="rank">04</span>
+<span class="name">GPT-6.1 Terra<small>OpenAI</small></span>
+<span class="trace" aria-hidden="true"><i style="width:82.35%"></i></span>
+<span class="score">82.35</span></li>
+<li class="model" data-top="false" data-search="DeepSeek DeepThink DeepSeek 深度思考 DeepSeek deepseek-on">
+<span class="rank">05</span>
+<span class="name">DeepSeek DeepThink<small>DeepSeek</small></span>
+<span class="trace" aria-hidden="true"><i style="width:78.10%"></i></span>
+<span class="score">78.10</span></li>
+<li class="model" data-top="false" data-search="DeepSeek V4-Pro-0813 DeepSeek deepseek-v4-pro">
+<span class="rank">06</span>
+<span class="name">DeepSeek V4-Pro-0813<small>DeepSeek</small></span>
+<span class="trace" aria-hidden="true"><i style="width:73.00%"></i></span>
+<span class="score">73.00</span></li>
+<li class="model" data-top="true" data-search="Doubao Expert 豆包 专家 字节跳动 ByteDance doubao-expert">
+<span class="rank">07</span>
+<span class="name">Doubao Expert<small>ByteDance</small></span>
+<span class="trace" aria-hidden="true"><i style="width:70.15%"></i></span>
+<span class="score">70.15</span></li>
+<li class="model" data-top="false" data-search="DeepSeek Standard DeepSeek 普通 DeepSeek deepseek-off">
+<span class="rank">08</span>
+<span class="name">DeepSeek Standard<small>DeepSeek</small></span>
+<span class="trace" aria-hidden="true"><i style="width:53.55%"></i></span>
+<span class="score">53.55</span></li>
+<li class="model" data-top="false" data-search="Doubao Fast 豆包 快速 字节跳动 ByteDance doubao-normal">
+<span class="rank">09</span>
+<span class="name">Doubao Fast<small>ByteDance</small></span>
+<span class="trace" aria-hidden="true"><i style="width:40.75%"></i></span>
+<span class="score">40.75</span></li></ul>
+<ul id="list-meihua" aria-label="Meihua" hidden><li class="model" data-top="true" data-search="GPT-6.3 Astra Astra 6.3 OpenAI gpt-6.3-astra">
 <span class="rank">01</span>
 <span class="name">GPT-6.3 Astra<small>OpenAI</small></span>
 <span class="trace" aria-hidden="true"><i style="width:86.9%"></i></span>
@@ -70,10 +115,55 @@
 <span class="name">DeepSeek Standard<small>DeepSeek</small></span>
 <span class="trace" aria-hidden="true"><i style="width:52.9%"></i></span>
 <span class="score">52.9</span></li></ul>
+<ul id="list-bazi" aria-label="BaZi" hidden><li class="model" data-top="true" data-search="GPT-6.3 Astra Astra 6.3 OpenAI gpt-6.3-astra">
+<span class="rank">01</span>
+<span class="name">GPT-6.3 Astra<small>OpenAI</small></span>
+<span class="trace" aria-hidden="true"><i style="width:98.0%"></i></span>
+<span class="score">98.0</span></li>
+<li class="model" data-top="false" data-search="GPT-6.2 Sol Sol 6.2 OpenAI gpt-6.2-sol">
+<span class="rank">02</span>
+<span class="name">GPT-6.2 Sol<small>OpenAI</small></span>
+<span class="trace" aria-hidden="true"><i style="width:95.9%"></i></span>
+<span class="score">95.9</span></li>
+<li class="model" data-top="true" data-search="DeepSeek V4.1-Flash-1214 DeepSeek deepseek-flash">
+<span class="rank">03</span>
+<span class="name">DeepSeek V4.1-Flash-1214<small>DeepSeek</small></span>
+<span class="trace" aria-hidden="true"><i style="width:89.5%"></i></span>
+<span class="score">89.5</span></li>
+<li class="model" data-top="false" data-search="GPT-6.1 Terra Terra 6.1 OpenAI gpt-6.1-terra">
+<span class="rank">04</span>
+<span class="name">GPT-6.1 Terra<small>OpenAI</small></span>
+<span class="trace" aria-hidden="true"><i style="width:86.1%"></i></span>
+<span class="score">86.1</span></li>
+<li class="model" data-top="false" data-search="DeepSeek DeepThink DeepSeek 深度思考 DeepSeek deepseek-on">
+<span class="rank">04</span>
+<span class="name">DeepSeek DeepThink<small>DeepSeek</small></span>
+<span class="trace" aria-hidden="true"><i style="width:86.1%"></i></span>
+<span class="score">86.1</span></li>
+<li class="model" data-top="true" data-search="Doubao Expert 豆包 专家 字节跳动 ByteDance doubao-expert">
+<span class="rank">06</span>
+<span class="name">Doubao Expert<small>ByteDance</small></span>
+<span class="trace" aria-hidden="true"><i style="width:76.0%"></i></span>
+<span class="score">76.0</span></li>
+<li class="model" data-top="false" data-search="DeepSeek V4-Pro-0813 DeepSeek deepseek-v4-pro">
+<span class="rank">07</span>
+<span class="name">DeepSeek V4-Pro-0813<small>DeepSeek</small></span>
+<span class="trace" aria-hidden="true"><i style="width:75.1%"></i></span>
+<span class="score">75.1</span></li>
+<li class="model" data-top="false" data-search="DeepSeek Standard DeepSeek 普通 DeepSeek deepseek-off">
+<span class="rank">08</span>
+<span class="name">DeepSeek Standard<small>DeepSeek</small></span>
+<span class="trace" aria-hidden="true"><i style="width:54.2%"></i></span>
+<span class="score">54.2</span></li>
+<li class="model" data-top="false" data-search="Doubao Fast 豆包 快速 字节跳动 ByteDance doubao-normal">
+<span class="rank">09</span>
+<span class="name">Doubao Fast<small>ByteDance</small></span>
+<span class="trace" aria-hidden="true"><i style="width:26.9%"></i></span>
+<span class="score">26.9</span></li></ul>
 <p id="empty" role="status" hidden>No matching models.</p>
 </div>
-<div class="note" id="method"><p>Preliminary scores out of 100. Two AI judges independently scored 60 answers per model against the PBB rubric. Scores do not measure predictive accuracy. Test format may affect scores.</p>
-<a href="https://github.com/WJSGZZ/pbbench/blob/main/reports/v0.5.md">Methods and results<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></div>
+<div class="note" id="method"><p>Overall scores average two 60-question tests, Meihua and BaZi. Each ranking includes only completed tests. Scores measure agreement with the rubric, not predictive accuracy.</p>
+<a href="https://github.com/WJSGZZ/pbbench/blob/main/reports/combined.md">Methods and results<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></div>
 </section>
 </main><footer><a href="../en.html#pbb">Back to PBlossom</a><a href="scores.json" download>Download data<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></footer>
 </body></html>

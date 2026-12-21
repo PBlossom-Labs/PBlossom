@@ -7,6 +7,7 @@ const current=read('pbb/scores.json')
 const data=args.length&&!args[0].startsWith('--')?read(args.shift()):current
 const {processScores:s,version,analysis}=data
 if(version===current.version){
+ data.baziScores??=current.baziScores
  data.webScores??=current.webScores
  if(current.apiScores)data.apiScores??=current.apiScores
 }
@@ -56,13 +57,26 @@ for(const [key,entry] of Object.entries({...data.webScores?.incomplete,...data.a
  assert(!Object.hasOwn(data.webScores?.final||{},key)&&!Object.hasOwn(data.apiScores?.final||{},key))
  delete entry.score
 }
-const seen=new Set()
+
 const web=data.webScores?.final||{},api=data.apiScores?.final||{}
 for(const key of Object.keys(api))assert(!(key in web)&&!(key in s.final))
-const models=Object.entries({...s.final,...web,...api}).sort((a,b)=>b[1]-a[1]).map(([key,score])=>{
+const meihua={...s.final,...web,...api}
+const bazi=data.baziScores.final
+assert.equal(data.baziScores.questionsPerPaper*data.baziScores.papers,60)
+for(const key of Object.keys(bazi)){
+ assert(meta[key] && !data.baziScores.incomplete?.[key])
+}
+const combined=data.combinedScores={}
+for(const [key,value] of Object.entries(meihua)){
+ if(Object.hasOwn(bazi,key))combined[key]=(Math.round(value*10)+Math.round(bazi[key]*10))/20
+}
+function ranking(scores){
+ const seen=new Set()
+ return Object.entries(scores).sort((a,b)=>b[1]-a[1]).map(([key,score])=>{
  const [brand,name,id,nameEn=name,brandEn=brand]=meta[key],top=!seen.has(brand)
  seen.add(brand)
  assert(Number.isFinite(score)&&score>=0&&score<=100)
+ if(scores===meihua){
  if(key in web||key in api){
   assert(!(key in s.final))
  }else{
@@ -70,9 +84,12 @@ const models=Object.entries({...s.final,...web,...api}).sort((a,b)=>b[1]-a[1]).m
   assert(auto.complete&&auto.graded===s.questionsPerModel)
   assert.equal(analysis.scores[key].mean.toFixed(1),score.toFixed(1))
  }
- return {brand,name,id,nameEn,brandEn,top,score:score.toFixed(1)}
-})
-const leaders=models.filter(m=>m.top)
+ }
+ return {brand,name,id,nameEn,brandEn,top,score:score.toFixed(scores===combined?2:1)}
+ })
+}
+const boards={combined:ranking(combined),meihua:ranking(meihua),bazi:ranking(bazi)}
+const leaders=boards.combined.filter(m=>m.top)
 fs.writeFileSync('pbb/scores.json',JSON.stringify(data,null,2)+'\n')
 const arrow='<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg>'
 function ribbon(){
@@ -90,8 +107,8 @@ for (const en of [false,true]){
  }
  const preview=leaders.slice(0,3).map(local).map(m=>`  <tr><th scope="row">${m.fullName}<small>${m.brand}</small></th><td>${m.score}</td></tr>`).join('\n')
  const title=tr('模型榜单','Leaderboard')
- const caption=tr('每家最高分 · 满分 100','Best per provider · Out of 100')
- const intro=tr(s.questionsPerModel+' 道梅花易数题，看不同 AI 如何解读同一张盘。','Compare how AI models interpret the same '+s.questionsPerModel+' Meihua charts.')
+ const caption=tr('综合分 · 每家最高分','Overall · Best per provider')
+ const intro=tr('梅花易数与八字各 60 题，比较不同 AI 的解读。','Compare AI interpretations across 60 Meihua and 60 BaZi cases.')
  const section=`<section id="pbb" class="part">
 <article>
 <div class="eyebrow">06</div>
@@ -103,16 +120,19 @@ ${preview}
 <a class="link" href="./pbb/${en?'en.html':''}">${tr('查看榜单','View leaderboard')}${file.match(/<svg class="external".*?<\/svg>/)[0]}</a>
 </article></section>`
  fs.writeFileSync(home,file.replace(/<section id="pbb"[\s\S]*?<\/section>/,section))
- const rows=models.map(local).map(m=>`<li class="model" data-top="${m.top}" data-search="${m.search}">
+ const labels={combined:tr('综合得分','Overall'),meihua:tr('梅花易数','Meihua'),bazi:tr('八字','BaZi')}
+ const tabs=Object.keys(labels).map(key=>`<button data-track="${key}" aria-controls="list-${key}" aria-pressed="${key==='combined'}">${labels[key]}</button>`).join('')
+ const list=models=>models.map(local).map(m=>`<li class="model" data-top="${m.top}" data-search="${m.search}">
 <span class="rank">${String(models.findIndex(x=>x.score===m.score)+1).padStart(2,"0")}</span>
 <span class="name">${m.fullName}<small>${m.brand}</small></span>
 <span class="trace" aria-hidden="true"><i style="width:${m.score}%"></i></span>
 <span class="score">${m.score}</span></li>`).join('\n')
-  const partial=Object.entries({...data.webScores?.incomplete,...data.apiScores?.incomplete}).map(([k,r])=>{
+ const lists=Object.entries(boards).map(([key,models])=>`<ul id="list-${key}" aria-label="${labels[key]}"${key==='combined'?'':' hidden'}>${list(models)}</ul>`).join('\n')
+ const partial=Object.entries({...data.webScores?.incomplete,...data.apiScores?.incomplete}).map(([k,r])=>{
   const [,name,,eng=name]=meta[k]
   return '<p>'+tr(name+' · 已答 '+r.answered+' 题。缺 '+r.missing.join('、')+' 卷，未参与排名。',eng+' · '+r.answered+' answers. Missing '+r.missing.join(', ')+', excluded from ranking.')+'</p>'
  }).join('')
- const report='https://github.com/WJSGZZ/pbbench/blob/main/reports/v0.5.md'
+ const report='https://github.com/WJSGZZ/pbbench/blob/main/reports/combined.md'
  const html=`<!doctype html>
 <html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -120,14 +140,14 @@ ${preview}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f2">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191a18">
 <title>${title} · PBlossom Bench</title><meta name="description" content="${intro}">
-<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=14">
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=15">
 <link rel="stylesheet" href="../assets/type.css?v=1">
-<script defer src="board.js?v=11"></script></head>
+<script defer src="board.js?v=12"></script></head>
 <body>
 <div class="mast"><header><a class="brand" href="../${en?'en.html':''}#pbb"><img src="../assets/logo.svg" width="34" height="34" alt="${tr('返回 PBlossom 介绍页','Back to PBlossom')}"></a>
 <nav><a class="lang" href="${en?'./':'en.html'}">${tr('EN','中文')}</a><a href="https://pblossom.art/">${tr('打开应用','Open app')}${arrow}</a></nav></header>
 <div class="heading">
-<section class="intro"><div><div class="kicker">PBlossom Bench / v${version}</div><h1>${title}</h1><p>${tr("梅花易数","Meihua Yishu")}</p></div>${ribbon()}</section>
+<section class="intro"><div><div class="kicker">PBlossom Bench / v${version}</div><h1>${title}</h1><div class="tracks" role="group" aria-label="${tr('评测项目','Benchmark')}">${tabs}</div></div>${ribbon()}</section>
 
 <div class="controls"><div role="group" aria-label="${tr('显示范围','View')}"><button id="best" aria-pressed="false">${tr('每家最高分','Best per provider')}</button><button id="all" aria-pressed="true">${tr('全部模型','All models')}</button></div>
 <button class="find" aria-controls="lookup" aria-expanded="false" aria-label="${tr('搜索模型','Search models')}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg></button></div>
@@ -135,10 +155,10 @@ ${preview}
 </div></div>
 <main><section id="board" aria-label="${title}">
 <div class="results">
-<ul aria-label="${tr('模型得分，满分 100','Model scores out of 100')}">${rows}</ul>
+${lists}
 <p id="empty" role="status" hidden>${tr('没有找到相关模型。','No matching models.')}</p>
 </div>
-<div class="note" id="method">${partial}<p>${tr("初步结果，满分 100。","Preliminary scores out of 100. ")}${tr('每组 '+s.questionsPerModel+' 题，由两位 AI 独立盲评。分数衡量解读与 PBB 标准的一致程度，不代表预测准确率。不同作答方式可能影响得分。','Two AI judges independently scored '+s.questionsPerModel+' answers per model against the PBB rubric. Scores do not measure predictive accuracy. Test format may affect scores.')}</p>
+<div class="note" id="method">${partial}<p>${tr('梅花易数与八字各 60 题，各占综合分的 50%。仅计入完成相应测试的模型。分数反映解读与评分标准的一致程度，不能衡量预测准确率。','Overall scores average two 60-question tests, Meihua and BaZi. Each ranking includes only completed tests. Scores measure agreement with the rubric, not predictive accuracy.')}</p>
 <a href="${report}">${tr('测试方法与报告','Methods and results')}${arrow}</a></div>
 </section>
 </main><footer><a href="../${en?'en.html':''}#pbb">${tr('返回介绍页','Back to PBlossom')}</a><a href="scores.json" download>${tr('下载数据','Download data')}${arrow}</a></footer>

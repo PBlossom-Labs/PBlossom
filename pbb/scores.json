@@ -590,5 +590,39 @@
     "final": {
       "pro": 70.9
     }
+  },
+  "baziScores": {
+    "questionsPerPaper": 20,
+    "papers": 3,
+    "final": {
+      "astra": 98,
+      "sol": 95.9,
+      "terra": 86.1,
+      "flash": 89.5,
+      "pro": 75.1,
+      "off": 54.2,
+      "on": 86.1,
+      "normal": 26.9,
+      "expert": 76
+    },
+    "incomplete": {
+      "m4": {
+        "answered": 40,
+        "missing": [
+          "A"
+        ]
+      }
+    }
+  },
+  "combinedScores": {
+    "terra": 82.35,
+    "astra": 92.45,
+    "sol": 89.65,
+    "flash": 83.8,
+    "off": 53.55,
+    "on": 78.1,
+    "normal": 40.75,
+    "expert": 70.15,
+    "pro": 73
   }
 }
