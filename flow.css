@@ -205,6 +205,10 @@ html[lang=en] #decoded small{letter-spacing:.02em}
  #pbb th,#pbb td{padding:4px 0;font-size:15px}
  #pbb table{margin-bottom:6px}
  .dev nav{margin-top:12px}
+ #core{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ #core p{margin:6px 0;line-height:1.55}
+ #core nav{margin-top:0}
+ #core pre{margin:5px 0}
  .dev pre,.api pre{line-height:1.55;min-height:0;margin:10px 0}
  #run{min-height:36px}
  #decoded{margin-top:12px}
