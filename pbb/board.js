@@ -58,7 +58,7 @@ lookup.hidden=!search.value
 finder.setAttribute("aria-expanded",String(!lookup.hidden))
 render()
 
-// Follow the four strands from the introduction's PBB chapter.
+// A single sheet of curves, with a vermilion thread along the fold.
 const paths=[...document.querySelectorAll('.ribbon path')]
 let x=0,y=0,tx=0,ty=0,frame=0
 function draw(){
@@ -67,15 +67,16 @@ function draw(){
  y+=(ty-y)*.12
  const phase=reduced.matches?0:Math.sin(scrollY/Math.max(innerHeight,1)*2.6)*1.2+x*.7
  paths.forEach((path,i)=>{
-  const band=Math.floor(i/7)-1.5,f=i%7/6-.5
-  let d=''
-  for(let k=0;k<=64;k++){
-   const s=k/64,span=Math.sin(Math.PI*s)
-   const bend=Math.sin(2*Math.PI*s+phase)
-   const v=198+.67*(band*(101-90*span*span)+span*(124*bend+band*73*Math.cos(Math.PI*s+phase*.5)+y*32)+f*(20+68*span*span))
-   d+=(k?'L':'M')+(684*s)+' '+v.toFixed(2)
-  }
-  path.setAttribute('d',d)
+  const u=i/(paths.length-1), arc=Math.sin(Math.PI*u)
+  const fold=365+phase*40, lift=y*18
+  const mid=118+lift+28*u-26*arc
+  const dx=102-30*u,dy=138-70*u
+  const d=[
+   'M',8+54*u,165-93*u,
+   'C',163-40*u,375-352*u,fold-dx,mid+dy,fold,mid,
+   'S',572+46*u,-110+322*u,710-52*u,83+91*u
+  ]
+  path.setAttribute('d',d.join(' '))
  })
  if(Math.abs(tx-x)+Math.abs(ty-y)>.002)requestDraw()
 }

@@ -76,8 +76,8 @@ const leaders=models.filter(m=>m.top)
 fs.writeFileSync('pbb/scores.json',JSON.stringify(data,null,2)+'\n')
 const arrow='<svg class="external" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg>'
 function ribbon(){
- return '<svg class="ribbon" aria-hidden="true" viewBox="0 0 684 395">'+Array.from({length:4},(_,i)=>
-  '<g>'+Array.from({length:7},(_,j)=>'<path d="M0 '+(36+i*101+j*3)+'h684"/>').join('')+'</g>').join('')+'</svg>'
+ return '<svg class="ribbon" aria-hidden="true" viewBox="0 0 720 240"><g transform="translate(0 42) scale(1 .65)">'+
+  '<path/>'.repeat(21)+'</g></svg>'
 }
 for (const en of [false,true]){
  const tr=(zh,eng)=>en?eng:zh,home=en?'en.html':'index.html',lang=tr('zh-CN','en')
@@ -120,15 +120,14 @@ ${preview}
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f2">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191a18">
 <title>${title} · PBlossom Bench</title><meta name="description" content="${intro}">
-<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=10">
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="board.css?v=11">
 <link rel="stylesheet" href="../assets/type.css?v=1">
-<script defer src="board.js?v=10"></script></head>
+<script defer src="board.js?v=11"></script></head>
 <body>
 <div class="mast"><header><a class="brand" href="../${en?'en.html':''}#pbb"><img src="../assets/logo.svg" width="34" height="34" alt="">PBlossom</a>
 <nav><a class="lang" href="${en?'./':'en.html'}">${tr('EN','中文')}</a><a href="https://pblossom.art/">${tr('打开应用','Open app')}${arrow}</a></nav></header>
 <div class="heading">
-<section class="intro"><div><div class="kicker">PBlossom Bench &ensp; / &ensp; v${version}</div><h1>${title}</h1>
-<p>${tr('梅花易数 · 初步结果 · 满分 100','Meihua · Preliminary scores (out of 100)')}</p></div>${ribbon()}</section>
+<section class="intro"><h1>${tr("梅花易数","Meihua Yishu")}</h1>${ribbon()}</section>
 
 <div class="controls"><div role="group" aria-label="${tr('显示范围','View')}"><button id="best" aria-pressed="false">${tr('每家最高分','Best per provider')}</button><button id="all" aria-pressed="true">${tr('全部模型','All models')}</button></div>
 <button class="find" aria-controls="lookup" aria-expanded="false" aria-label="${tr('搜索模型','Search models')}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg></button></div>
@@ -139,7 +138,7 @@ ${preview}
 <ul aria-label="${tr('模型得分，满分 100','Model scores out of 100')}">${rows}</ul>
 <p id="empty" role="status" hidden>${tr('没有找到相关模型。','No matching models.')}</p>
 </div>
-<div class="note" id="method">${partial}<p>${tr('每组 '+s.questionsPerModel+' 题，由两位 AI 独立盲评。分数衡量解读与 PBB 标准的一致程度，不代表预测准确率。不同作答方式可能影响得分。','Two AI judges independently scored '+s.questionsPerModel+' answers per model against the PBB rubric. Scores do not measure predictive accuracy. Test format may affect scores.')}</p>
+<div class="note" id="method">${partial}<p>PBlossom Bench v${version} · ${tr("初步结果，满分 100。","Preliminary scores out of 100. ")}${tr('每组 '+s.questionsPerModel+' 题，由两位 AI 独立盲评。分数衡量解读与 PBB 标准的一致程度，不代表预测准确率。不同作答方式可能影响得分。','Two AI judges independently scored '+s.questionsPerModel+' answers per model against the PBB rubric. Scores do not measure predictive accuracy. Test format may affect scores.')}</p>
 <a href="${report}">${tr('测试方法与报告','Methods and results')}${arrow}</a></div>
 </section>
 </main><footer><a href="../${en?'en.html':''}#pbb">${tr('返回介绍页','Back to PBlossom')}</a><a href="scores.json" download>${tr('下载数据','Download data')}${arrow}</a></footer>
