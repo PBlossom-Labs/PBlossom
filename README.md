@@ -183,8 +183,9 @@
 | 在线排盘，获取 JSON | [HTTP API](compute.md#官网-http-api) · [OpenAPI](https://pblossom.art/openapi.json) |
 | 接入 AI 助手 | [对话说明](SKILL.md) · [排盘说明](llms.txt) |
 | 在浏览器中计算 | [浏览器计算页](compute.md#浏览器计算页) |
-| 用 JavaScript 或 Python 离线排盘 | [PBEngine](https://github.com/WJSGZZ/pbengine) |
-| 编解码 PBC | [格式规范与实现](https://github.com/WJSGZZ/pbcode) · [npm](https://www.npmjs.com/package/@wjsgzz/pbcode) |
+| 用 JavaScript 或 Python 离线排盘 | [PBEngine](https://github.com/WJSGZZ/pbengine) · [npm](https://www.npmjs.com/package/@pblossom/engine) |
+| 编解码 PBC | [格式规范与实现](https://github.com/WJSGZZ/pbcode) · [npm](https://www.npmjs.com/package/@pblossom/code) |
+| 运行梅花公开练习题 | [PBBench](https://github.com/WJSGZZ/pbbench) · [npm](https://www.npmjs.com/package/@pblossom/bench) |
 
 PBC 把一条记录编码为以 `PB1` 开头的文本，采用 Crockford Base32 和 bech32m 校验。
 
