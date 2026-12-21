@@ -194,7 +194,7 @@ PBC 把一条记录编码为以 `PB1` 开头的文本，采用 Crockford Base32 
 网页版基于 Vue 3 和 Canvas。用 Python 3 启动静态服务器即可本地排盘。以下命令不会启动官网 API。
 
 ```bash
-git clone https://github.com/WJSGZZ/PBlossom.git
+git clone https://github.com/PBlossom-Labs/PBlossom.git
 cd PBlossom
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
@@ -208,7 +208,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## 版本
 
-[PBlossom 3.6](versions.json) · [历史发布包](https://github.com/WJSGZZ/PBlossom/releases)
+[PBlossom 3.6](versions.json) · [历史发布包](https://github.com/PBlossom-Labs/PBlossom/releases)
 
 网页版使用 0.1.0 版算法，提供梅花易数和大六壬的阶段评分（0–5 分）与候选时段。公开的 Core 0.2.0 提供基础排盘。节气表覆盖 1898–2201 年，精确到分钟。大六壬支持按经度和均时差校正真太阳时。
 

@@ -39,4 +39,4 @@
 ## 开发者
 
 - [OpenAPI](https://pblossom.art/openapi.json)
-- [参数与示例](https://github.com/WJSGZZ/PBlossom/blob/main/compute.md)
+- [参数与示例](https://github.com/PBlossom-Labs/PBlossom/blob/main/compute.md)

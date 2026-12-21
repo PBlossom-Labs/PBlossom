@@ -7,7 +7,7 @@ labels.forEach(el=>el.dataset.zh=el.textContent)
 function render(){
   document.documentElement.lang=t('zh-CN','en')
   document.title=t('一问','One Question')+' · PBlossom'
-  document.querySelector('.brand').href='https://wjsgzz.github.io/PBlossom/'+t('','en.html')
+  document.querySelector('.brand').href='https://about.pblossom.art/'+t('','en.html')
   for(const el of labels)el.textContent=el.dataset[t('zh','en')]
   $('lang').textContent=t('EN','中文')
   $('lang').ariaLabel=t('English','简体中文')

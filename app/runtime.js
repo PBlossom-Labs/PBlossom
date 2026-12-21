@@ -664,7 +664,7 @@
     }
 
     // 小程序打不开外部网页，只能复制链接；网页版点“关于”卡片直接在新标签页打开 GitHub 仓库
-    page.openGithubRepo = () => window.open('https://github.com/WJSGZZ/PBlossom', '_blank', 'noopener')
+    page.openGithubRepo = () => window.open('https://github.com/PBlossom-Labs/PBlossom', '_blank', 'noopener')
     // 小程序复制微信号时由微信自己弹“内容已复制”；网页没有这个系统提示，自己弹一个
     page.copyContact = (e) => {
       const value = e.currentTarget.dataset.value

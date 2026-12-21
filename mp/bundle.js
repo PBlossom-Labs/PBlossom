@@ -3985,7 +3985,7 @@ Page({
   // 小程序不能打开外部浏览器，也不能直接打开别人的微信资料页：复制后用系统弹窗说明下一步
   // 复制成功后微信自己会弹“内容已复制”（关不掉），不再另弹说明，免得两个提示叠在一起
   openGithubRepo() {
-    wx.setClipboardData({ data: 'https://github.com/WJSGZZ/PBlossom' })
+    wx.setClipboardData({ data: 'https://github.com/PBlossom-Labs/PBlossom' })
   },
 
   copyContact(e) {
