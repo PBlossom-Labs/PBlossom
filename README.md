@@ -17,25 +17,18 @@
 
 普通排盘在浏览器中完成。经你确认，寻解会将问题和相关资料发给 DeepSeek。[隐私说明](https://pblossom.art/privacy.html)
 
+## 排盘 API
+
+[查看上图的 JSON 结果](https://api.pblossom.art/v1/calculate?type=meihua&numbers=6,1,3&datetime=2026-12-11T15:55:31Z) · [接口文档](compute.md#官网-http-api) · [OpenAPI](https://pblossom.art/openapi.json)
+
+程序可直接调用官网排盘接口。返回的 `webUrl` 打开原盘，`replayUrl` 按相同条件复算。离线计算可用 [PBEngine](https://github.com/PBlossom-Labs/pbengine)。
+
 <details>
-<summary>本地运行与开发</summary>
+<summary>源码与许可</summary>
 
 <a href="versions.json"><img src="https://img.shields.io/badge/Version-3.6-555?style=flat-square" alt="Version 3.6"/></a>
 
-本仓库的 [PBlossom 3.6](versions.json) 支持本地排盘。官网的「寻解」服务单独运行。
-
-```bash
-git clone https://github.com/PBlossom-Labs/PBlossom.git
-cd PBlossom
-python3 -m http.server 8000 --bind 127.0.0.1
-```
-
-打开 [127.0.0.1:8000](http://127.0.0.1:8000/)。开发者也可以直接使用 [PBEngine](https://github.com/PBlossom-Labs/pbengine) 离线计算，或查看 [PBC 编码规范](https://github.com/PBlossom-Labs/pbcode)。
-
-</details>
-
-<details>
-<summary>许可与品牌</summary>
+本仓库提供 [PBlossom 3.6](versions.json) 网页源码。官网的「寻解」服务独立运行。
 
 代码采用 [MIT 许可](LICENSE)。分发时请保留版权声明和许可声明。
 
