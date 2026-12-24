@@ -22,12 +22,10 @@
 
 自己排盘时，在「今朝」选择方法。只想查日期，直接打开[时令](https://pblossom.art/?s=1&p=calendar)。
 
-| 功能 | 如何开始 | 可以看到 |
-| --- | --- | --- |
-| 时令 | 选择日期和时间 | 农历、节气、四柱与藏干 |
-| 梅花 | 依次输入三个正整数 | 本卦、互卦、变卦与动爻 |
-| 六壬 | 指定起课时间，可校正真太阳时 | 天地盘、四课与三传 |
-| 小六壬 | 按时间起课，或报三个数 | 起课步骤与落宫 |
+- **时令**　选定日期和时间，查看农历、节气、四柱与藏干。
+- **梅花**　输入三个正整数，对照本卦、互卦、变卦，找到动爻。
+- **六壬**　按起课时间排出天地盘、四课与三传，也可校正真太阳时。
+- **小六壬**　按时间起课或报三个数，查看起课步骤与落宫。
 
 ## 解读与记录
 
@@ -43,6 +41,6 @@
 
 [查看梅花示例的 JSON](https://api.pblossom.art/v1/calculate?type=meihua&numbers=6,1,3&datetime=2026-12-11T15:55:31Z)。返回的 `webUrl` 打开上面的原盘，`replayUrl` 用相同条件重新计算。
 
-[排盘 API](compute.md#官网-http-api) · [OpenAPI](https://pblossom.art/openapi.json) · [离线计算 PBEngine](https://github.com/PBlossom-Labs/pbengine) · [记录码规范](https://github.com/PBlossom-Labs/pbcode)
+[排盘 API](compute.md#官网-http-api) · [OpenAPI](https://pblossom.art/openapi.json) · [PBEngine](https://github.com/PBlossom-Labs/pbengine) · [PBC 规范](https://github.com/PBlossom-Labs/pbcode)
 
 <p align="center"><sub><a href="https://pblossom.art/privacy.html">隐私说明</a>　·　<a href="LICENSE">MIT</a>　·　<a href="NOTICES.md">品牌与许可</a></sub></p>
