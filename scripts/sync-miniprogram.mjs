@@ -25,11 +25,7 @@ const pbcProtocol = Number(pbcSource.match(/^const VERSION = (\d+)\b/m)?.[1])
 if (!/^\d+\.\d+\.\d+$/.test(algorithm) || !app || !Number.isInteger(pbcProtocol)) {
   throw new Error('PB 的应用、算法或卦码版本无效')
 }
-// 首页徽章和版本链接与应用共用一个版本号。
-const readme = fs.readFileSync(path.join(WEB, 'README.md'), 'utf8')
-for (const mark of ['badge/Version-' + app + '-', 'alt="Version ' + app + '"', '[PBlossom ' + app + '](versions.json)']) {
-  if (!readme.includes(mark)) throw new Error('请同步 README.md 中的 PBlossom 版本和徽章至 ' + app)
-}
+// README 标注线上版本，源码版本从当前构建读取。
 const versions = { app, algorithm, pbcProtocol }
 const core = coreBundle({ miniprogram: MP })
 // 旧版网页保留已公开的 0.1.0 计算包，避免把后续私有判断代码同步到浏览器。
